@@ -34,7 +34,7 @@ function paint() {
   if (passed.firstChild.textContent!==message) passed.firstChild.textContent = message
   root.classList.toggle('running',Boolean(started))
   $('#reset').hidden = !started
-  $('.start span').textContent = started ? t('Tęsti','Resume') : t('Pradėti','Start')
+  $('.start .label').textContent = started ? t('Tęsti','Resume') : t('Pradėti','Start')
 }
 function begin() {
   if (started) return

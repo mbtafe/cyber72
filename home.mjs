@@ -85,7 +85,7 @@ ${step.report ? `<p class="must"><a href="${calculator}">${t('Ar man privaloma p
 <div class="visual">${ring()}</div>
 <div class="pitch">
 <h1>${h1}</h1>
-<a class="start" href="#${steps[0].id}"><span>${t('Pradėti','Start')}</span>${arrow}</a>
+<a class="start" href="#${steps[0].id}"><span class="label">${t('Pradėti','Start')}</span>${arrow}</a>
 <ol class="first" aria-label="${t('Pirmi veiksmai','First actions')}">${first}</ol>
 <p class="phones"><a href="tel:1843">NKSC (LT) <b>1843</b></a><a href="tel:112">${t('Skubi pagalba','Emergency')} <b>112</b></a></p>
 </div></div>${wave()}

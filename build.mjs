@@ -89,7 +89,7 @@ for(const lang of ['lt','en']){
     content=''
     if(i===1) content+=tree.questions.map(q=>`<label>${esc(q[lang])}<select name="${esc(q.id)}"><option value="">—</option>${q.options.map(o=>`<option value="${esc(o.value)}">${esc(o[lang])}</option>`).join('')}</select><small>${esc(q['help_'+lang]||'')} <a href="${esc(t(q.source_url,q.source_url.replace('/legal-content/LT/','/legal-content/EN/')))}">${t('Šaltinis','Source')}</a></small></label>`).join('')
     if(i===1) content+=`<label>${t('Kada sužinojote apie incidentą? Abejojate – rašykite pirmo rimto įtarimo laiką.','When did you become aware of the incident? If in doubt, enter the time of your first serious suspicion.')} <small id="zone"></small><input type="datetime-local"></label><div id="timers" data-tree="${esc(JSON.stringify(tree))}"></div>`
-    const head_ = `<!doctype html>
+    const top = `<!doctype html>
 <html lang="${lang}"${i?'':' class="home"'}><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
@@ -100,19 +100,19 @@ for(const lang of ['lt','en']){
     const foot = `<footer><p>${t('Tai nėra teisinė konsultacija. Peržiūrėta','Not legal advice. Last reviewed')} ${date}</p><p>${t('Šaltiniai','Sources')}</p><ul>${links}</ul>
 <p>MB „Tafe“, ${t('kodas','code')} 308026391, Laisvės al. 85E-5, Kaunas, LT-44297, hello@tafe.lt</p>
 <p>${t('Žymos ir laikmačio pradžios laikas saugomi šioje naršyklėje. Įvesti laikai ir atsakymai lieka šiame skirtuke. Įvesti duomenys nesiunčiami. Svetainę talpina „GitHub Pages“: saugumo tikslais ji registruoja ir saugo lankytojų IP adresus','Checks and the timer start time stay in this browser. Times and answers you enter stay in this tab. Inputs are never sent. The site is hosted on GitHub Pages, which logs and stores visitors’ IP addresses for security')} (<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub</a>).</p></footer></html>`
-    const nav = (cls) => `<nav class="${cls}">${labels.map((label,j)=>`<a class="${j===5?'section contacts':'section'}" href="${url(j)}"${tab===j?' aria-current="'+(i===j?'page':'true')+'"':''}>${label}</a>`+(tab===j && list?'<div class="sub">'+list+'</div>':'')).join('')}</nav>`
+    const nav = `<nav class="site">${labels.map((label,j)=>`<a class="${j===5?'section contacts':'section'}" href="${url(j)}"${tab===j?' aria-current="'+(i===j?'page':'true')+'"':''}>${label}</a>`+(tab===j && list?'<div class="sub">'+list+'</div>':'')).join('')}</nav>`
     if(i===0){
       const page = id=>{ if(!ids.includes(id)) throw Error(id); return url(ids.indexOf(id)) }
       const directory = `<div class="all"><h2>${t('Visa medžiaga','Everything else')}</h2><ul>${[1,2,3,4,5].map(j=>`<li><a href="${url(j)}">${j===5?phoneIcon:docIcon}<span>${labels[j]}</span></a></li>`).join('')}</ul><div class="screen">${printButton}</div></div>`
-      emit(url(i),head_+`
+      emit(url(i),top+`
 <body class="home">
 ${home({lang,body,render,page,title:id=>titles[ids.indexOf(id)],call:language,directory})}
 ${foot}`)
       return
     }
-    emit(url(i),head_+`
+    emit(url(i),top+`
 <header><a class="logo" href="${url(0)}">Cyber<b>72</b></a><div class="tools screen">${printButton}${language}<a class="call" href="${url(5)}"${i===5?' aria-current="page"':''}>${phoneIcon}${labels[5]}</a></div></header>
-${nav('site')}
+${nav}
 <main><h1>${title}</h1>${directory}${content?'<section class="panel">'+content+'</section>':''}${jump}<article>${article}</article></main>
 ${foot}`)
   })

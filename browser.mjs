@@ -3,6 +3,124 @@ import {createServer} from 'node:http'
 import {readFile,readdir} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 const browser = await chromium.launch({channel:'chrome'})
+const HOUR = 3600000
+async function guide(origin, width) {
+  const ctx = await browser.newContext({viewport:{width,height:800},timezoneId:'Europe/Vilnius',serviceWorkers:'block'})
+  const page = await ctx.newPage()
+  page.setDefaultTimeout(8000)
+  const errors = [], outside = []
+  page.on('pageerror',e=>errors.push(e.message))
+  page.on('console',m=>{ if(m.type()==='error') errors.push(m.text()) })
+  ctx.on('request',r=>{ if(!r.url().startsWith(origin)) outside.push(r.url()) })
+  const started = ()=>page.evaluate(()=>localStorage.getItem('cyber72:started'))
+  const focused = id=>page.waitForFunction(id=>document.activeElement===document.querySelector('#'+id+' h2'),id)
+  const current = n=>page.waitForFunction(n=>document.querySelector('.dots [aria-current=step] b')?.textContent===String(n),n)
+  await page.goto(origin)
+
+  // No date entry, and neither loading nor scrolling starts the timer.
+  assert.equal(await page.locator('input:not([type=checkbox])').count(),0)
+  await page.mouse.wheel(0,2000)
+  await page.waitForFunction(()=>scrollY>500)
+  assert.equal(await started(),null)
+  await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}))
+
+  await page.getByRole('link',{name:'Pradėti'}).click()
+  await focused('phase-1')
+  await current(1)
+  const first = Number(await started())
+  assert(Math.abs(Date.now()-first)<10000)
+  await page.waitForFunction(()=>document.querySelector('#elapsed').textContent>'00:00:00')
+  assert.match(await page.locator('#left24').innerText(),/^23:59:\d\d$/)
+  assert.match(await page.locator('#left72').innerText(),/^71:59:\d\d$/)
+  assert(await page.getByText('Laikas skaičiuojamas nuo laikmačio paleidimo.').isVisible())
+
+  await page.locator('#phase-1 .next-step').click()
+  await focused('step-2')
+  await current(2)
+  await page.locator('#step-2 .prev').click()
+  await focused('phase-1')
+  await page.locator('#phase-1 .prev').click()
+  await page.waitForFunction(()=>scrollY===0)
+  await page.locator('.dots a[href="#phase-5"]').click()
+  await focused('phase-5')
+  await page.locator('#phase-5 .next-step').click()
+  await page.waitForFunction(()=>scrollY===0)
+  assert.equal(Number(await started()),first)
+
+  // Reload keeps the start; the other language opens at the same step.
+  await page.reload()
+  assert.equal(await page.locator('.start .label').innerText(),'Tęsti')
+  await page.locator('.dots a[href="#phase-3"]').click()
+  await focused('phase-3')
+  await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}))
+  await page.locator('.language').click()
+  await page.waitForURL(/index\.en\.html#phase-3$/)
+  assert.equal(await page.locator('.start .label').innerText(),'Resume')
+  assert.equal(Number(await started()),first)
+
+  // Passed limits say so and point to the deadline helper.
+  for (const [hours,limit] of [[25,24],[73,72]]) {
+    await page.evaluate(value=>localStorage.setItem('cyber72:started',value),Date.now()-hours*HOUR)
+    await page.reload()
+    await page.getByText(limit+' h passed. Not reported yet? Check your deadlines now.').waitFor()
+    assert.equal(await page.locator('#passed a').getAttribute('href'),'legal.en.html')
+    assert.equal(await page.locator('#left24').innerText(),'00:00:00')
+  }
+  for (const value of ['junk',String(Date.now()+HOUR)]) {
+    await page.evaluate(value=>localStorage.setItem('cyber72:started',value),value)
+    await page.reload()
+    assert.equal(await page.locator('.start .label').innerText(),'Start')
+    assert(await page.locator('#passed').isHidden())
+  }
+
+  // Reset asks first, and clears only the timer.
+  await page.getByRole('link',{name:'Start'}).click()
+  await focused('phase-1')
+  await page.locator('#phase-1 summary').click()
+  await page.locator('#playbook-01').check()
+  assert.match(await page.locator('#phase-1 .done').innerText(),/^1\/5$/)
+  await page.locator('#reset').click()
+  await page.getByRole('button',{name:'Cancel'}).click()
+  assert(await started())
+  await page.locator('#reset').click()
+  await page.getByRole('button',{name:'Reset timer'}).click()
+  await page.waitForFunction(()=>scrollY===0)
+  assert.equal(await started(),null)
+  assert(await page.locator('#playbook-01').isChecked())
+
+  // Printing shows all forty checks, with or without "More" open.
+  await page.emulateMedia({media:'print'})
+  assert(await page.locator('#rail').isHidden())
+  assert(await page.locator('.step input[type=checkbox]').evaluateAll(boxes=>
+    boxes.length===40 && boxes.every(box=>box.checkVisibility({contentVisibilityAuto:true}) && box.getBoundingClientRect().height>0)))
+  assert((await page.pdf({format:'A4'})).length>1000)
+  await page.emulateMedia({media:'screen',reducedMotion:'reduce'})
+  await page.reload()
+  await page.getByRole('link',{name:'Start'}).click()
+  await focused('phase-1')
+  assert.equal(await page.evaluate(()=>document.getAnimations().length),0)
+
+  for (const size of [320,375]) {
+    await page.setViewportSize({width:size,height:568})
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'overflow at '+size)
+  }
+  await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}))
+  for (const selector of ['.start','.phones a[href="tel:112"]'])
+    assert(await page.locator(selector).evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight),selector+' below the fold')
+  assert.deepEqual(outside,[])
+  assert.deepEqual(errors,[])
+  await ctx.close()
+
+  // Without storage the timer still runs, and says it is for this tab only.
+  const closed = await browser.newContext({serviceWorkers:'block'})
+  await closed.addInitScript(()=>{ Storage.prototype.setItem = ()=>{ throw Error('blocked') } })
+  const tab = await closed.newPage()
+  await tab.goto(origin)
+  await tab.getByRole('link',{name:'Pradėti'}).click()
+  await tab.getByText('Tik šiame lange.').waitFor()
+  await tab.waitForFunction(()=>document.querySelector('#elapsed').textContent>'00:00:00')
+  await closed.close()
+}
 try {
   for (const base of ['/', '/cyber72/']) {
     const server = createServer(async(req,res)=>{
@@ -16,6 +134,7 @@ try {
     })
     await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
     server.unref()
+    await guide('http://127.0.0.1:'+server.address().port+base, base==='/'?1280:375)
     const ctx = await browser.newContext({viewport:{width:base==='/'?1280:375,height:800},timezoneId:'Europe/Vilnius'})
     const page = await ctx.newPage()
     page.setDefaultTimeout(8000)
@@ -23,18 +142,23 @@ try {
     page.on('pageerror',e=>errors.push(e.message))
     await page.goto('http://127.0.0.1:'+server.address().port+base)
     await page.waitForFunction(()=>navigator.serviceWorker.controller)
+    const more = ()=>page.locator('#phase-1 details').evaluate(el=>{ el.open=true })
+    await more()
     const box = page.getByRole('checkbox').first()
     await box.check()
     await ctx.setOffline(true)
     await page.reload()
+    await more()
     await box.waitFor()
     assert(await box.isChecked())
-    assert.match(await page.locator('.phases a small').first().innerText(),/^1\/\d+$/)
+    assert.match(await page.locator('#phase-1 .done').innerText(),/^1\/\d+$/)
     const time = page.locator('input[type=datetime-local]').first()
-    for(const home of ['index.en.html','index.html']){
+    for(const home of ['index.en.html','index.html','legal.en.html','legal.html']){
       await page.goto(new URL(home,page.url()).href)
       assert.doesNotMatch(await page.locator('body').innerText(),/undefined/)
-      assert.equal(await page.locator('#timers a').count(),0)
+    }
+    for(const [name,value] of Object.entries({entity:'yes',significant:'yes',financial:'no'})){
+      await page.locator('select[name='+name+']').selectOption(value)
     }
     await time.fill('0027-01-01T10:00')
     assert.equal(await time.getAttribute('aria-invalid'),'true')
@@ -47,19 +171,16 @@ try {
     await page.locator('[data-expired=false]').first().waitFor()
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
     const awareness=await time.inputValue()
-    const guide=await page.locator('#timers time').getAttribute('datetime')
+    const guideTime=await page.evaluate(value=>new Date(+new Date(value)+72*3600000).toISOString(),awareness)
     await page.goto(new URL("legal.en.html",page.url()).href)
     assert.equal(await time.inputValue(),awareness)
-    for(const [name,value] of Object.entries({entity:'yes',significant:'yes',financial:'no'})){
-      await page.locator('select[name='+name+']').selectOption(value)
-    }
     await page.getByText(/Starts when you submit/).first().waitFor()
-    assert.equal(await page.locator('#timers time[datetime="'+guide+'"]').count(),1)
+    assert.equal(await page.locator('#timers time[datetime="'+guideTime+'"]').count(),1)
     assert.match(await page.locator('#timers').innerText(),/Answer every question/)
     const submission=page.locator('input[type=datetime-local]:visible').nth(1)
     await submission.fill('2019-01-01T12:00')
     assert.match(await page.locator('#timers [role=alert]').innerText(),/Submission time.*cannot precede/)
-    assert.equal(await page.locator('#timers time[datetime="'+guide+'"]').count(),1)
+    assert.equal(await page.locator('#timers time[datetime="'+guideTime+'"]').count(),1)
     await time.fill('2025-01-01T12:00')
     await submission.fill("2025-01-31T12:00")
     assert.match(await page.locator("#timers time").last().getAttribute("datetime"),/^2025-02-28T21:59:59/)
@@ -74,7 +195,7 @@ try {
     }
     await page.getByText(/No matching deadlines/).waitFor()
     for(const suffix of ['', '.en']){
-      await page.goto(new URL('index'+suffix+'.html',page.url()).href)
+      await page.goto(new URL('legal'+(suffix?'':'.en')+'.html',page.url()).href)
       await time.fill('2025-01-01T10:00')
       await page.goto(new URL('legal'+suffix+'.html',page.url()).href)
       assert.equal(await time.inputValue(),'2025-01-01T10:00')
@@ -130,11 +251,12 @@ try {
       await page.click('[download]')
       assert.equal(await readFile(await (await download).path(),'utf8'),expected)
     }
+    await page.goto(new URL('contacts.html',page.url()).href)
     await page.emulateMedia({media:'print'})
     assert(await page.locator('nav').isHidden())
     assert((await page.pdf()).length>1000)
     assert.deepEqual(errors,[])
-    console.log(base,'offline reload, checks, timer and print passed')
+    console.log(base,'guide, offline reload, checks, deadlines and print passed')
     await ctx.close()
     server.close()
   }
