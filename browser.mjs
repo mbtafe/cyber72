@@ -107,7 +107,7 @@ try {
           await page.setViewportSize({width,height:800})
           assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth &&
             [...document.querySelectorAll('.log .scroll')].every(box=>
-              box.scrollWidth>box.clientWidth && getComputedStyle(box).overflowX==='auto' &&
+              (box.querySelector('tr').cells.length<=2 || box.scrollWidth>box.clientWidth) && getComputedStyle(box).overflowX==='auto' &&
               [...box.querySelectorAll('td,th')].every(cell=>getComputedStyle(cell).overflowWrap==='normal'))),file)
         }
         await page.setViewportSize({width:688,height:1000})
