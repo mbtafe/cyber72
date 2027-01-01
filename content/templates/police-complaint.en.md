@@ -10,7 +10,7 @@ sources:
   - https://www.e-tar.lt/portal/lt/legalAct/TAR.2B866DFF7D43/asr
 ---
 
-**Official ways:** [ePolicija.lt](https://www.epolicija.lt/) (log in to follow progress), the nearest police station, or e-mail to info@policija.lt with a document signed with a qualified e-signature ([police](https://policija.lrv.lt/lt/dazniausiai-uzduodami-klausimai-1/prasymai-ir-pranesimai-policijai/)). People in danger or a crime happening now: call 112.
+**Official ways:** [ePolicija.lt](https://www.epolicija.lt/) (log in to follow progress), the nearest police station, or e-mail to info@policija.lt with a document signed with a qualified e-signature (or by hand, with a copy of your identity document) ([police](https://policija.lrv.lt/lt/dazniausiai-uzduodami-klausimai-1/prasymai-ir-pranesimai-policijai/)). People in danger or a crime happening now: call 112.
 
 ## When and to whom
 

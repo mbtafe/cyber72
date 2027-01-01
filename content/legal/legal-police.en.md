@@ -25,7 +25,7 @@ Breaking in, encrypting data, theft, ransom demands and fraud are crimes. Report
 
 - [ePolicija.lt](https://www.epolicija.lt/);
 - at the nearest police station;
-- by e-mail to info@policija.lt, attaching a document signed with a qualified e-signature.
+- by e-mail to info@policija.lt, attaching a document signed with a qualified e-signature. No e-signature? Sign by hand and attach a copy of your identity card or passport.
 
 Information by phone: +370 700 60 000, from abroad +370 5 271 6444.
 

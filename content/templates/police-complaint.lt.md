@@ -10,7 +10,7 @@ sources:
   - https://www.e-tar.lt/portal/lt/legalAct/TAR.2B866DFF7D43/asr
 ---
 
-**Oficialūs būdai:** [ePolicija.lt](https://www.epolicija.lt/) (prisijungę matysite eigą), artimiausias policijos komisariatas arba el. paštas info@policija.lt su kvalifikuotu el. parašu pasirašytu dokumentu ([policija](https://policija.lrv.lt/lt/dazniausiai-uzduodami-klausimai-1/prasymai-ir-pranesimai-policijai/)). Pavojus žmonėms arba nusikaltimas vyksta dabar – skambinkite 112.
+**Oficialūs būdai:** [ePolicija.lt](https://www.epolicija.lt/) (prisijungę matysite eigą), artimiausias policijos komisariatas arba el. paštas info@policija.lt su kvalifikuotu el. parašu pasirašytu dokumentu (arba pasirašytu ranka, su asmens dokumento kopija) ([policija](https://policija.lrv.lt/lt/dazniausiai-uzduodami-klausimai-1/prasymai-ir-pranesimai-policijai/)). Pavojus žmonėms arba nusikaltimas vyksta dabar – skambinkite 112.
 
 ## Kada ir kam
 

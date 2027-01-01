@@ -26,7 +26,7 @@ NKSC – Nacionalinis kibernetinio saugumo centras. Jam privalo pranešti tik į
 
 Pareigos atsiranda **tik nuo įregistravimo** NKSC tvarkomoje sistemoje dienos ([11 str. 2 d.](https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/f6958c2085dd11e495dc9901227533ee/asr)).
 
-Į registrą dažniausiai patenka įmonės, kurios dirba įstatymo 1 ar 2 priedo srityje ir yra didesnės už mažą įmonę: turi 50 ar daugiau darbuotojų arba viršija abi finansines ribas ([11 str. 3–4 d.](https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/f6958c2085dd11e495dc9901227533ee/asr)). Tai, pavyzdžiui, energetika, transportas, sveikata, vanduo, debesijos ir IT paslaugos, maistas, kai kuri gamyba.
+Į registrą dažniausiai patenka įmonės, kurios dirba įstatymo 1 ar 2 priedo srityje ir yra didesnės už mažą įmonę: turi 50 ar daugiau darbuotojų arba viršija abi finansines ribas ([11 str. 3–4 d.](https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/f6958c2085dd11e495dc9901227533ee/asr)). Tai, pavyzdžiui, energetika, transportas, sveikata, vanduo, debesijos ir IT paslaugos, maistas, kai kuri gamyba. 2 priedo srityse dar reikia, kad ši veikla duotų daugiau kaip 50 % metinių pajamų (11 str. 4 d. 1 p.).
 
 Dydis nesvarbus, jei teikiate prieglobos (hostingo), domenų registravimo ar viešojo ryšio paslaugas.
 

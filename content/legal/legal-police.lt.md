@@ -25,7 +25,7 @@ sources:
 
 - [ePolicija.lt](https://www.epolicija.lt/);
 - artimiausiame policijos komisariate;
-- el. paštu info@policija.lt, pridėjus kvalifikuotu el. parašu pasirašytą dokumentą.
+- el. paštu info@policija.lt, pridėjus kvalifikuotu el. parašu pasirašytą dokumentą. Neturite el. parašo – pasirašykite ranka ir pridėkite asmens tapatybės kortelės ar paso kopiją.
 
 Informacija telefonu: +370 700 60 000, iš užsienio +370 5 271 6444.
 
