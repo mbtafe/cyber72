@@ -181,7 +181,7 @@ strong[role="timer"] {
   font-size: 1.6rem;
   font-variant-numeric: tabular-nums;
 }
-[hidden],
+[hidden] {display:none!important}
 html:lang(lt) [lang="en"],
 html:lang(en) [lang="lt"] {
   display: none;
@@ -212,6 +212,5 @@ pre code {white-space:pre-wrap;overflow-wrap:anywhere}
 @media screen and (max-width:470px){
   nav {display:grid;grid-template-columns:repeat(3,1fr)}
   nav a {justify-content:center}
-  table {display:block;overflow-x:auto}
-  td,th {min-width:9rem}
+  td,th {padding:5px 3px;font-size:0.875rem;line-height:1.4;vertical-align:top;hyphens:auto;overflow-wrap:anywhere}
 }
