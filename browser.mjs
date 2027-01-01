@@ -119,6 +119,8 @@ async function guide(origin, width) {
   await tab.getByRole('link',{name:'Pradėti'}).click()
   await tab.getByText('Tik šiame lange.').waitFor()
   await tab.waitForFunction(()=>document.querySelector('#elapsed').textContent>'00:00:00')
+  await tab.evaluate(()=>dispatchEvent(new PageTransitionEvent('pageshow')))
+  assert.notEqual(await tab.locator('#elapsed').innerText(),'00:00:00')
   await closed.close()
 }
 try {

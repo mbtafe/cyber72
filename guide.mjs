@@ -9,9 +9,11 @@ const steps = all('.step'), dots = all('.dots a'), rail = $('#rail')
 const calm = matchMedia('(prefers-reduced-motion: reduce)')
 root.classList.add('js')
 
-let started = 0, current = -1
-const unsaved = ()=>{ $('#tab-only').hidden=false }
+let started = 0, current = -1, tabOnly = false
+const unsaved = ()=>{ tabOnly=true; $('#tab-only').hidden=false }
 function load() {
+  // Once saving has failed, the time in memory is the only copy.
+  if (tabOnly) return
   try {
     const value = Number(localStorage.getItem(KEY))
     started = value>0 && value<=Date.now()+60000 ? value : 0
@@ -48,7 +50,8 @@ const measure = ()=>root.style.setProperty('--rail',(getComputedStyle(rail).posi
 new ResizeObserver(measure).observe(rail)
 
 function mark() {
-  const edge = rail.getBoundingClientRect().bottom + innerHeight*.35
+  // On short screens the rail scrolls away, so never measure from above the window.
+  const edge = Math.max(0,rail.getBoundingClientRect().bottom) + innerHeight*.35
   let index = 0
   steps.forEach((step,i)=>{ if (step.getBoundingClientRect().top<edge) index=i })
   if (index===current) return
