@@ -29,6 +29,7 @@ try {
     await page.reload()
     await box.waitFor()
     assert(await box.isChecked())
+    assert.match(await page.locator('.phases a small').first().innerText(),/^1\/\d+$/)
     const time = page.locator('input[type=datetime-local]').first()
     for(const home of ['index.en.html','index.html']){
       await page.goto(new URL(home,page.url()).href)

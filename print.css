@@ -3,17 +3,21 @@
 }
 :root {
   color-scheme: light;
-  --surface: white;
-  --paper: white;
-  --blue: black;
   --ink: black;
   --muted: black;
+  --action: black;
+  --done: black;
+  --mist: white;
+  --paper: white;
   --line: #888;
-  --note: white;
-  --soft: white;
+  --field: black;
+  --warn: white;
+  --warn-line: black;
+}
+html {
+  background: white;
 }
 body {
-  width: 100%;
   font-size: 11pt;
 }
 nav,
@@ -25,44 +29,100 @@ progress,
   display: none;
 }
 header,
-a,
-label {
+main,
+footer,
+.panel {
+  padding: 0;
+}
+.logo {
   min-height: 0;
-  padding: 3px 0;
 }
 h1 {
   font-size: 18pt;
   margin: 10px 0;
 }
-h2 {
+h2,
+.what {
   font-size: 13pt;
-  margin: 0;
 }
-section,
-aside,
-pre {
-  padding: 8px;
-  margin: 8px 0;
-  border-radius: 0;
+h2 {
+  margin: 10px 0 6px;
 }
-input {
+.when {
+  font-size: 15pt;
+}
+.timeline {
+  margin-top: 10px;
+}
+.phase {
+  padding: 0;
+}
+.phase::before,
+.phase h2::before {
+  display: none;
+}
+.panel > label {
+  margin-bottom: 8px;
+}
+li > label,
+li > p > label {
+  min-height: 0;
+  padding: 4px 0;
+}
+input[type="checkbox"] {
+  appearance: auto;
   width: 14px;
   height: 14px;
 }
+input[type="checkbox"]:checked::after {
+  display: none;
+}
+.next {
+  background: none;
+  box-shadow: none;
+  font-weight: 400;
+}
+article a[href^="tel:"] {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  font-size: inherit;
+}
+.document {
+  border: 0;
+}
+.bar {
+  padding: 0;
+}
+pre {
+  padding: 8px 0;
+  font-size: 10pt;
+}
+.fill {
+  font-size: inherit;
+}
 footer {
-  margin: 10px 0;
-  padding: 4px 0;
+  margin-top: 10px;
   font-size: 9pt;
 }
-footer a {
+footer ul {
   display: block;
 }
 footer a::after {
   content: " (" attr(href) ")";
 }
-section,pre,label {break-inside:auto}
-label:has(input[type=checkbox]) {break-inside:avoid}
-h2,h3 {break-after:avoid}
-pre {font-size:9pt}
-.log {display:none}
-.log + #export[hidden] {display:block!important;overflow-wrap:normal}
+label:has(input[type="checkbox"]) {
+  break-inside: avoid;
+}
+h2,
+h3 {
+  break-after: avoid;
+}
+.log {
+  display: none;
+}
+.log + #export[hidden] {
+  display: block !important;
+  overflow-wrap: normal;
+}
