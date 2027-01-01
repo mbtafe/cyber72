@@ -56,8 +56,8 @@ for(const lang of ['lt','en']){
     }
     const article=content
     content=''
-    if(i===1) content+=tree.questions.map(q=>`<label>${esc(q[lang])}<select name="${esc(q.id)}"><option value="">—</option>${q.options.map(o=>`<option value="${esc(o.value)}">${esc(o[lang])}</option>`).join('')}</select><small>${esc(q['help_'+lang]||'')} <a href="${esc(q.source_url)}">${t('Šaltinis','Source')}</a></small></label>`).join('')
-    if(i<2) content+=`<label>${t('Kada pastebėjote incidentą?','When did you notice the incident?')} <small id="zone"></small><input type="datetime-local"></label><div id="timers" data-tree="${esc(JSON.stringify(i?tree:{clocks:[{id:'72',lt:'72 val.',en:'72 hours',anchor:'awareness',offset:{hours:72},applies_if:{}}]}))}"></div>`
+    if(i===1) content+=tree.questions.map(q=>`<label>${esc(q[lang])}<select name="${esc(q.id)}"><option value="">—</option>${q.options.map(o=>`<option value="${esc(o.value)}">${esc(o[lang])}</option>`).join('')}</select><small>${esc(q['help_'+lang]||'')} <a href="${esc(t(q.source_url,q.source_url.replace('/legal-content/LT/','/legal-content/EN/')))}">${t('Šaltinis','Source')}</a></small></label>`).join('')
+    if(i<2) content+=`<label>${i?t('Kada sužinojote apie incidentą? Abejojate – rašykite pirmo rimto įtarimo laiką.','When did you become aware of the incident? If in doubt, enter the time of your first serious suspicion.'):t('Kada pastebėjote incidentą?','When did you notice the incident?')} <small id="zone"></small><input type="datetime-local"></label><div id="timers" data-tree="${esc(JSON.stringify(i?tree:{clocks:[{id:'72',lt:'72 val. nuo pastebėjimo',en:'72 hours from noticing',note_lt:'Tai orientyras, ne jūsų teisinis terminas. Kai kurie pranešimai privalomi per 4 ar 24 val. – pasitikrinkite skiltyje „Teisė“. ',note_en:'This is a guide, not your legal deadline. Some reports are due within 4 or 24 hours: check the Legal section. ',anchor:'awareness',offset:{hours:72},applies_if:{}}]}))}"></div>`
     emit(url(i),`<!doctype html>
 <html lang="${lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
@@ -69,7 +69,7 @@ for(const lang of ['lt','en']){
 <main><h1>${title}</h1>${directory}${content?'<section>'+content+'</section>':''}<article>${article}</article></main>
 <footer>${t('Tai nėra teisinė konsultacija. Peržiūrėta','Not legal advice. Last reviewed')} ${date} · ${t('Šaltiniai','Sources')} ${links}
 <p>MB „Tafe“, ${t('kodas','code')} 308026391, Laisvės al. 85E-5, Kaunas, LT-44297, hello@tafe.lt</p>
-${t('Žymos saugomos šioje naršyklėje. Laikai ir atsakymai lieka šiame skirtuke. Įvesti duomenys nesiunčiami. Serveris gali registruoti IP adresus.','Checks stay in this browser. Times and answers stay in this tab. Inputs are never sent. The host may log IP addresses.')}</footer></html>`)
+${t('Žymos saugomos šioje naršyklėje. Laikai ir atsakymai lieka šiame skirtuke. Įvesti duomenys nesiunčiami. Svetainę talpina „GitHub Pages“: saugumo tikslais ji registruoja ir saugo lankytojų IP adresus','Checks stay in this browser. Times and answers stay in this tab. Inputs are never sent. The site is hosted on GitHub Pages, which logs and stores visitors’ IP addresses for security')} (<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub</a>).</footer></html>`)
   })
 }
 const files=readdirSync('dist')

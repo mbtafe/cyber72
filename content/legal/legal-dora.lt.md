@@ -37,7 +37,7 @@ Kiekvienas terminas skaičiuojamas nuo kito momento ([Reglamento (ES) 2025/301 5
 
 - **Priskyrėte dideliems vėliau nei per 24 val.?** Pradinį pranešimą pateikite per 4 val. nuo priskyrimo.
 - **Nespėjate?** Iki termino pabaigos praneškite Lietuvos bankui, kad vėluojate ir kodėl.
-- **Terminas tenka nedarbo dienai?** Galima pateikti iki kitos darbo dienos 12 val. Pradiniam ir tarpiniam pranešimui ši išimtis negalioja bankams, pagrindinėms sandorio šalims, prekybos vietoms ir esminiams ar svarbiems subjektams.
+- **Terminas tenka nedarbo dienai?** Galima pateikti iki kitos darbo dienos 12 val. Pradiniam ir tarpiniam pranešimui ši išimtis negalioja bankams, pagrindinėms sandorio šalims, prekybos vietoms, esminiams ar svarbiems subjektams ir įstaigoms, kurioms apie tai pranešė Lietuvos bankas (5 str. 5–6 d.).
 
 Lietuvos banko [ataskaitų kalendoriuje](https://www.lb.lt/lt/ataskaitu-teikimo-kalendorius?ff=1&frd_type%5B%5D=7) parašyta „4 valandos po incidento identifikavimo“. Kad nesuklystumėte, priskyrimo neatidėliokite.
 

@@ -65,8 +65,14 @@ if(input){
       }
       times[key]=+start
     }
+    if(Object.values(answers).some(value=>!value)){
+      const warning=document.createElement('p')
+      warning.textContent=t('Atsakykite į visus klausimus: kol bent vienas neatsakytas, dalies terminų nerodome. Nežinote – rinkitės „Nežinau“.','Answer every question: while any is blank, some deadlines are not shown. If you do not know, choose “Not sure”.')
+      root.append(warning)
+    }
     if(!clocks.length && Object.values(answers).every(Boolean)){
       root.textContent=t('Pagal atsakymus terminų nerasta. Galite savanoriškai pranešti.','No matching deadlines. You can report voluntarily.')
+      if(answers.personal_data!=='no') root.append(t(' Paveikti asmens duomenys? Pažeidimą vis tiek užrašykite savo žurnale (BDAR 33 str. 5 d.). ',' Personal data affected? You must still record the breach in your own log (GDPR Art. 33(5)). '))
       for(const [name,url] of [['NKSC','https://www.nksc.lt/pranesti-incidenta.html'],[t('Policija','Police'),'https://www.epolicija.lt/']]){
         const link=document.createElement('a')
         link.href=url
@@ -80,8 +86,8 @@ if(input){
       root.append(title)
       if(c.source_url){
         const source=document.createElement('a')
-        source.href=c.source_url
-        source.textContent=(lang==='en'?c.authority_en||c.authority:c.authority)+' · '+c.legal_basis
+        source.href=lang==='en'?c.source_url.replace('/legal-content/LT/','/legal-content/EN/'):c.source_url
+        source.textContent=(lang==='en'?c.authority_en||c.authority:c.authority)+' · '+(lang==='en'?c.legal_basis_en:c.legal_basis)
         root.append(source)
       }
       root.append(c['note_'+lang]||'')
@@ -92,7 +98,7 @@ if(input){
         root.append(link)
       }
       const note=c['counts_from_'+lang]
-      if(note) root.append(note+' ')
+      if(note) root.append(' '+note+' ')
       const {state,end}=due(c,times)
       if(state==='now'){
         root.append(t('Veikite dabar','Act now'))

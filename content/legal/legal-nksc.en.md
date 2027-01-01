@@ -26,7 +26,7 @@ NKSC is Lithuania’s National Cyber Security Centre. Only companies on its regi
 
 The duties start **only on the day you are registered** in the system run by NKSC ([Art. 11(2), in Lithuanian](https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/f6958c2085dd11e495dc9901227533ee/asr)).
 
-Companies usually get on the register if they work in a sector listed in Annex 1 or 2 of the law and are larger than a small enterprise: 50 or more staff, or above both financial limits ([Art. 11(3)–(4)](https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/f6958c2085dd11e495dc9901227533ee/asr)). Examples are energy, transport, health, water, cloud and IT services, food and some manufacturing.
+Companies usually get on the register if they work in a sector listed in Annex 1 or 2 of the law and are larger than a small enterprise: 50 or more staff, or above both financial limits ([Art. 11(3)–(4)](https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/f6958c2085dd11e495dc9901227533ee/asr)). Examples are energy, transport, health, water, cloud and IT services, food and some manufacturing. In Annex 2 sectors, that activity must also bring in more than 50% of annual income (Art. 11(4)(1)).
 
 Size does not matter if you provide hosting, domain registration or public telecom services.
 

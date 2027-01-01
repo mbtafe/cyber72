@@ -37,7 +37,7 @@ Each deadline counts from a different moment ([Regulation (EU) 2025/301, Art. 5]
 
 - **Classified it as major after the first 24 hours?** Submit the initial notification within 4 hours of classifying it.
 - **Cannot make it?** Before the deadline ends, tell the Bank of Lithuania that you will be late and why.
-- **Deadline on a non-working day?** You may submit by noon on the next working day. For the initial notification and intermediate report this does not apply to banks, central counterparties, trading venues and essential or important entities.
+- **Deadline on a non-working day?** You may submit by noon on the next working day. For the initial notification and intermediate report this does not apply to banks, central counterparties, trading venues, essential or important entities, and entities the Bank of Lithuania has notified (Art. 5(5)–(6)).
 
 The Bank of Lithuania’s [reporting calendar (Lithuanian)](https://www.lb.lt/lt/ataskaitu-teikimo-kalendorius?ff=1&frd_type%5B%5D=7) says “4 hours after the incident is identified”. To be safe, do not put off the classification.
 
