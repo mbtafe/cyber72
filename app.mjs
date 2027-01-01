@@ -15,7 +15,7 @@ if($('#copy')) $('#copy').onclick=async()=>{
   try {
     await navigator.clipboard.writeText($('#export').textContent)
     $('output').textContent=t('Nukopijuota','Copied')
-  } catch { $('output').textContent=t('Pažymėkite ir nukopijuokite tekstą.','Select and copy the text manually.') }
+  } catch { $('#export').hidden=false; $('output').textContent=t('Pažymėkite ir nukopijuokite tekstą.','Select and copy the text manually.') }
 }
 const input=$('[type=datetime-local]')
 if(input){
@@ -35,6 +35,16 @@ if(input){
     root.before(label)
     fields.set(key,field)
   }
+  const controls=new Map(fields)
+  for(const select of document.querySelectorAll('select')) controls.set(select.name,select)
+  const prefix='cyber72:'+ (tree.questions?'legal:':'plan:')
+  function restore(){
+    try {
+      for(const [key,control] of controls) control.value=sessionStorage.getItem(prefix+key)??control.value
+    } catch {}
+    render()
+  }
+  window.addEventListener('pageshow',restore)
   function render(){
     root.replaceChildren()
     const answers=Object.fromEntries(Array.from(document.querySelectorAll('select'),s=>[s.name,s.value]))
@@ -47,6 +57,10 @@ if(input){
       const start=new Date(field.value)
       if(start.getHours()!==Number(field.value.split('T')[1].slice(0,2)) || isNaN(+start)){
         root.textContent=t('Toks vietos laikas negalioja.','Invalid local time.')
+        return
+      }
+      if(+start>Date.now()){
+        root.textContent=t('Laikas negali būti ateityje.','Time cannot be in the future.')
         return
       }
       times[key]=+start
@@ -64,10 +78,13 @@ if(input){
       const title=document.createElement('h2')
       title.textContent=c[lang]
       root.append(title)
-      const source=document.createElement('a')
-      source.href=c.source_url
-      source.textContent=(lang==='en'?c.authority_en||c.authority:c.authority)+' · '+c.legal_basis
-      root.append(source,c['note_'+lang]||'')
+      if(c.source_url){
+        const source=document.createElement('a')
+        source.href=c.source_url
+        source.textContent=(lang==='en'?c.authority_en||c.authority:c.authority)+' · '+c.legal_basis
+        root.append(source)
+      }
+      root.append(c['note_'+lang]||'')
       if(c.template){
         const link=document.createElement('a')
         link.href=(c.template==='incident-log'?'templates':c.template)+(lang==='en'?'.en':'')+'.html'
@@ -87,7 +104,7 @@ if(input){
       }
       const time=document.createElement('time')
       time.dateTime=new Date(end).toISOString()
-      time.textContent=new Date(end).toLocaleString(lang,{timeZoneName:'short'})
+      time.textContent=new Date(end).toLocaleString(lang==='en'?'en-GB':'lt',{timeZoneName:'short'})
       const timer=document.createElement('strong')
       timer.role='timer'
       timer.dataset.end=end
@@ -102,8 +119,13 @@ if(input){
       timer.textContent=left??t('Terminas praėjo','Expired')
     }
   }
-  document.addEventListener('input',render)
-  render()
+  document.addEventListener('input',()=>{
+    try {
+      for(const [key,control] of controls) sessionStorage.setItem(prefix+key,control.value)
+    } catch {}
+    render()
+  })
+  restore()
   setInterval(tick,1000)
 }
 if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js')

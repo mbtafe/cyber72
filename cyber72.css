@@ -209,3 +209,9 @@ details {margin-block:12px}
 article > ul:has(input) {background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:12px}
 article > ul:has(input) li:first-child label {border-top:none}
 pre code {white-space:pre-wrap;overflow-wrap:anywhere}
+@media screen and (max-width:470px){
+  nav {display:grid;grid-template-columns:repeat(3,1fr)}
+  nav a {justify-content:center}
+  table {display:block;overflow-x:auto}
+  td,th {min-width:9rem}
+}

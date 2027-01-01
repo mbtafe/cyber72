@@ -51,7 +51,8 @@ for(const lang of ['lt','en']){
       const text=parts[2].slice(0,end).trim()
       const file=ids[i]+'.'+lang+'.txt'
       emit(file,text)
-      content=render(parts[0])+`<h2>${parts[1]}</h2><pre id="export">${esc(text)}</pre><div class="row"><button id="copy">${t('Kopijuoti','Copy')}</button><a class="download" download href="${file}">${t('Atsisiųsti','Download')}</a></div><output></output>`+render(parts[2].slice(end))
+      const log=['Log','Žurnalas'].includes(parts[1])
+      content=render(parts[0])+`<h2>${parts[1]}</h2>${log?render(text):''}<pre id="export" ${log?'hidden':''}>${esc(text)}</pre><div class="row"><button id="copy">${t('Kopijuoti','Copy')}</button><a class="download" download href="${file}">${t('Atsisiųsti','Download')}</a></div><output></output>`+render(parts[2].slice(end))
     }
     const article=content
     content=''
@@ -68,7 +69,7 @@ for(const lang of ['lt','en']){
 <main><h1>${title}</h1>${directory}${content?'<section>'+content+'</section>':''}<article>${article}</article></main>
 <footer>${t('Tai nėra teisinė konsultacija. Peržiūrėta','Not legal advice. Last reviewed')} ${date} · ${t('Šaltiniai','Sources')} ${links}
 <p>MB „Tafe“, ${t('kodas','code')} 308026391, Laisvės al. 85E-5, Kaunas, LT-44297, hello@tafe.lt</p>
-${t('Žymos saugomos šioje naršyklėje. Įvesti duomenys nesiunčiami. Serveris gali registruoti IP adresus.','Checks stay in this browser. Inputs are never sent. The host may log IP addresses.')}</footer></html>`)
+${t('Žymos saugomos šioje naršyklėje. Laikai ir atsakymai lieka šiame skirtuke. Įvesti duomenys nesiunčiami. Serveris gali registruoti IP adresus.','Checks stay in this browser. Times and answers stay in this tab. Inputs are never sent. The host may log IP addresses.')}</footer></html>`)
   })
 }
 const files=readdirSync('dist')

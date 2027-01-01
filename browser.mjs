@@ -30,9 +30,16 @@ try {
     await box.waitFor()
     assert(await box.isChecked())
     const time = page.locator('input[type=datetime-local]').first()
+    for(const home of ['index.en.html','index.html']){
+      await page.goto(new URL(home,page.url()).href)
+      assert.doesNotMatch(await page.locator('body').innerText(),/undefined/)
+      assert.equal(await page.locator('#timers a').count(),0)
+    }
     await time.fill('2020-01-01T10:00')
     await page.locator('[data-expired=true]').first().waitFor()
     await time.fill('2099-01-01T10:00')
+    await page.getByText('Laikas negali būti ateityje.').waitFor()
+    await time.fill(await page.evaluate(()=>new Date(Date.now()-60000-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16)))
     await page.locator('[data-expired=false]').first().waitFor()
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
     await page.goto(new URL("legal.en.html",page.url()).href)
@@ -40,8 +47,14 @@ try {
       await page.locator('select[name='+name+']').selectOption(value)
     }
     await page.getByText(/Starts when you submit/).first().waitFor()
-    await page.locator('input[type=datetime-local]:visible').nth(1).fill("2027-01-31T12:00")
-    assert.match(await page.locator("time").first().getAttribute("datetime"),/^2027-02-28T21:59:59/)
+    await page.locator('input[type=datetime-local]:visible').nth(1).fill("2025-01-31T12:00")
+    assert.match(await page.locator("time").first().getAttribute("datetime"),/^2025-02-28T21:59:59/)
+    await page.getByText('Open template').first().click()
+    await page.waitForURL(/nksc-early-warning.en.html/)
+    await page.goBack()
+    await page.locator('[role=timer]').first().waitFor()
+    await page.reload()
+    await page.locator('[role=timer]').first().waitFor()
     for(const [name,value] of Object.entries({entity:'no',personal_data:'no',people_risk:'unlikely',sector:'none'})){
       await page.locator('select[name='+name+']').selectOption(value)
     }
