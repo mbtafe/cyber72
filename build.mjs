@@ -90,6 +90,8 @@ for(const lang of ['lt','en']){
         marks.push(`<a href="#group-${marks.length+1}">${heading}</a>`)
         return `<h2 id="group-${marks.length}">${heading}</h2>`
       })
+      // A phone puts the number on its own row, so a dash with no hours before it would start the next one.
+      article=article.replace(/(<a href="tel:[^"]*">[^<]*<\/a>) – /g,'$1<span class="dash"> – </span>')
       jump=`<div class="jump groups screen" role="navigation" aria-label="${onPage}">${marks.join('')}</div>`
     }
     content=''
