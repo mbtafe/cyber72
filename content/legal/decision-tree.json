@@ -448,8 +448,8 @@
       "source_url": "https://eur-lex.europa.eu/legal-content/LT/TXT/?uri=CELEX:32025R0301",
       "counts_from_lt": "Per 4 val. nuo priskyrimo dideliems incidentams, bet ne vėliau kaip 24 val. nuo sužinojimo",
       "counts_from_en": "Within 4 hours of classifying the incident as major, and no later than 24 hours from becoming aware",
-      "note_lt": "Tik jei incidentas didelis pagal DORA. Čia rodoma vėliausia riba – 24 val. Jei incidentą jau priskyrėte dideliems pagal DORA, turite tik 4 val. nuo to momento. Priskyrėte vėliau nei per 24 val.? Tada 4 val. nuo priskyrimo.",
-      "note_en": "Only if the incident is major under DORA. The clock shows the outer limit of 24 hours. If you have already classified the incident as major under DORA, you have only 4 hours from that moment. Classified it after the first 24 hours? Then 4 hours from classification.",
+      "note_lt": "Tik jei incidentas didelis pagal DORA. Čia rodoma vėliausia riba – 24 val. Jei incidentą jau priskyrėte dideliems pagal DORA, turite tik 4 val. nuo to momento. Priskyrėte vėliau nei per 24 val.? Tada 4 val. nuo priskyrimo. NEPATIKRINTA: jei esate registre, o incidentas didelis tik pagal NKSC kriterijus, pasiklauskite NKSC arba Lietuvos banko. Kol neatsakė, laikykitės NKSC terminų: 24 val. ir 72 val. nuo sužinojimo.",
+      "note_en": "Only if the incident is major under DORA. The clock shows the outer limit of 24 hours. If you have already classified the incident as major under DORA, you have only 4 hours from that moment. Classified it after the first 24 hours? Then 4 hours from classification. UNVERIFIED: if you are on the register and the incident is significant only by the NKSC criteria, ask NKSC or the Bank of Lithuania. Until they answer, follow the NKSC deadlines: 24 and 72 hours from becoming aware.",
       "earlier_of": {
         "event": "dora-classification",
         "offset": {

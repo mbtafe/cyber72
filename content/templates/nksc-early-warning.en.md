@@ -37,5 +37,5 @@ Subject: Early warning of a cyber incident – {{company_name}}
 - `{{suspected_malicious}}` and `{{cross_border_impact}}`: “yes”, “no” or “not known yet”.
 - `{{incident_summary}}`: 1–3 sentences. For example: “Files on a server are encrypted and a ransom note was found.”
 - Give a phone and e-mail that are outside the affected system.
-- Financial entity under DORA: report a major incident to the Bank of Lithuania through [REGATA](https://www.lb.lt/lt/regata); this 24-hour warning does not apply.
+- Financial entity under DORA: report an incident that is major under DORA to the Bank of Lithuania through [REGATA](https://www.lb.lt/lt/regata); this 24-hour warning then does not apply.
 - Keep the text you sent and write down the time: the month for the final report runs from it.

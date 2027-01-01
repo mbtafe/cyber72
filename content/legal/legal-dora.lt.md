@@ -51,7 +51,7 @@ Per Lietuvos banko sistemą [REGATA](https://www.lb.lt/lt/regata): JSON failu ar
 
 ## Ar reikia pranešti ir NKSC
 
-- **Didelis incidentas:** atskiras 24 val. perspėjimas NKSC pagal Kibernetinio saugumo įstatymą netaikomas, nes DORA pripažinta lygiaverte ([įstatymo 1 str. 3–5 d.](https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/f6958c2085dd11e495dc9901227533ee/asr), [Nutarimo Nr. 818 sąrašas](https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/94365031a53411e8aa33fe8f0fea665f/asr)). Lietuvos bankas skelbia taikantis „vieno langelio“ principą ir duomenimis keičiasi su NKSC ([2025-07-31](https://www.lb.lt/lt/naujienos/lietuvos-bankas-ir-nksc-stiprina-bendradarbiavima-naudos-automatizuota-incidentu-valdymo-platforma)).
+- **Incidentas didelis pagal DORA:** atskirų pranešimų NKSC apie didelį incidentą (24 val., 72 val. ir galutinės ataskaitos) pagal Kibernetinio saugumo įstatymą teikti nereikia, nes DORA pripažinta lygiaverte ([įstatymo 1 str. 3–5 d.](https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/f6958c2085dd11e495dc9901227533ee/asr), [Nutarimo Nr. 818 sąrašas](https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/94365031a53411e8aa33fe8f0fea665f/asr)). Lietuvos bankas skelbia taikantis „vieno langelio“ principą ir duomenimis keičiasi su NKSC ([2025-07-31](https://www.lb.lt/lt/naujienos/lietuvos-bankas-ir-nksc-stiprina-bendradarbiavima-naudos-automatizuota-incidentu-valdymo-platforma)).
 - **VDAI** pranešti vis tiek reikia, jei [paveikti asmens duomenys](legal-vdai).
 
 > NEPATIKRINTA: jei esate ir registruotas kibernetinio saugumo subjektas, pagal sąrašo tekstą apie **nedidelius** incidentus NKSC pranešti vis tiek reikėtų, nes toks atvejis į lygiavertiškumo sąrašą neįtrauktas. Praktikos neradome – pasiklauskite Lietuvos banko arba NKSC.

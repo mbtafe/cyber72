@@ -51,7 +51,7 @@ Through the Bank of Lithuania’s [REGATA](https://www.lb.lt/lt/regata) system: 
 
 ## Do you also report to NKSC
 
-- **Major incident:** the separate 24-hour warning to NKSC under the Law on Cybersecurity does not apply, because DORA is recognised as equivalent ([Art. 1(3)–(5) of the law](https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/f6958c2085dd11e495dc9901227533ee/asr), [list in Resolution No 818](https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/94365031a53411e8aa33fe8f0fea665f/asr)). The Bank of Lithuania says it works as a one-stop shop and exchanges data with NKSC ([31 July 2025](https://www.lb.lt/lt/naujienos/lietuvos-bankas-ir-nksc-stiprina-bendradarbiavima-naudos-automatizuota-incidentu-valdymo-platforma)).
+- **Incident is major under DORA:** separate NKSC reports on a significant incident (24-hour, 72-hour and final) are not required under the Law on Cybersecurity, because DORA is recognised as equivalent ([Art. 1(3)–(5) of the law](https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/f6958c2085dd11e495dc9901227533ee/asr), [list in Resolution No 818](https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/94365031a53411e8aa33fe8f0fea665f/asr)). The Bank of Lithuania says it works as a one-stop shop and exchanges data with NKSC ([31 July 2025](https://www.lb.lt/lt/naujienos/lietuvos-bankas-ir-nksc-stiprina-bendradarbiavima-naudos-automatizuota-incidentu-valdymo-platforma)).
 - **VDAI** must still be notified if [personal data is affected](legal-vdai).
 
 > UNVERIFIED: if you are also a registered cybersecurity entity, the wording of the list suggests you would still report **minor** incidents to NKSC, because that case is not on the equivalence list. We found no published practice, so ask the Bank of Lithuania or NKSC.

@@ -12,7 +12,7 @@ sources:
   - https://www.nksc.lt/doc/en/NKSC-CERT-LT_RFC2350_EN.pdf
 ---
 
-NKSC – Nacionalinis kibernetinio saugumo centras. Jam privalo pranešti tik įmonės, įrašytos į Kibernetinio saugumo subjektų registrą. Visi kiti gali pranešti savanoriškai.
+NKSC – Nacionalinis kibernetinio saugumo centras. Jam privalo pranešti tik įmonės, įrašytos į Kibernetinio saugumo subjektų registrą. Visi kiti gali pranešti savanoriškai. Finansų įstaigoms, kurioms taikoma DORA, yra išimtis – žr. „Terminai“.
 
 ## Pirmi veiksmai
 
@@ -57,6 +57,10 @@ Užtenka vieno iš trijų ([Nacionalinio plano 9 p.](https://e-seimas.lrs.lt/por
 | Pranešimas | 72 val. | Nuo to paties sužinojimo momento |
 | Tarpinė ataskaita | NKSC nurodytas | Tik NKSC paprašius |
 | Galutinė ataskaita | 1 mėnuo | Nuo ankstyvojo perspėjimo pateikimo |
+
+**Finansų įstaigoms, kurioms taikoma DORA:** jei incidentas didelis pagal DORA, šios lentelės terminai netaikomi. Vietoj to praneškite Lietuvos bankui [DORA terminais](legal-dora) – pirmas pranešimas gali būti privalomas jau per 4 val. ([įstatymo 1 str. 3–5 d.](https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/f6958c2085dd11e495dc9901227533ee/asr), [Nutarimo Nr. 818 sąrašas](https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/94365031a53411e8aa33fe8f0fea665f/asr)). Išimtis negalioja vien todėl, kad teikiate IT paslaugas finansų įstaigai.
+
+> NEPATIKRINTA: ar finansų įstaiga, esanti registre, turi pranešti NKSC, kai incidentas nėra didelis pagal DORA. Nedideliems incidentams išimtis į sąrašą neįrašyta. Pasiklauskite NKSC (1843) arba Lietuvos banko, o kol neatsakė, laikykitės šio puslapio terminų.
 
 Jei po mėnesio incidentas dar tęsiasi, pateikite pažangos ataskaitą, o galutinę – per mėnesį nuo suvaldymo. Kol incidentas tęsiasi, 72 val. pranešimo informaciją atnaujinkite kas mėnesį ([Plano 15 p.](https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/94365031a53411e8aa33fe8f0fea665f/asr)).
 

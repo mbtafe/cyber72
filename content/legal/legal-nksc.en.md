@@ -12,7 +12,7 @@ sources:
   - https://www.nksc.lt/doc/en/NKSC-CERT-LT_RFC2350_EN.pdf
 ---
 
-NKSC is Lithuania’s National Cyber Security Centre. Only companies on its register of cybersecurity entities must report to it. Everyone else may report voluntarily.
+NKSC is Lithuania’s National Cyber Security Centre. Only companies on its register of cybersecurity entities must report to it. Everyone else may report voluntarily. There is an exception for financial entities under DORA: see “Deadlines”.
 
 ## First steps
 
@@ -57,6 +57,10 @@ One of these three is enough ([National plan, point 9, in Lithuanian](https://e-
 | Notification | 72 hours | The same moment of becoming aware |
 | Intermediate report | Set by NKSC | Only if NKSC asks |
 | Final report | 1 month | Submitting the early warning |
+
+**Financial entities under DORA:** if the incident is major under DORA, the deadlines in this table do not apply. Report to the Bank of Lithuania by the [DORA deadlines](legal-dora) instead; the first notification may be due within 4 hours ([Art. 1(3)–(5) of the law](https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/f6958c2085dd11e495dc9901227533ee/asr), [list in Resolution No 818](https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/94365031a53411e8aa33fe8f0fea665f/asr)). Providing IT services to a financial entity does not by itself give you this exception.
+
+> UNVERIFIED: whether a financial entity on the register must report to NKSC when the incident is not major under DORA. The list does not include an exception for minor incidents. Ask NKSC (1843) or the Bank of Lithuania and, until they answer, follow the deadlines on this page.
 
 If the incident is still going on after a month, submit a progress report, and the final report within one month of containing it. While it continues, update the information from the 72-hour notification every month ([Plan, point 15](https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/94365031a53411e8aa33fe8f0fea665f/asr)).
 
