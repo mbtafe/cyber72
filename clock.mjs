@@ -11,12 +11,13 @@ export function deadline(start, {hours, months, days}) {
   return +end
 }
 
+const clockFace = seconds => [Math.floor(seconds/3600), Math.floor(seconds/60)%60, seconds%60]
+  .map(n => String(n).padStart(2,'0')).join(':')
 export function remaining(end, now = Date.now()) {
   const seconds = Math.ceil((end-now)/1000)
-  if (seconds <= 0) return null
-  return [Math.floor(seconds/3600), Math.floor(seconds/60)%60, seconds%60]
-    .map(n => String(n).padStart(2,'0')).join(':')
+  return seconds <= 0 ? null : clockFace(seconds)
 }
+export const elapsed = (start, now = Date.now()) => clockFace(Math.max(0, Math.floor((now-start)/1000)))
 
 export function applicable(tree, answers) {
   return tree.clocks.filter(c => Object.entries(c.applies_if)

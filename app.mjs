@@ -2,7 +2,7 @@ import {applicable,due,remaining} from './clock.mjs'
 const $ = s=>document.querySelector(s)
 const lang=document.documentElement.lang
 const t=(lt,en)=>lang==='lt'?lt:en
-$('#print').onclick=()=>window.print()
+if($('#print')) $('#print').onclick=()=>window.print()
 for(const box of document.querySelectorAll('[type=checkbox]')){
   const key='cyber72:'+box.id
   try { box.checked=localStorage.getItem(key)==='1' } catch {}
@@ -154,17 +154,7 @@ if(input){
 if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js')
 function highlight(){
   document.querySelector('.next')?.classList.remove('next')
-  const next=document.querySelector('input[type=checkbox]:not(:checked)')?.closest('label')
-  next?.classList.add('next')
-  for(const link of document.querySelectorAll('.phases a')){
-    const phase=$(link.getAttribute('href'))
-    const boxes=[...phase.querySelectorAll('[type=checkbox]')]
-    const done=boxes.filter(box=>box.checked).length
-    link.querySelector('small').textContent=done+'/'+boxes.length
-    link.classList.toggle('done',done===boxes.length)
-    if(phase.contains(next)) link.setAttribute('aria-current','step')
-    else link.removeAttribute('aria-current')
-  }
+  document.querySelector('input[type=checkbox]:not(:checked)')?.closest('label')?.classList.add('next')
 }
 document.addEventListener('change',highlight)
 highlight()

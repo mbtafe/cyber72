@@ -41,25 +41,11 @@ h1 {
   font-size: 18pt;
   margin: 10px 0;
 }
-h2,
-.what {
+h2 {
   font-size: 13pt;
 }
 h2 {
   margin: 10px 0 6px;
-}
-.when {
-  font-size: 15pt;
-}
-.timeline {
-  margin-top: 10px;
-}
-.phase {
-  padding: 0;
-}
-.phase::before,
-.phase h2::before {
-  display: none;
 }
 .panel > label {
   margin-bottom: 8px;
@@ -125,4 +111,45 @@ h3 {
 .log + #export[hidden] {
   display: block !important;
   overflow-wrap: normal;
+}
+/* Home page: every step and check, no artwork or controls. */
+body.home {
+  background: white;
+}
+.visual,
+.wave,
+.start,
+.first,
+.pager,
+.always,
+.all,
+.more summary,
+.done,
+#rail,
+dialog {
+  display: none;
+}
+#home h1 em {
+  font-style: normal;
+}
+.phones a,
+.templates a,
+.guides a {
+  margin-right: 12px;
+}
+.step {
+  margin-top: 10px;
+  break-inside: auto;
+}
+.step h2,
+.meta,
+.lead {
+  margin: 4px 0;
+}
+.meta span {
+  margin-right: 10px;
+}
+details.more::details-content {
+  content-visibility: visible;
+  display: block;
 }
