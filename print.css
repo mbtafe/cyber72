@@ -1,0 +1,12 @@
+@page {margin:14mm}
+:root {color-scheme:light;--surface:white;--paper:white;--blue:black;--ink:black;--muted:black;--line:#888;--note:white;--soft:white}
+body {width:100%;font-size:11pt}
+nav,button,progress,.download,[role=timer],.screen {display:none}
+header,a,label {min-height:0;padding:3px 0}
+h1 {font-size:18pt;margin:10px 0}
+h2 {font-size:13pt;margin:0}
+section,aside,pre {padding:8px;margin:8px 0;border-radius:0}
+input {width:14px;height:14px}
+footer {margin:10px 0;padding:4px 0;font-size:9pt}
+footer a {display:block}
+footer a::after {content:" (" attr(href) ")"}

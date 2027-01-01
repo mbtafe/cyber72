@@ -1,0 +1,7 @@
+{
+ "last_reviewed":"2027-01-01",
+ "questions":[{"id":"log","lt":"Ar norite sekti žurnalo peržiūros laiką?","en":"Track a log review?",
+ "options":[{"value":"yes","lt":"Taip","en":"Yes"},{"value":"no","lt":"Ne","en":"No"}]}],
+ "clocks":[{"id":"review","lt":"Pavyzdys · 24 val.","en":"Example · 24 hours","anchor":"awareness","offset":{"hours":24},"applies_if":{"log":["yes"]},"template":"incident-log"},
+ {"id":"follow","lt":"Pavyzdys · mėnuo po peržiūros termino","en":"Example · one month after review deadline","anchor":"review","offset":{"months":1},"applies_if":{"log":["yes"]},"template":"incident-log"}]
+}

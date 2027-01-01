@@ -19,3 +19,11 @@ test('expiry',()=>{
   assert.equal(remaining(1,1),null)
   assert.equal(remaining(1,2),null)
 })
+import {applicable,due} from './clock.mjs'
+import tree from './content/legal/decision-tree.json' with {type:'json'}
+test('decision and chained calendar deadline',()=>{
+  assert.equal(applicable(tree,{log:'no'}).length,0)
+  assert.equal(applicable(tree,{log:'yes'}).length,2)
+  assert.equal(due(tree,'follow',Date.parse('2027-01-30T12:00')),Date.parse('2027-02-28T12:00'))
+  assert.throws(()=>due({clocks:[{id:'a',anchor:'a'}]},'a',0))
+})
