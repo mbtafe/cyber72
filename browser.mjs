@@ -42,13 +42,17 @@ try {
     await time.fill(await page.evaluate(()=>new Date(Date.now()-60000-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16)))
     await page.locator('[data-expired=false]').first().waitFor()
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+    const awareness=await time.inputValue()
+    const guide=await page.locator('#timers time').getAttribute('datetime')
     await page.goto(new URL("legal.en.html",page.url()).href)
+    assert.equal(await time.inputValue(),awareness)
     for(const [name,value] of Object.entries({entity:'yes',significant:'yes',financial:'no'})){
       await page.locator('select[name='+name+']').selectOption(value)
     }
     await page.getByText(/Starts when you submit/).first().waitFor()
+    assert.equal(await page.locator('#timers time[datetime="'+guide+'"]').count(),1)
     await page.locator('input[type=datetime-local]:visible').nth(1).fill("2025-01-31T12:00")
-    assert.match(await page.locator("time").first().getAttribute("datetime"),/^2025-02-28T21:59:59/)
+    assert.match(await page.locator("#timers time").last().getAttribute("datetime"),/^2025-02-28T21:59:59/)
     await page.getByText('Open template').first().click()
     await page.waitForURL(/nksc-early-warning.en.html/)
     await page.goBack()
@@ -59,10 +63,35 @@ try {
       await page.locator('select[name='+name+']').selectOption(value)
     }
     await page.getByText(/No matching deadlines/).waitFor()
+    for(const suffix of ['', '.en']){
+      await page.goto(new URL('index'+suffix+'.html',page.url()).href)
+      await time.fill('2025-01-01T10:00')
+      await page.goto(new URL('legal'+suffix+'.html',page.url()).href)
+      assert.equal(await time.inputValue(),'2025-01-01T10:00')
+      for(const [name,value] of Object.entries({entity:'no',significant:'no',financial:'no',personal_data:'no',people_risk:'unlikely',sector:'none'})){
+        await page.locator('select[name='+name+']').selectOption(value)
+      }
+      for(const media of ['print','screen']){
+        await page.emulateMedia({media})
+        assert.equal(await page.locator('input[type=datetime-local]:visible').count(),1)
+        assert(await time.isVisible())
+      }
+    }
     await ctx.grantPermissions(['clipboard-read','clipboard-write'])
     for(const file of (await readdir('dist')).filter(f=>f.endsWith('.html'))){
       await page.goto(new URL(file,page.url()).href)
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),file)
+      if(file.startsWith('legal') && await page.locator('table').count()){
+        const original=page.viewportSize()
+        for(const width of [320,375,1280]){
+          await page.setViewportSize({width,height:800})
+          assert(await page.locator('table,th,td').evaluateAll(nodes=>nodes.every(node=>{
+            const rect=node.getBoundingClientRect()
+            return rect.width>0 && rect.left>=0 && rect.right<=innerWidth && node.scrollWidth<=node.clientWidth+1
+          })),file+' at '+width)
+        }
+        await page.setViewportSize(original)
+      }
       if(!await page.locator('#copy').count()) continue
       const txt=await page.locator('[download]').getAttribute('href')
       const expected=await readFile('dist/'+txt,'utf8')

@@ -38,9 +38,10 @@ if(input){
   const controls=new Map(fields)
   for(const select of document.querySelectorAll('select')) controls.set(select.name,select)
   const prefix='cyber72:'+ (tree.questions?'legal:':'plan:')
+  const storageKey=key=>key==='awareness'?'cyber72:plan:awareness':prefix+key
   function restore(){
     try {
-      for(const [key,control] of controls) control.value=sessionStorage.getItem(prefix+key)??control.value
+      for(const [key,control] of controls) control.value=sessionStorage.getItem(storageKey(key))??control.value
     } catch {}
     render()
   }
@@ -53,7 +54,9 @@ if(input){
     for(const [key,field] of fields){
       const visible=key==='awareness'||clocks.some(c=>c.anchor===key||(c.earlier_of&&key==='classification'))
       field.parentElement.hidden=!visible
-      if(!visible||!field.value) continue
+    }
+    for(const [key,field] of fields){
+      if(field.parentElement.hidden||!field.value) continue
       const start=new Date(field.value)
       if(start.getHours()!==Number(field.value.split('T')[1].slice(0,2)) || isNaN(+start)){
         root.textContent=t('Toks vietos laikas negalioja.','Invalid local time.')
@@ -127,7 +130,7 @@ if(input){
   }
   document.addEventListener('input',()=>{
     try {
-      for(const [key,control] of controls) sessionStorage.setItem(prefix+key,control.value)
+      for(const [key,control] of controls) sessionStorage.setItem(storageKey(key),control.value)
     } catch {}
     render()
   })
