@@ -6,7 +6,18 @@ const emit = (name,data)=>write('dist/'+name,data)
 const esc = s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 rmSync('dist',{recursive:true,force:true})
 mkdirSync('dist')
-for(const file of ['app.mjs','clock.mjs','cyber72.css','print.css']) emit(file,load(file))
+for(const file of ['app.mjs','clock.mjs','cyber72.css','print.css','favicon.svg']) emit(file,load(file))
+// Convert each log row into a fillable record, keeping surrounding instructions.
+function plainLog(text){
+  return text.replace(/^\|.*\|(?:\n\|.*\|)+/gm,block=>{
+    const [headers,separator,...rows]=block.split('\n').map(line=>line.slice(1,-1).split('|').map(cell=>cell.trim()))
+    if(!separator.every(cell=>/^-+$/.test(cell)) || !rows.length) throw Error(block)
+    return rows.map(row=>{
+      if(row.length!==headers.length) throw Error(block)
+      return row.map((cell,i)=>headers[i]+' — '+cell).join('\n')
+    }).join('\n\n')
+  })
+}
 const tree = JSON.parse(load('content/legal/decision-tree.json'))
 const pages = ['runbooks/playbook','legal/legal-overview','templates/incident-log','runbooks/responders','runbooks/prepare','legal/contacts']
 for(const dir of ['legal','templates','runbooks']){
@@ -50,9 +61,10 @@ for(const lang of ['lt','en']){
       if(end<0) throw Error(path)
       const text=parts[2].slice(0,end).trim()
       const file=ids[i]+'.'+lang+'.txt'
-      emit(file,text)
-      const log=['Log','Žurnalas'].includes(parts[1])
-      content=render(parts[0])+`<h2>${parts[1]}</h2>${log?render(text):''}<pre id="export" ${log?'hidden':''}>${esc(text)}</pre><div class="row"><button id="copy">${t('Kopijuoti','Copy')}</button><a class="download" download href="${file}">${t('Atsisiųsti','Download')}</a></div><output></output>`+render(parts[2].slice(end))
+      const log=/^\|/m.test(text)
+      const exported=log?plainLog(text):text
+      emit(file,exported)
+      content=render(parts[0])+`<h2>${parts[1]}</h2>${log?'<div class="log">'+render(text).replaceAll('<table>','<div class="scroll" tabindex="0"><table>').replaceAll('</table>','</table></div>')+'</div>':''}<pre id="export" ${log?'hidden':''}>${esc(exported)}</pre><div class="row"><button id="copy">${t('Kopijuoti','Copy')}</button><a class="download" download href="${file}">${t('Atsisiųsti','Download')}</a></div><output></output>`+render(parts[2].slice(end))
     }
     const article=content
     content=''
@@ -62,7 +74,7 @@ for(const lang of ['lt','en']){
 <html lang="${lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>${title} · Cyber72</title><link rel="stylesheet" href="cyber72.css"><link rel="stylesheet" href="print.css" media="print">
+<title>${title} · Cyber72</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="cyber72.css"><link rel="stylesheet" href="print.css" media="print">
 <script type="module" src="app.mjs"></script>
 <header><a class="logo" href="${url(0)}">Cyber<b>72</b></a><div class="row screen"><a href="${url(i,t('en','lt'))}">${t('EN','LT')}</a><button id="print">${t('Spausdinti','Print')}</button></div></header>
 <nav>${labels.map((label,j)=>`<a href="${url(j)}" ${tab===j?'aria-current="page"':''}>${label}</a>`).join('')}</nav>

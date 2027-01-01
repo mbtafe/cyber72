@@ -78,8 +78,8 @@ Tik mokslo ir studijų įstaigoms, prijungtoms prie LITNET tinklo.
 Paveikti asmens duomenys.
 
 - Konsultacijos: [+370 5 212 7532](tel:+37052127532) (I–III 9–11 ir 13–15 val.) – [šaltinis](https://vdai.lrv.lt/lt/struktura-ir-kontaktai/kontaktai-1/)
-- Raštinė: [+370 5 279 1445](tel:+37052791445) – [šaltinis](https://vdai.lrv.lt/lt/struktura-ir-kontaktai/kontaktai-1/)
-- Raštinė: [+370 5 271 2804](tel:+37052712804) – [šaltinis](https://vdai.lrv.lt/lt/struktura-ir-kontaktai/kontaktai-1/)
+- Raštinė 1: [+370 5 279 1445](tel:+37052791445) – [šaltinis](https://vdai.lrv.lt/lt/struktura-ir-kontaktai/kontaktai-1/)
+- Raštinė 2: [+370 5 271 2804](tel:+37052712804) – [šaltinis](https://vdai.lrv.lt/lt/struktura-ir-kontaktai/kontaktai-1/)
 - Pasirašytiems dokumentams: [ada@ada.lt](mailto:ada@ada.lt)
 - [Kaip pranešti ir rekomenduojama forma](https://vdai.lrv.lt/lt/adsp-ir-dap/pranesimas-apie-asmens-duomenu-saugumo-pazeidima/)
 - [El. forma (reikia prisijungti)](https://www.epaslaugos.lt/portal/service/101223/2020)

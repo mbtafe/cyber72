@@ -48,6 +48,6 @@ Prašome šį raštą laikyti ir skundu dėl nusikalstamos veikos bei pradėti i
 - `{{attachments}}`: laiškai su antraštėmis, žinutės, išpirkos raštelis, kripto piniginių adresai, mokėjimų duomenys, žurnalų (logų) kopijos, ekrano nuotraukos.
 - `{{ransom_demand}}` ir `{{payment_details}}`: jei nėra – „nėra“.
 - Apie išpirkos reikalavimą praneškite prieš priimdami sprendimą. Mokėti asmenims iš ES sankcijų už kibernetines atakas sąrašo draudžiama ([Reglamento (ES) 2019/796 3 str. 2 d.](https://eur-lex.europa.eu/legal-content/LT/TXT/?uri=CELEX:32019R0796)).
-- Prieš ką nors trindami ar perinstaliuodami išsaugokite įrodymus.
+- Prieš ką nors trindami ar diegdami iš naujo išsaugokite įrodymus.
 - Sakinio apie skundą netrinkite: dėl paprasto sukčiavimo tyrimas paprastai pradedamas tik gavus nukentėjusiojo skundą ([BPK 167 str.](https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/TAIS.163482/asr), [BK 182 str. 5 d.](https://www.e-tar.lt/portal/lt/legalAct/TAR.2B866DFF7D43/asr)).
 - Užsirašykite pranešimo numerį: jo gali prašyti draudikas ir bankas.

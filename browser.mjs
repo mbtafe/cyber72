@@ -35,6 +35,9 @@ try {
       assert.doesNotMatch(await page.locator('body').innerText(),/undefined/)
       assert.equal(await page.locator('#timers a').count(),0)
     }
+    await time.fill('0027-01-01T10:00')
+    assert.equal(await time.getAttribute('aria-invalid'),'true')
+    assert.equal(await page.locator('#timers time').count(),0)
     await time.fill('2020-01-01T10:00')
     await page.locator('[data-expired=true]').first().waitFor()
     await time.fill('2099-01-01T10:00')
@@ -51,7 +54,13 @@ try {
     }
     await page.getByText(/Starts when you submit/).first().waitFor()
     assert.equal(await page.locator('#timers time[datetime="'+guide+'"]').count(),1)
-    await page.locator('input[type=datetime-local]:visible').nth(1).fill("2025-01-31T12:00")
+    assert.match(await page.locator('#timers').innerText(),/Answer every question/)
+    const submission=page.locator('input[type=datetime-local]:visible').nth(1)
+    await submission.fill('2019-01-01T12:00')
+    assert.match(await page.locator('#timers [role=alert]').innerText(),/Submission time.*cannot precede/)
+    assert.equal(await page.locator('#timers time[datetime="'+guide+'"]').count(),1)
+    await time.fill('2025-01-01T12:00')
+    await submission.fill("2025-01-31T12:00")
     assert.match(await page.locator("#timers time").last().getAttribute("datetime"),/^2025-02-28T21:59:59/)
     await page.getByText('Open template').first().click()
     await page.waitForURL(/nksc-early-warning.en.html/)
@@ -90,6 +99,24 @@ try {
             return rect.width>0 && rect.left>=0 && rect.right<=innerWidth && node.scrollWidth<=node.clientWidth+1
           })),file+' at '+width)
         }
+        await page.setViewportSize(original)
+      }
+      if(await page.locator('.log').count()){
+        const original=page.viewportSize()
+        for(const width of [320,375]){
+          await page.setViewportSize({width,height:800})
+          assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth &&
+            [...document.querySelectorAll('.log .scroll')].every(box=>
+              (box.querySelector('tr').cells.length<=2 || box.scrollWidth>box.clientWidth) && getComputedStyle(box).overflowX==='auto' &&
+              [...box.querySelectorAll('td,th')].every(cell=>getComputedStyle(cell).overflowWrap==='normal'))),file)
+        }
+        await page.setViewportSize({width:688,height:1000})
+        await page.emulateMedia({media:'print'})
+        assert(await page.locator('.log').isHidden())
+        assert(await page.locator('#export').isVisible())
+        assert(await page.locator('#export').evaluate(el=>el.scrollWidth<=el.clientWidth+1))
+        assert((await page.pdf({format:'A4'})).length>1000)
+        await page.emulateMedia({media:'screen'})
         await page.setViewportSize(original)
       }
       if(!await page.locator('#copy').count()) continue

@@ -64,3 +64,5 @@ section,pre,label {break-inside:auto}
 label:has(input[type=checkbox]) {break-inside:avoid}
 h2,h3 {break-after:avoid}
 pre {font-size:9pt}
+.log {display:none}
+.log + #export[hidden] {display:block!important;overflow-wrap:normal}

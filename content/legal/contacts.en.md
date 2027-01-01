@@ -78,8 +78,8 @@ Only for education and research institutions on the LITNET network.
 Personal data is affected.
 
 - Advice line: [+370 5 212 7532](tel:+37052127532) (Mon–Wed 9–11 and 13–15) – [source](https://vdai.lrv.lt/lt/struktura-ir-kontaktai/kontaktai-1/)
-- Office: [+370 5 279 1445](tel:+37052791445) – [source](https://vdai.lrv.lt/lt/struktura-ir-kontaktai/kontaktai-1/)
-- Office: [+370 5 271 2804](tel:+37052712804) – [source](https://vdai.lrv.lt/lt/struktura-ir-kontaktai/kontaktai-1/)
+- Office 1: [+370 5 279 1445](tel:+37052791445) – [source](https://vdai.lrv.lt/lt/struktura-ir-kontaktai/kontaktai-1/)
+- Office 2: [+370 5 271 2804](tel:+37052712804) – [source](https://vdai.lrv.lt/lt/struktura-ir-kontaktai/kontaktai-1/)
 - For signed documents: [ada@ada.lt](mailto:ada@ada.lt)
 - [How to notify, and the recommended form](https://vdai.lrv.lt/lt/adsp-ir-dap/pranesimas-apie-asmens-duomenu-saugumo-pazeidima/)
 - [Online form (login needed)](https://www.epaslaugos.lt/portal/service/101223/2020)

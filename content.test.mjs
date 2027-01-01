@@ -15,7 +15,12 @@ test('all pages, stable checklists and plain text exports',()=>{
         if(dir==='templates'){
           const body=md.match(/^## (?:Log|Text|Žurnalas|Tekstas)\n([\s\S]*?)^## /m)[1].trim()
           assert(body.length>0)
-          assert.equal(read('dist/'+file.replace(/md$/,'txt')),body)
+          const output=read('dist/'+file.replace(/md$/,'txt'))
+          if(/^\|/m.test(body)){
+            assert.doesNotMatch(output,/^\|/m)
+            assert.deepEqual(output.match(/{{.*?}}/g),body.match(/{{.*?}}/g))
+            assert(output.includes(' — {{'))
+          } else assert.equal(output,body)
         }
       }
     }

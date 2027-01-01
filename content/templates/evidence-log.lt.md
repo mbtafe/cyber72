@@ -29,7 +29,7 @@ Perdavimai
 ## Kaip pildyti
 
 - Originalų nekeiskite: dirbkite su kopija.
-- Failo santraukos (SHA-256) skaičiavimas:
+- Failo kontrolinės sumos (SHA-256) skaičiavimas:
 
 Windows (PowerShell)
 

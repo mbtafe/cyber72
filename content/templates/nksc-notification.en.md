@@ -55,6 +55,6 @@ Initial assessment
 - `{{significance}}`: “significant” or “minor”. `{{significance_criterion}}`: which criterion of [point 9 of the Plan](https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/94365031a53411e8aa33fe8f0fea665f/asr), or “not applicable”.
 - `{{indicators_of_compromise}}`: suspicious IP addresses, domains, file hashes, accounts. If none, write “none found”.
 - `{{disruption_extent}}`: how many hours, how many customers or workstations.
-- Financial entity under DORA: reports on a major incident go to the Bank of Lithuania through [REGATA](https://www.lb.lt/lt/regata).
+- Financial entity under DORA: report an incident that is major under DORA to the Bank of Lithuania through [REGATA](https://www.lb.lt/lt/regata); this notification then does not apply.
 - Do not include passwords or other secrets.
 - Personal data affected? Notify VDAI separately.

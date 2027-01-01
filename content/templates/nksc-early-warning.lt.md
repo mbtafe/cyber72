@@ -37,5 +37,5 @@ Tema: Ankstyvasis perspėjimas apie kibernetinį incidentą – {{company_name}}
 - `{{suspected_malicious}}` ir `{{cross_border_impact}}`: „taip“, „ne“ arba „dar nežinome“.
 - `{{incident_summary}}`: 1–3 sakiniai. Pvz.: „Serveryje užšifruoti failai, rastas išpirkos raštelis.“
 - Telefoną ir el. paštą nurodykite ne iš paveiktos sistemos.
-- Finansų įstaiga, kuriai taikoma DORA: apie didelį incidentą praneškite Lietuvos bankui per [REGATA](https://www.lb.lt/lt/regata); šis 24 val. perspėjimas netaikomas.
+- Finansų įstaiga, kuriai taikoma DORA: apie incidentą, didelį pagal DORA, praneškite Lietuvos bankui per [REGATA](https://www.lb.lt/lt/regata); šis 24 val. perspėjimas tada netaikomas.
 - Išsaugokite išsiųstą tekstą ir užsirašykite laiką: nuo jo skaičiuojamas galutinės ataskaitos mėnuo.

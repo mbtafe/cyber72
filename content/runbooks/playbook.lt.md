@@ -38,7 +38,7 @@ Laiko rėžiai rodo darbų eilę, o ne teisinius terminus. Terminai – puslapyj
 ### Išsaugokite
 
 - [ ] Prieš ką nors keisdami, padarykite svarbiausių paveiktų įrenginių atminties ir disko kopiją arba virtualios mašinos momentinę kopiją: [įkalčių išsaugojimas](preserve-logs-memory). {#playbook-10}
-- [ ] Eksportuokite žurnalus, kurie su laiku išsitrina: prisijungimų, el. pašto, ugniasienės, VPN, debesijos. Kiekvieną įrašykite į [įkalčių žurnalą](evidence-log). {#playbook-11}
+- [ ] Eksportuokite žurnalus, kurie su laiku išsitrina: prisijungimų, el. pašto, ugniasienės, VPN, debesijos. Kiekvieną įrašykite į [įrodymų žurnalą](evidence-log). {#playbook-11}
 
 ### Įvertinkite
 
