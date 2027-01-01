@@ -93,40 +93,45 @@ if(input){
       }
     }
     for(const c of clocks){
+      const box=document.createElement('div')
+      box.className='clock'
+      root.append(box)
       const title=document.createElement('h2')
       title.textContent=c[lang]
-      root.append(title)
+      box.append(title)
+      const {state,end}=due(c,times)
+      if(state==='now' || (state==='waiting' && c.anchor!=='awareness')){
+        const status=document.createElement('p')
+        status.className='status'
+        status.textContent=state==='now'?t('Veikite dabar','Act now'):
+          t('Terminas skaičiuojamas nuo pateikimo · ','Starts when you submit · ')+tree.clocks.find(a=>a.id===c.anchor)[lang]
+        box.append(status)
+      } else if(state!=='waiting'){
+        const time=document.createElement('time')
+        time.dateTime=new Date(end).toISOString()
+        time.textContent=new Date(end).toLocaleString(lang==='en'?'en-GB':'lt',{timeZoneName:'short'})
+        const timer=document.createElement('strong')
+        timer.role='timer'
+        timer.dataset.end=end
+        box.append(time,timer)
+      }
+      const note=document.createElement('p')
+      note.textContent=(c['note_'+lang]||'')+(c['counts_from_'+lang]?' '+c['counts_from_'+lang]:'')
+      if(note.textContent) box.append(note)
       if(c.source_url){
         const source=document.createElement('a')
+        source.className='source'
         source.href=lang==='en'?c.source_url.replace('/legal-content/LT/','/legal-content/EN/'):c.source_url
         source.textContent=(lang==='en'?c.authority_en||c.authority:c.authority)+' · '+(lang==='en'?c.legal_basis_en:c.legal_basis)
-        root.append(source)
+        box.append(source)
       }
-      root.append(c['note_'+lang]||'')
       if(c.template){
         const link=document.createElement('a')
+        link.className='open'
         link.href=(c.template==='incident-log'?'templates':c.template)+(lang==='en'?'.en':'')+'.html'
         link.textContent=t('Atverti šabloną','Open template')
-        root.append(link)
+        box.append(link)
       }
-      const note=c['counts_from_'+lang]
-      if(note) root.append(' '+note+' ')
-      const {state,end}=due(c,times)
-      if(state==='now'){
-        root.append(t('Veikite dabar','Act now'))
-        continue
-      }
-      if(state==='waiting'){
-        if(c.anchor!=='awareness') root.append(t('Terminas skaičiuojamas nuo pateikimo · ','Starts when you submit · ')+tree.clocks.find(a=>a.id===c.anchor)[lang])
-        continue
-      }
-      const time=document.createElement('time')
-      time.dateTime=new Date(end).toISOString()
-      time.textContent=new Date(end).toLocaleString(lang==='en'?'en-GB':'lt',{timeZoneName:'short'})
-      const timer=document.createElement('strong')
-      timer.role='timer'
-      timer.dataset.end=end
-      root.append(time,timer)
     }
     tick()
   }
@@ -149,7 +154,17 @@ if(input){
 if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js')
 function highlight(){
   document.querySelector('.next')?.classList.remove('next')
-  document.querySelector('input[type=checkbox]:not(:checked)')?.closest('label')?.classList.add('next')
+  const next=document.querySelector('input[type=checkbox]:not(:checked)')?.closest('label')
+  next?.classList.add('next')
+  for(const link of document.querySelectorAll('.phases a')){
+    const phase=$(link.getAttribute('href'))
+    const boxes=[...phase.querySelectorAll('[type=checkbox]')]
+    const done=boxes.filter(box=>box.checked).length
+    link.querySelector('small').textContent=done+'/'+boxes.length
+    link.classList.toggle('done',done===boxes.length)
+    if(phase.contains(next)) link.setAttribute('aria-current','step')
+    else link.removeAttribute('aria-current')
+  }
 }
 document.addEventListener('change',highlight)
 highlight()

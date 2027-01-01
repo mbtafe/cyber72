@@ -3,6 +3,9 @@
 Run Node 24 from the repository root. Run `npm ci --ignore-scripts && node build.mjs && node --test` then
 `python3 -m http.server 8080 --directory dist`. Open http://localhost:8080/.
 Only dist is published. Offline updates activate after closing all site tabs and reopening.
+Fonts in `fonts/` are Atkinson Hyperlegible Next (SIL Open Font License, `fonts/OFL.txt`), taken from
+the npm package `@fontsource-variable/atkinson-hyperlegible-next` 6.0.1 and served from this site.
+
 Select GitHub Actions as the Pages source. Main publishes after checks pass.
 
 ## Later domain switch
