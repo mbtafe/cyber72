@@ -7,6 +7,7 @@ export function deadline(start, {hours, months, days}) {
   end.setMonth(end.getMonth() + months, 1)
   const last = new Date(end.getFullYear(), end.getMonth()+1, 0)
   end.setDate(Math.min(day, last.getDate()))
+  end.setHours(23,59,59,999)
   return +end
 }
 
@@ -21,9 +22,15 @@ export function applicable(tree, answers) {
   return tree.clocks.filter(c => Object.entries(c.applies_if)
     .every(([key, values])=>values.includes(answers[key])))
 }
-export function due(tree, id, start, seen = new Set()) {
-  if (id === 'awareness') return start
-  const clock = tree.clocks.find(c=>c.id===id)
-  if (!clock || seen.has(id)) throw Error('Invalid anchor '+id)
-  return deadline(due(tree,clock.anchor,start,seen.add(id)),clock.offset)
+// A prior deadline is never evidence that the prior report was filed.
+export function due(clock, times) {
+  if (clock.no_fixed_term) return {state:'now'}
+  const start = times[clock.anchor]
+  if (!Number.isFinite(start)) return {state:'waiting'}
+  let end = deadline(start,clock.offset)
+  if (clock.id === 'dora-initial' && clock.earlier_of && Number.isFinite(times.classification)) {
+    const second = deadline(times.classification,{hours:4})
+    end = times.classification > end ? second : Math.min(end, second)
+  }
+  return {state:'running',end}
 }

@@ -12,7 +12,7 @@ test('month ends and local time',()=>{
   for (const [start,end] of [
     ['2027-01-31','2027-02-28'],['2028-01-31','2028-02-29'],
     ['2027-03-01','2027-04-01'],['2027-12-31','2028-01-31']
-  ]) assert.equal(deadline(start+'T12:30',{months:1}),Date.parse(end+'T12:30'))
+  ]) assert.equal(deadline(start+'T12:30',{months:1}),Date.parse(end+'T23:59:59.999'))
 })
 test('expiry',()=>{
   assert.equal(remaining(1,0),'00:00:01')
@@ -24,6 +24,14 @@ import tree from './content/legal/decision-tree.json' with {type:'json'}
 test('decision and chained calendar deadline',()=>{
   assert.equal(applicable(tree,{log:'no'}).length,0)
   assert.equal(applicable(tree,{log:'yes'}).length,2)
-  assert.equal(due(tree,'follow',Date.parse('2027-01-30T12:00')),Date.parse('2027-02-28T12:00'))
-  assert.throws(()=>due({clocks:[{id:'a',anchor:'a'}]},'a',0))
+  const follow=tree.clocks[1]
+  assert.deepEqual(due(follow,{awareness:0}),{state:'waiting'})
+  assert.equal(due(follow,{review:Date.parse('2027-01-31T12:00')}).end,Date.parse('2027-02-28T23:59:59.999'))
+})
+test('unfixed and classification deadlines',()=>{
+  assert.equal(due({offset:null,no_fixed_term:true},{}).state,'now')
+  const c={id:'dora-initial',anchor:'awareness',offset:{hours:24},earlier_of:true}
+  const h=3600000
+  for(const [classification,end] of [[undefined,24],[3,7],[23,24],[24,24],[25,29]])
+    assert.equal(due(c,{awareness:0,classification:classification*h}).end,end*h)
 })

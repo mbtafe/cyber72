@@ -22,20 +22,59 @@ if(input){
   const root=$('#timers')
   const tree=JSON.parse(root.dataset.tree)
   $('#zone').textContent=Intl.DateTimeFormat().resolvedOptions().timeZone
+  const fields=new Map([['awareness',input]])
+  for(const clock of tree.clocks){
+    const key=clock.earlier_of?'classification':clock.anchor
+    if(fields.has(key)||clock.no_fixed_term) continue
+    const label=document.createElement('label')
+    label.textContent=key==='classification'?t('Klasifikavimo laikas (nebūtina)','Classification time (optional)'):
+      t('Pateikimo laikas · ','Submission time · ')+tree.clocks.find(c=>c.id===key)[lang]
+    const field=document.createElement('input')
+    field.type='datetime-local'
+    label.append(field)
+    root.before(label)
+    fields.set(key,field)
+  }
   function render(){
     root.replaceChildren()
     const answers=Object.fromEntries(Array.from(document.querySelectorAll('select'),s=>[s.name,s.value]))
-    const start=new Date(input.value)
-    if(input.value && (start.getHours()!==Number(input.value.slice(11,13)) || isNaN(+start))){
-      root.textContent=t('Toks vietos laikas negalioja.','Invalid local time.')
-      return
+    const clocks=applicable(tree,answers)
+    const times=Object.create(null)
+    for(const [key,field] of fields){
+      const visible=key==='awareness'||clocks.some(c=>c.anchor===key||(c.earlier_of&&key==='classification'))
+      field.parentElement.hidden=!visible
+      if(!visible||!field.value) continue
+      const start=new Date(field.value)
+      if(start.getHours()!==Number(field.value.split('T')[1].slice(0,2)) || isNaN(+start)){
+        root.textContent=t('Toks vietos laikas negalioja.','Invalid local time.')
+        return
+      }
+      times[key]=+start
     }
-    for(const c of applicable(tree,answers)){
+    if(!clocks.length && Object.values(answers).every(Boolean)){
+      root.textContent=t('Pagal atsakymus terminų nerasta. Galite savanoriškai pranešti.','No matching deadlines. You can report voluntarily.')
+      for(const [name,url] of [['NKSC','https://www.nksc.lt/pranesti-incidenta.html'],[t('Policija','Police'),'https://www.epolicija.lt/']]){
+        const link=document.createElement('a')
+        link.href=url
+        link.textContent=name
+        root.append(link)
+      }
+    }
+    for(const c of clocks){
       const title=document.createElement('h2')
       title.textContent=c[lang]
       root.append(title)
-      if(!input.value) continue
-      const end=due(tree,c.id,+start)
+      const note=c['counts_from_'+lang]
+      if(note) root.append(note+' ')
+      const {state,end}=due(c,times)
+      if(state==='now'){
+        root.append(t('Veikite dabar','Act now'))
+        continue
+      }
+      if(state==='waiting'){
+        if(c.anchor!=='awareness') root.append(t('Terminas skaičiuojamas nuo pateikimo · ','Starts when you submit · ')+tree.clocks.find(a=>a.id===c.anchor)[lang])
+        continue
+      }
       const time=document.createElement('time')
       time.dateTime=new Date(end).toISOString()
       time.textContent=new Date(end).toLocaleString(lang,{timeZoneName:'short'})
