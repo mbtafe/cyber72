@@ -3,13 +3,12 @@ id: decision-log
 title: Sprendimų žurnalas
 last_reviewed: 2027-01-01
 sources:
-  - https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/TAIS.107687/asr
   - https://eur-lex.europa.eu/legal-content/LT/TXT/?uri=CELEX:32019R0796
 ---
 
 ## Kada pildyti
 
-Kiekvieną kartą priėmus svarbų sprendimą; niekam nesiunčiamas, laikomas įmonėje (sprendimų įrašų gali prireikti [draudikui](https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/TAIS.107687/asr)).
+Kiekvieną kartą priėmus svarbų sprendimą; niekam nesiunčiamas, laikomas įmonėje (sprendimų įrašų gali prireikti draudikui).
 
 ## Žurnalas
 

@@ -19,6 +19,8 @@ sources:
   - https://www.rfc-editor.org/rfc/rfc4034
 ---
 
+> NEPATIKRINTA: komandas sutikrinome su dokumentacija, bet ne visas paleidome. „Windows“ ir debesijos komandų nevykdėme, „Linux“ – tik dalį. Prieš vykdydami perskaitykite, ką komanda keičia; abejojate – kvieskite specialistą.
+
 Svetainė rodo svetimą turinį, neateina laiškai arba registratorius praneša apie pakeitimus, kurių nedarėte. Kas valdo jūsų domeną, gali gauti jūsų paštą ir atkurti slaptažodžius, todėl veikite nedelsdami.
 
 ## Susigrąžinkite valdymą

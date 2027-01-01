@@ -7,11 +7,12 @@ sources:
   - https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/94365031a53411e8aa33fe8f0fea665f/asr
   - https://incidentai.nksc.lt/
   - https://www.nksc.lt/kontaktai.html
+  - https://www.nksc.lt/nivs-duk.html
   - https://www.nksc.lt/pranesti-incidenta.html
   - https://www.lb.lt/lt/regata
 ---
 
-**Oficialus kanalas:** registruoti kibernetinio saugumo subjektai teikia per [incidentai.nksc.lt](https://incidentai.nksc.lt/). Jei dėl incidento negalite – el. paštu cert@nksc.lt arba tel. 1843 ([kontaktai](https://www.nksc.lt/kontaktai.html)). Neregistruoti gali pranešti savanoriškai per [viešą formą](https://www.nksc.lt/pranesti-incidenta.html).
+**Oficialus kanalas:** registruoti kibernetinio saugumo subjektai teikia per [incidentai.nksc.lt](https://incidentai.nksc.lt/). Įprastas būdas – automatiškai per API; jei dėl incidento negalite, pildykite formą sistemoje arba [NKSC svetainėje](https://www.nksc.lt/pranesti-incidenta.html), rašykite cert@nksc.lt arba skambinkite 1843 ([Plano 11 p.](https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/94365031a53411e8aa33fe8f0fea665f/asr), [NKSC DUK](https://www.nksc.lt/nivs-duk.html), [kontaktai](https://www.nksc.lt/kontaktai.html)). Neregistruoti gali pranešti savanoriškai per [viešą formą](https://www.nksc.lt/pranesti-incidenta.html).
 
 > NEPATIKRINTA: incidentai.nksc.lt formos laukų nematėme. Šis tekstas skirtas pasiruošti arba siųsti el. paštu, kai sistema negalite pasinaudoti.
 

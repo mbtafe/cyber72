@@ -21,6 +21,8 @@ sources:
   - https://cli.github.com/manual/gh_workflow_disable
 ---
 
+> UNVERIFIED: we checked the commands against documentation but did not run them all. We ran no Windows or cloud commands, and only some Linux ones. Read what a command changes before you run it; if unsure, call a specialist.
+
 Your supplier, IT provider, a software update or a code package you use was compromised. Until you know otherwise, treat everything it could reach as affected.
 
 ## Find out

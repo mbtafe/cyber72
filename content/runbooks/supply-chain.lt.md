@@ -21,6 +21,8 @@ sources:
   - https://cli.github.com/manual/gh_workflow_disable
 ---
 
+> NEPATIKRINTA: komandas sutikrinome su dokumentacija, bet ne visas paleidome. „Windows“ ir debesijos komandų nevykdėme, „Linux“ – tik dalį. Prieš vykdydami perskaitykite, ką komanda keičia; abejojate – kvieskite specialistą.
+
 Pažeistas jūsų tiekėjas, IT paslaugų teikėjas, programos atnaujinimas ar naudojamas kodo paketas. Kol neįsitikinote kitaip, laikykite paveiktu viską, ką jis galėjo pasiekti.
 
 ## Išsiaiškinkite

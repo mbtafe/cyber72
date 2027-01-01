@@ -3,13 +3,12 @@ id: decision-log
 title: Decision log
 last_reviewed: 2027-01-01
 sources:
-  - https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/TAIS.107687/asr
   - https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0796
 ---
 
 ## When to use
 
-Each time you make an important decision; it is not sent to anyone and stays in the company (your [insurer](https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/TAIS.107687/asr) may need the record of decisions).
+Each time you make an important decision; it is not sent to anyone and stays in the company (your insurer may need the record of decisions).
 
 ## Log
 

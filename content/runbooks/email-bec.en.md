@@ -25,6 +25,8 @@ sources:
   - https://support.microsoft.com/en-us/office/use-inbox-rules-in-outlook-on-the-web-8400435c-f14e-4272-9004-1548bb1848f2
 ---
 
+> UNVERIFIED: we checked the commands against documentation but did not run them all. We ran no Windows or cloud commands, and only some Linux ones. Read what a command changes before you run it; if unsure, call a specialist.
+
 Someone is reading or sending from your mailbox, or a payment went to the wrong account. Money first, then the account.
 
 ## Money: now

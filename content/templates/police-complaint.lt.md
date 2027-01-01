@@ -6,6 +6,8 @@ sources:
   - https://policija.lrv.lt/lt/dazniausiai-uzduodami-klausimai-1/prasymai-ir-pranesimai-policijai/
   - https://www.epolicija.lt/
   - https://eur-lex.europa.eu/legal-content/LT/TXT/?uri=CELEX:32019R0796
+  - https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/TAIS.163482/asr
+  - https://www.e-tar.lt/portal/lt/legalAct/TAR.2B866DFF7D43/asr
 ---
 
 **Oficialūs būdai:** [ePolicija.lt](https://www.epolicija.lt/) (prisijungę matysite eigą), artimiausias policijos komisariatas arba el. paštas info@policija.lt su kvalifikuotu el. parašu pasirašytu dokumentu ([policija](https://policija.lrv.lt/lt/dazniausiai-uzduodami-klausimai-1/prasymai-ir-pranesimai-policijai/)). Pavojus žmonėms arba nusikaltimas vyksta dabar – skambinkite 112.
@@ -36,7 +38,7 @@ Pranešimas apie galimą nusikalstamą veiką
 
 Pridedama: {{attachments}}
 
-Prašome pradėti tyrimą.
+Prašome šį raštą laikyti ir skundu dėl nusikalstamos veikos bei pradėti ikiteisminį tyrimą.
 
 {{signatory_name}}, data {{report_date}}
 
@@ -47,4 +49,5 @@ Prašome pradėti tyrimą.
 - `{{ransom_demand}}` ir `{{payment_details}}`: jei nėra – „nėra“.
 - Apie išpirkos reikalavimą praneškite prieš priimdami sprendimą. Mokėti asmenims iš ES sankcijų už kibernetines atakas sąrašo draudžiama ([Reglamento (ES) 2019/796 3 str. 2 d.](https://eur-lex.europa.eu/legal-content/LT/TXT/?uri=CELEX:32019R0796)).
 - Prieš ką nors trindami ar perinstaliuodami išsaugokite įrodymus.
+- Sakinio apie skundą netrinkite: dėl paprasto sukčiavimo tyrimas paprastai pradedamas tik gavus nukentėjusiojo skundą ([BPK 167 str.](https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/TAIS.163482/asr), [BK 182 str. 5 d.](https://www.e-tar.lt/portal/lt/legalAct/TAR.2B866DFF7D43/asr)).
 - Užsirašykite pranešimo numerį: jo gali prašyti draudikas ir bankas.

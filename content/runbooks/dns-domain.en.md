@@ -19,6 +19,8 @@ sources:
   - https://www.rfc-editor.org/rfc/rfc4034
 ---
 
+> UNVERIFIED: we checked the commands against documentation but did not run them all. We ran no Windows or cloud commands, and only some Linux ones. Read what a command changes before you run it; if unsure, call a specialist.
+
 Your website shows something else, email stops arriving, or the registrar reports changes you did not make. Whoever controls your domain can receive your email and reset passwords, so act now.
 
 ## Take back control

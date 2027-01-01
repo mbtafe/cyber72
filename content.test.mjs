@@ -25,3 +25,18 @@ test('all pages, stable checklists and plain text exports',()=>{
     assert.deepEqual(actual.sort(),ids.sort())
   }
 })
+test('published warnings and incident log fields survive generation',()=>{
+  const aliases={playbook:'index','legal-overview':'legal','incident-log':'templates',responders:'runbooks'}
+  for(const dir of ['legal','templates','runbooks']){
+    for(const file of readdirSync('content/'+dir).filter(f=>f.endsWith('.md'))){
+      const [id,lang]=file.split('.')
+      const html=read('dist/'+(aliases[id]||id)+(lang==='en'?'.en':'')+'.html')
+      const warnings=read('content/'+dir+'/'+file).match(/^> (?:UNVERIFIED|NEPATIKRINTA):/gm)||[]
+      assert.equal((html.match(/<p>(?:UNVERIFIED|NEPATIKRINTA):/g)||[]).length,warnings.length,file)
+    }
+  }
+  for(const lang of ['lt','en']){
+    const log=read('dist/incident-log.'+lang+'.txt')
+    for(const field of ['root_cause_detail','data_categories','data_subject_count']) assert(log.includes('{{'+field+'}}'))
+  }
+})

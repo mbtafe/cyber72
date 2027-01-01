@@ -4,11 +4,12 @@ title: Incidento žurnalas
 last_reviewed: 2027-01-01
 sources:
   - https://eur-lex.europa.eu/legal-content/LT/TXT/?uri=CELEX:32016R0679
+  - https://www.edpb.europa.eu/system/files/documents/2023-04/edpb_guidelines_202209_personal_data_breach_notification_v2.0_en.pdf
 ---
 
 ## Kada pildyti
 
-Nuo pirmos minutės; niekam nesiunčiamas, laikomas įmonėje. Asmens duomenų pažeidimą užrašykite net tada, kai VDAI nepranešate ([BDAR](https://eur-lex.europa.eu/legal-content/LT/TXT/?uri=CELEX:32016R0679)).
+Nuo pirmos minutės; niekam nesiunčiamas, laikomas įmonėje. Asmens duomenų pažeidimą privalote užrašyti net tada, kai VDAI nepranešate: faktus, poveikį ir ko ėmėtės ([BDAR 33 str. 5 d.](https://eur-lex.europa.eu/legal-content/LT/TXT/?uri=CELEX:32016R0679)). VDAI gali paprašyti šių įrašų ([EDAV gairės 9/2022, 121–123 p., anglų k.](https://www.edpb.europa.eu/system/files/documents/2023-04/edpb_guidelines_202209_personal_data_breach_notification_v2.0_en.pdf)).
 
 ## Žurnalas
 
@@ -32,9 +33,9 @@ Svarbiausi laikai
 
 Asmens duomenų pažeidimas
 
-| Kas nutiko | Pasekmės | Ko ėmėmės | Ar pranešta VDAI, jei ne – kodėl |
-|---|---|---|---|
-| {{breach_nature}} | {{likely_consequences}} | {{measures_taken}} | {{vdai_decision}} |
+| Kas nutiko | Priežastis | Kokie ir kiek žmonių duomenys | Poveikis, pasekmės | Ko ėmėmės | Ar pranešta VDAI, jei ne – kodėl |
+|---|---|---|---|---|---|
+| {{breach_nature}} | {{root_cause_detail}} | {{data_categories}}; {{data_subject_count}} | {{likely_consequences}} | {{measures_taken}} | {{vdai_decision}} |
 
 ## Kaip pildyti
 

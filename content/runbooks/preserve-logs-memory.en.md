@@ -28,6 +28,8 @@ sources:
   - https://developer.apple.com/documentation/os/viewing-log-messages
 ---
 
+> UNVERIFIED: we checked the commands against documentation but did not run them all. We ran no Windows or cloud commands, and only some Linux ones. Read what a command changes before you run it; if unsure, call a specialist.
+
 Evidence disappears fast. Collect the shortest-lived first: memory, disks, logs ([RFC 3227](https://www.rfc-editor.org/rfc/rfc3227)). If the police or your insurer may be involved, consider a [responder](responders) first.
 
 ## Before you start

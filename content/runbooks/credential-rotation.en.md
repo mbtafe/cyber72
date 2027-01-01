@@ -21,6 +21,8 @@ sources:
   - https://man7.org/linux/man-pages/man1/find.1.html
 ---
 
+> UNVERIFIED: we checked the commands against documentation but did not run them all. We ran no Windows or cloud commands, and only some Linux ones. Read what a command changes before you run it; if unsure, call a specialist.
+
 Change them in this order: first what can reset everything else, last what only works from inside. If the attacker is still inside a server, [isolate](isolate) it first, or they will read the new passwords too.
 
 ## Before you start

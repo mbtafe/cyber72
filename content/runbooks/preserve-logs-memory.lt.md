@@ -28,6 +28,8 @@ sources:
   - https://developer.apple.com/documentation/os/viewing-log-messages
 ---
 
+> NEPATIKRINTA: komandas sutikrinome su dokumentacija, bet ne visas paleidome. „Windows“ ir debesijos komandų nevykdėme, „Linux“ – tik dalį. Prieš vykdydami perskaitykite, ką komanda keičia; abejojate – kvieskite specialistą.
+
 Įrodymai dingsta greitai. Rinkite nuo trumpiausiai išliekančių: atmintis, diskai, žurnalai ([RFC 3227](https://www.rfc-editor.org/rfc/rfc3227)). Jei gali prireikti policijos ar draudiko, pirma pagalvokite apie [specialistą](responders).
 
 ## Prieš pradedant

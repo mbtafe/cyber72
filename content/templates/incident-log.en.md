@@ -4,11 +4,12 @@ title: Incident log
 last_reviewed: 2027-01-01
 sources:
   - https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679
+  - https://www.edpb.europa.eu/system/files/documents/2023-04/edpb_guidelines_202209_personal_data_breach_notification_v2.0_en.pdf
 ---
 
 ## When to use
 
-From the first minute; it is not sent to anyone and stays in the company. Record a personal data breach even if you do not notify VDAI ([GDPR](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679)).
+From the first minute; it is not sent to anyone and stays in the company. You must record a personal data breach even if you do not notify VDAI: the facts, the effects and what you did ([GDPR Art. 33(5)](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679)). VDAI can ask to see these records ([EDPB Guidelines 9/2022, paragraphs 121–123](https://www.edpb.europa.eu/system/files/documents/2023-04/edpb_guidelines_202209_personal_data_breach_notification_v2.0_en.pdf)).
 
 ## Log
 
@@ -32,9 +33,9 @@ Events and actions
 
 Personal data breach
 
-| What happened | Effects | What we did | VDAI notified; if not, why |
-|---|---|---|---|
-| {{breach_nature}} | {{likely_consequences}} | {{measures_taken}} | {{vdai_decision}} |
+| What happened | Cause | Which data, how many people | Effects | What we did | VDAI notified; if not, why |
+|---|---|---|---|---|---|
+| {{breach_nature}} | {{root_cause_detail}} | {{data_categories}}; {{data_subject_count}} | {{likely_consequences}} | {{measures_taken}} | {{vdai_decision}} |
 
 ## How to fill in
 

@@ -21,6 +21,8 @@ sources:
   - https://man7.org/linux/man-pages/man1/find.1.html
 ---
 
+> NEPATIKRINTA: komandas sutikrinome su dokumentacija, bet ne visas paleidome. „Windows“ ir debesijos komandų nevykdėme, „Linux“ – tik dalį. Prieš vykdydami perskaitykite, ką komanda keičia; abejojate – kvieskite specialistą.
+
 Keiskite šia tvarka: pirmiausia tai, kas leidžia pakeisti visa kita, paskiausiai tai, kas veikia tik iš vidaus. Jei įsilaužėlis dar yra serveryje, pirma jį [izoliuokite](isolate), kitaip jis perskaitys ir naujus slaptažodžius.
 
 ## Prieš pradedant

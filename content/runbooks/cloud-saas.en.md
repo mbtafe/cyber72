@@ -41,6 +41,8 @@ sources:
   - https://docs.aws.amazon.com/cli/latest/reference/iam/list-users.html
 ---
 
+> UNVERIFIED: we checked the commands against documentation but did not run them all. We ran no Windows or cloud commands, and only some Linux ones. Read what a command changes before you run it; if unsure, call a specialist.
+
 The same order for every service: secure the main account, cut sessions and keys, save the logs, find what the attacker created. Do not delete suspicious servers or data straight away: [isolate](isolate) them and [preserve the evidence](preserve-logs-memory).
 
 ## Do this for every service

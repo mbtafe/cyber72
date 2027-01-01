@@ -19,6 +19,8 @@ sources:
   - https://support.apple.com/guide/remote-desktop/about-networksetup-apdd0c5a2d5/mac
 ---
 
+> NEPATIKRINTA: komandas sutikrinome su dokumentacija, bet ne visas paleidome. „Windows“ ir debesijos komandų nevykdėme, „Linux“ – tik dalį. Prieš vykdydami perskaitykite, ką komanda keičia; abejojate – kvieskite specialistą.
+
 Nutraukite įsilaužėlio ryšį, bet įrenginį palikite įjungtą. Atjungti nuo tinklo nereiškia išjungti.
 
 ## Pirmiausia

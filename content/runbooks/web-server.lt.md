@@ -33,6 +33,8 @@ sources:
   - https://make.wordpress.org/cli/handbook/references/config/
 ---
 
+> NEPATIKRINTA: komandas sutikrinome su dokumentacija, bet ne visas paleidome. „Windows“ ir debesijos komandų nevykdėme, „Linux“ – tik dalį. Prieš vykdydami perskaitykite, ką komanda keičia; abejojate – kvieskite specialistą.
+
 Nukopijuokite, uždarykite, raskite, kaip įsilaužta, ir atkurkite švariai. Ištrinti vieną blogą failą neužtenka.
 
 ## Pirmiausia

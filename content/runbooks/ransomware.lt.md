@@ -18,6 +18,8 @@ sources:
   - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/vssadmin-list-shadows
 ---
 
+> NEPATIKRINTA: komandas sutikrinome su dokumentacija, bet ne visas paleidome. „Windows“ ir debesijos komandų nevykdėme, „Linux“ – tik dalį. Prieš vykdydami perskaitykite, ką komanda keičia; abejojate – kvieskite specialistą.
+
 Failai užšifruoti arba matote reikalavimą sumokėti. Kol kas nemokėkite, nieko netrinkite ir neperdiekite. Eikite per sąrašą iš viršaus.
 
 ## Pirmos minutės

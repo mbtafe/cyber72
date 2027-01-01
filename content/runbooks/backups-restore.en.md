@@ -15,6 +15,8 @@ sources:
   - https://learn.microsoft.com/en-us/powershell/module/defender/start-mpscan
 ---
 
+> UNVERIFIED: we checked the commands against documentation but did not run them all. We ran no Windows or cloud commands, and only some Linux ones. Read what a command changes before you run it; if unsure, call a specialist.
+
 A backup helps only if it is clean and complete. Check first, then restore: rushing can destroy your last good copy.
 
 ## Protect the backups

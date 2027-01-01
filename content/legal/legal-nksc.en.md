@@ -58,7 +58,7 @@ One of these three is enough ([National plan, point 9, in Lithuanian](https://e-
 | Intermediate report | Set by NKSC | Only if NKSC asks |
 | Final report | 1 month | Submitting the early warning |
 
-If the incident is still going on after a month, submit a progress report, and the final report within one month of containing it.
+If the incident is still going on after a month, submit a progress report, and the final report within one month of containing it. While it continues, update the information from the 72-hour notification every month ([Plan, point 15](https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/94365031a53411e8aa33fe8f0fea665f/asr)).
 
 **Minor incident** ([Plan, point 13](https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/94365031a53411e8aa33fe8f0fea665f/asr)): notification within 72 hours of becoming aware, final report within one month of the notification being registered. No report is needed if the notification already contained everything.
 
@@ -76,10 +76,12 @@ When, after a first assessment, you are reasonably certain that a significant in
 
 ## How to report
 
-- **Registered entities:** through the [National incident management system](https://incidentai.nksc.lt/). If the incident prevents that, e-mail cert@nksc.lt or call 1843 ([Plan, points 10–11](https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/94365031a53411e8aa33fe8f0fea665f/asr), [contacts](https://www.nksc.lt/kontaktai.html)).
+- **Registered entities:** through the [National incident management system](https://incidentai.nksc.lt/). NKSC says reports must be sent automatically through the API; you have 12 months from registration to adapt your systems ([Resolution No 818, point 3](https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/94365031a53411e8aa33fe8f0fea665f/asr), [NKSC FAQ](https://www.nksc.lt/nivs-duk.html)). If the incident prevents that, fill in the form in the system or on the NKSC website, e-mail cert@nksc.lt or call 1843 ([Plan, points 10–11](https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/94365031a53411e8aa33fe8f0fea665f/asr), [contacts](https://www.nksc.lt/kontaktai.html)).
 - **Everyone else:** the [form for individuals and businesses](https://www.nksc.lt/pranesti-incidenta.html). Only two fields are required: e-mail and a description of the incident.
 
 If your mail is encrypted or taken over, write from another address or call.
+
+> UNVERIFIED: we found no clear instruction on how to report before your API is connected. Do not wait: the deadline still applies, so fill in the form in the system or write to cert@nksc.lt.
 
 > UNVERIFIED: we could not open incidentai.nksc.lt from our network, so we have not seen its form fields. The link is published on nksc.lt.
 

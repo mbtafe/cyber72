@@ -15,6 +15,8 @@ sources:
   - https://learn.microsoft.com/en-us/powershell/module/defender/start-mpscan
 ---
 
+> NEPATIKRINTA: komandas sutikrinome su dokumentacija, bet ne visas paleidome. „Windows“ ir debesijos komandų nevykdėme, „Linux“ – tik dalį. Prieš vykdydami perskaitykite, ką komanda keičia; abejojate – kvieskite specialistą.
+
 Atsarginė kopija padeda tik tada, kai ji švari ir pilna. Pirma patikrinkite, tada atkurkite: skubant galima sugadinti paskutinę gerą kopiją.
 
 ## Apsaugokite kopijas

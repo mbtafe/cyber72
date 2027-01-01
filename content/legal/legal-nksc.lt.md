@@ -58,7 +58,7 @@ Užtenka vieno iš trijų ([Nacionalinio plano 9 p.](https://e-seimas.lrs.lt/por
 | Tarpinė ataskaita | NKSC nurodytas | Tik NKSC paprašius |
 | Galutinė ataskaita | 1 mėnuo | Nuo ankstyvojo perspėjimo pateikimo |
 
-Jei po mėnesio incidentas dar tęsiasi, pateikite pažangos ataskaitą, o galutinę – per mėnesį nuo suvaldymo.
+Jei po mėnesio incidentas dar tęsiasi, pateikite pažangos ataskaitą, o galutinę – per mėnesį nuo suvaldymo. Kol incidentas tęsiasi, 72 val. pranešimo informaciją atnaujinkite kas mėnesį ([Plano 15 p.](https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/94365031a53411e8aa33fe8f0fea665f/asr)).
 
 **Nedidelis incidentas** ([Plano 13 p.](https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/94365031a53411e8aa33fe8f0fea665f/asr)): pranešimas per 72 val. nuo sužinojimo, galutinė ataskaita per mėnesį nuo pranešimo registravimo. Ataskaitos nereikia, jei viską pateikėte pranešime.
 
@@ -76,10 +76,12 @@ Kai po pirmo įvertinimo esate pakankamai tikri, kad įvyko didelis incidentas (
 
 ## Kaip pranešti
 
-- **Registruoti subjektai:** per [Nacionalinę incidentų valdymo sistemą](https://incidentai.nksc.lt/). Jei dėl incidento negalite – el. paštu cert@nksc.lt arba tel. 1843 ([Plano 10–11 p.](https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/94365031a53411e8aa33fe8f0fea665f/asr), [kontaktai](https://www.nksc.lt/kontaktai.html)).
+- **Registruoti subjektai:** per [Nacionalinę incidentų valdymo sistemą](https://incidentai.nksc.lt/). NKSC nurodo, kad pranešti privaloma automatiškai per API; savo sistemas pritaikyti reikia per 12 mėnesių nuo įregistravimo ([Nutarimo Nr. 818 3 p.](https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/94365031a53411e8aa33fe8f0fea665f/asr), [NKSC DUK](https://www.nksc.lt/nivs-duk.html)). Jei dėl incidento negalite, pildykite formą sistemoje arba NKSC svetainėje, rašykite cert@nksc.lt arba skambinkite 1843 ([Plano 10–11 p.](https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/94365031a53411e8aa33fe8f0fea665f/asr), [kontaktai](https://www.nksc.lt/kontaktai.html)).
 - **Visi kiti:** [forma gyventojams ir verslui](https://www.nksc.lt/pranesti-incidenta.html). Privalomi tik du laukai: el. paštas ir incidento aprašymas.
 
 Jei jūsų paštas užšifruotas ar perimtas, rašykite iš kito adreso arba skambinkite.
+
+> NEPATIKRINTA: kaip pranešti, kol API dar neprijungta, aiškaus nurodymo neradome. Nelaukite: terminas galioja, todėl pildykite formą sistemoje arba rašykite cert@nksc.lt.
 
 > NEPATIKRINTA: sistemos incidentai.nksc.lt iš savo tinklo atidaryti negalėjome, todėl jos formos laukų nematėme. Nuoroda paskelbta nksc.lt.
 

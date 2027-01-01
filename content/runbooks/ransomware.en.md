@@ -18,6 +18,8 @@ sources:
   - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/vssadmin-list-shadows
 ---
 
+> UNVERIFIED: we checked the commands against documentation but did not run them all. We ran no Windows or cloud commands, and only some Linux ones. Read what a command changes before you run it; if unsure, call a specialist.
+
 Files are encrypted or you see a ransom demand. Do not pay, delete or reinstall anything yet. Work through the list from the top.
 
 ## First minutes

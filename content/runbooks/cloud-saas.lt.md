@@ -41,6 +41,8 @@ sources:
   - https://docs.aws.amazon.com/cli/latest/reference/iam/list-users.html
 ---
 
+> NEPATIKRINTA: komandas sutikrinome su dokumentacija, bet ne visas paleidome. „Windows“ ir debesijos komandų nevykdėme, „Linux“ – tik dalį. Prieš vykdydami perskaitykite, ką komanda keičia; abejojate – kvieskite specialistą.
+
 Kiekvienai paslaugai ta pati tvarka: apsaugokite pagrindinę paskyrą, nutraukite sesijas ir raktus, išsaugokite žurnalus, raskite, ką sukūrė įsilaužėlis. Įtartinų serverių ar duomenų netrinkite iškart: [izoliuokite](isolate) juos ir [išsaugokite įrodymus](preserve-logs-memory).
 
 ## Tai darykite kiekvienoje paslaugoje

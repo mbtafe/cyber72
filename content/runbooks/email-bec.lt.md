@@ -25,6 +25,8 @@ sources:
   - https://support.microsoft.com/en-us/office/use-inbox-rules-in-outlook-on-the-web-8400435c-f14e-4272-9004-1548bb1848f2
 ---
 
+> NEPATIKRINTA: komandas sutikrinome su dokumentacija, bet ne visas paleidome. „Windows“ ir debesijos komandų nevykdėme, „Linux“ – tik dalį. Prieš vykdydami perskaitykite, ką komanda keičia; abejojate – kvieskite specialistą.
+
 Kažkas skaito ar siunčia laiškus iš jūsų pašto, arba pinigai nukeliavo ne į tą sąskaitą. Pirma pinigai, tada paskyra.
 
 ## Pinigai: dabar

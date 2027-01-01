@@ -19,6 +19,8 @@ sources:
   - https://support.apple.com/guide/remote-desktop/about-networksetup-apdd0c5a2d5/mac
 ---
 
+> UNVERIFIED: we checked the commands against documentation but did not run them all. We ran no Windows or cloud commands, and only some Linux ones. Read what a command changes before you run it; if unsure, call a specialist.
+
 Cut the attacker's connection but keep the device running. Disconnecting is not the same as switching off.
 
 ## First
