@@ -189,9 +189,9 @@ wevtutil epl "Microsoft-Windows-PowerShell/Operational" E:\evidence\PowerShell.e
 sudo /usr/bin/log collect --last 7d --output /Volumes/EVIDENCE/mac.logarchive
 ```
 
-## 6. Maišos (hash) ir perdavimas
+## 6. Kontrolinės sumos (hash) ir perdavimas
 
-- [ ] Suskaičiuokite failų SHA-256 maišas: jos parodys, ar failai vėliau nepakeisti. {#preserve-logs-memory-15}
+- [ ] Suskaičiuokite failų SHA-256 kontrolines sumas: jos parodys, ar failai vėliau nepakeisti. {#preserve-logs-memory-15}
 
 **Linux** · KEIČIA BŪSENĄ
 ```bash

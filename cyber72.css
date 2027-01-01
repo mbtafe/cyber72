@@ -214,3 +214,6 @@ pre code {white-space:pre-wrap;overflow-wrap:anywhere}
   nav a {justify-content:center}
   td,th {padding:5px 3px;font-size:0.875rem;line-height:1.4;vertical-align:top;hyphens:auto;overflow-wrap:anywhere}
 }
+.log .scroll {overflow-x:auto}
+.log table {table-layout:auto}
+.log th,.log td {min-width:9rem;overflow-wrap:normal;hyphens:none}

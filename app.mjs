@@ -56,15 +56,24 @@ if(input){
       field.parentElement.hidden=!visible
     }
     for(const [key,field] of fields){
-      if(field.parentElement.hidden||!field.value) continue
+      field.removeAttribute('aria-invalid')
+      if(field.parentElement.hidden || (!field.value && !field.validity.badInput)) continue
       const start=new Date(field.value)
-      if(start.getHours()!==Number(field.value.split('T')[1].slice(0,2)) || isNaN(+start)){
-        root.textContent=t('Toks vietos laikas negalioja.','Invalid local time.')
-        return
+      let error
+      if(!Number.isFinite(+start) || start.getFullYear()<2000 || start.getHours()!==Number(field.value.split('T')[1].slice(0,2))){
+        error=t('Įveskite galiojantį vietos laiką nuo 2000 m.','Enter a valid local date and time from 2000 onwards.')
+      } else if(+start>Date.now()){
+        error=t('Laikas negali būti ateityje.','Time cannot be in the future.')
+      } else if(+start<times.awareness){
+        error=t('Laikas negali būti ankstesnis už sužinojimo laiką.','Time cannot precede awareness.')
       }
-      if(+start>Date.now()){
-        root.textContent=t('Laikas negali būti ateityje.','Time cannot be in the future.')
-        return
+      if(error){
+        field.setAttribute('aria-invalid','true')
+        const message=document.createElement('p')
+        message.role='alert'
+        message.textContent=field.parentElement.firstChild.textContent.trim()+' — '+error
+        root.append(message)
+        continue
       }
       times[key]=+start
     }

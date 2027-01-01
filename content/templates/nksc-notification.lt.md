@@ -53,7 +53,7 @@ Pradinis vertinimas
 
 - Užpildykite visas eilutes. Nežinote – rašykite „dar nežinome“, neįrašykite spėjimų.
 - `{{significance}}`: „didelis“ arba „nedidelis“. `{{significance_criterion}}`: kuris [Plano 9 p.](https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/94365031a53411e8aa33fe8f0fea665f/asr) kriterijus, arba „netaikoma“.
-- `{{indicators_of_compromise}}`: įtartini IP adresai, domenai, failų santraukos (hash), paskyros. Jei nėra – „nerasta“.
+- `{{indicators_of_compromise}}`: įtartini IP adresai, domenai, failų kontrolinės sumos (hash), paskyros. Jei nėra – „nerasta“.
 - `{{disruption_extent}}`: kiek valandų, kiek klientų ar darbo vietų.
 - Finansų įstaiga, kuriai taikoma DORA: didelio incidento ataskaitos teikiamos Lietuvos bankui per [REGATA](https://www.lb.lt/lt/regata).
 - Slaptažodžių ir kitų slaptų duomenų nerašykite.

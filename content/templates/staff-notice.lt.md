@@ -26,7 +26,7 @@ Dabar padarykite:
 Nedarykite:
 {{staff_do_not}}
 
-Pastebėję ką nors įtartino ar jei kuo nors paspaudėte, įvedėte slaptažodį – iškart praneškite: {{contact_name}}, tel. {{contact_phone}}. Už tai niekas nebus baudžiamas.
+Pastebėję ką nors įtartino arba jei ką nors paspaudėte ar įvedėte slaptažodį – iškart praneškite: {{contact_name}}, tel. {{contact_phone}}. Už tai niekas nebus baudžiamas.
 
 Į klausimus iš išorės (klientų, žurnalistų) atsako tik {{external_spokesperson}}.
 
@@ -38,5 +38,5 @@ Kita informacija: {{next_update_at}}
 
 - `{{incident_summary}}`: tik tai, kas patvirtinta.
 - `{{staff_actions}}`: 2–5 trumpi veiksmai, pvz., „Atjunkite kompiuterį nuo tinklo, bet neišjunkite“, „Pakeiskite slaptažodį iš švaraus įrenginio“.
-- `{{staff_do_not}}`: pvz., „Netrinkite failų ir laiškų“, „Neperinstaliuokite“, „Nerašykite apie incidentą socialiniuose tinkluose“.
+- `{{staff_do_not}}`: pvz., „Netrinkite failų ir laiškų“, „Nediekite iš naujo“, „Nerašykite apie incidentą socialiniuose tinkluose“.
 - Jei įmonės paštas ar pokalbių programa gali būti perimti, pasakykite žodžiu, telefonu ar kitu kanalu.

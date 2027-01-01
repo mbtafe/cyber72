@@ -15,7 +15,7 @@ sources:
 ## Ką daryti
 
 - [ ] Gresia pavojus žmonėms arba nusikaltimas vyksta dabar – skambinkite 112. {#legal-police-01}
-- [ ] Išsaugokite įrodymus prieš ką nors trindami ar perinstaliuodami. {#legal-police-02}
+- [ ] Išsaugokite įrodymus prieš ką nors trindami ar diegdami iš naujo. {#legal-police-02}
 - [ ] Praneškite per ePolicija.lt. Prisijunkite, tada matysite eigą. {#legal-police-03}
 - [ ] Užsirašykite pranešimo numerį: jo gali prašyti draudikas ir bankas. {#legal-police-04}
 
