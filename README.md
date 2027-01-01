@@ -1,6 +1,6 @@
 # Cyber72
 
-Run Node 24 from the repository root. Run `node build.mjs && node --test` then
+Run Node 24 from the repository root. Run `npm ci --ignore-scripts && node build.mjs && node --test` then
 `python3 -m http.server 8080 --directory dist`. Open http://localhost:8080/.
 Only dist is published. Offline updates activate after closing all site tabs and reopening.
 Select GitHub Actions as the Pages source. Main publishes after checks pass.

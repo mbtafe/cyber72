@@ -13,7 +13,7 @@ for(const box of document.querySelectorAll('[type=checkbox]')){
 }
 if($('#copy')) $('#copy').onclick=async()=>{
   try {
-    await navigator.clipboard.writeText($('pre').textContent)
+    await navigator.clipboard.writeText($('#export').textContent)
     $('output').textContent=t('Nukopijuota','Copied')
   } catch { $('output').textContent=t('Pažymėkite ir nukopijuokite tekstą.','Select and copy the text manually.') }
 }
@@ -64,6 +64,16 @@ if(input){
       const title=document.createElement('h2')
       title.textContent=c[lang]
       root.append(title)
+      const source=document.createElement('a')
+      source.href=c.source_url
+      source.textContent=(lang==='en'?c.authority_en||c.authority:c.authority)+' · '+c.legal_basis
+      root.append(source,c['note_'+lang]||'')
+      if(c.template){
+        const link=document.createElement('a')
+        link.href=(c.template==='incident-log'?'templates':c.template)+(lang==='en'?'.en':'')+'.html'
+        link.textContent=t('Atverti šabloną','Open template')
+        root.append(link)
+      }
       const note=c['counts_from_'+lang]
       if(note) root.append(note+' ')
       const {state,end}=due(c,times)
@@ -97,3 +107,9 @@ if(input){
   setInterval(tick,1000)
 }
 if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js')
+function highlight(){
+  document.querySelector('.next')?.classList.remove('next')
+  document.querySelector('input[type=checkbox]:not(:checked)')?.closest('label')?.classList.add('next')
+}
+document.addEventListener('change',highlight)
+highlight()

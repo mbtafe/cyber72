@@ -12,8 +12,8 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
+      - run: npm ci --ignore-scripts
       - run: node build.mjs && node --test
-      - run: npm install --prefix . --ignore-scripts --no-save playwright-core@1.66.1
       - run: node browser.mjs
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'

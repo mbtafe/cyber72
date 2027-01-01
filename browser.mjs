@@ -1,6 +1,6 @@
 import {chromium} from 'playwright-core'
 import {createServer} from 'node:http'
-import {readFile} from 'node:fs/promises'
+import {readFile,readdir} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 const browser = await chromium.launch({channel:'chrome'})
 try {
@@ -36,12 +36,30 @@ try {
     await page.locator('[data-expired=false]').first().waitFor()
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
     await page.goto(new URL("legal.en.html",page.url()).href)
-    await page.locator("select").selectOption("yes")
-    await page.getByText(/Starts when you submit/).waitFor()
-    await page.locator("input").nth(1).fill("2027-01-31T12:00")
-    assert.match(await page.locator("time").getAttribute("datetime"),/^2027-02-28T21:59:59/)
-    await page.locator("select").selectOption("no")
+    for(const [name,value] of Object.entries({entity:'yes',significant:'yes',financial:'no'})){
+      await page.locator('select[name='+name+']').selectOption(value)
+    }
+    await page.getByText(/Starts when you submit/).first().waitFor()
+    await page.locator('input[type=datetime-local]:visible').nth(1).fill("2027-01-31T12:00")
+    assert.match(await page.locator("time").first().getAttribute("datetime"),/^2027-02-28T21:59:59/)
+    for(const [name,value] of Object.entries({entity:'no',personal_data:'no',people_risk:'unlikely',sector:'none'})){
+      await page.locator('select[name='+name+']').selectOption(value)
+    }
     await page.getByText(/No matching deadlines/).waitFor()
+    await ctx.grantPermissions(['clipboard-read','clipboard-write'])
+    for(const file of (await readdir('dist')).filter(f=>f.endsWith('.html'))){
+      await page.goto(new URL(file,page.url()).href)
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),file)
+      if(!await page.locator('#copy').count()) continue
+      const txt=await page.locator('[download]').getAttribute('href')
+      const expected=await readFile('dist/'+txt,'utf8')
+      await page.click('#copy')
+      await page.waitForFunction(()=>document.querySelector('output').textContent.length)
+      assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),expected)
+      const download=page.waitForEvent('download')
+      await page.click('[download]')
+      assert.equal(await readFile(await (await download).path(),'utf8'),expected)
+    }
     await page.emulateMedia({media:'print'})
     assert(await page.locator('nav').isHidden())
     assert((await page.pdf()).length>1000)

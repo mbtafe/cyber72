@@ -1,0 +1,51 @@
+---
+id: police-complaint
+title: Report to the police
+last_reviewed: 2027-01-01
+sources:
+  - https://policija.lrv.lt/lt/dazniausiai-uzduodami-klausimai-1/prasymai-ir-pranesimai-policijai/
+  - https://www.epolicija.lt/
+  - https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0796
+---
+
+**Official ways:** [ePolicija.lt](https://www.epolicija.lt/) (log in to follow progress), the nearest police station, or e-mail to info@policija.lt with a document signed with a qualified e-signature ([police](https://policija.lrv.lt/lt/dazniausiai-uzduodami-klausimai-1/prasymai-ir-pranesimai-policijai/)). People in danger or a crime happening now: call 112.
+
+## When and to whom
+
+To the police at once when you suspect a break-in, data encryption, theft, a ransom demand or fraud ([how to report](https://policija.lrv.lt/lt/dazniausiai-uzduodami-klausimai-1/prasymai-ir-pranesimai-policijai/)).
+
+## Text
+
+To the Lithuanian Police
+
+Reporting company: {{company_name}}, code {{company_code}}, {{company_address}}
+Representative: {{signatory_name}}, {{signatory_position}}, phone {{contact_phone}}, e-mail {{contact_email}}
+
+Report of a suspected criminal offence
+
+1. When we noticed it: {{detected_at}}
+2. When it may have happened: {{breach_at}}
+3. What happened and how we noticed: {{incident_description}}
+4. What is affected: {{services_affected}}
+5. Damage or estimate: {{financial_loss_eur}} EUR; {{impact_summary}}
+6. Ransom demand, how and how much: {{ransom_demand}}
+7. Money transfers (accounts, amounts, times): {{payment_details}}
+8. Suspicious addresses, accounts, wallets: {{indicators_of_compromise}}
+9. What we have done: {{measures_taken}}
+10. Reported to NKSC, bank, insurer: {{other_reports}}
+
+Attached: {{attachments}}
+
+We ask you to open an investigation.
+
+{{signatory_name}}, date {{report_date}}
+
+## How to fill in
+
+- Write facts and times. You do not need to know who did it or name articles of the Criminal Code.
+- `{{attachments}}`: e-mails with headers, messages, the ransom note, crypto wallet addresses, payment details, copies of logs, screenshots.
+- `{{ransom_demand}}` and `{{payment_details}}`: if none, write “none”.
+- Tell the police about a ransom demand before you decide anything. Paying anyone on the EU cyber-attack sanctions list is prohibited ([Regulation (EU) 2019/796, Art. 3(2)](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0796)).
+- Save the evidence before you delete or reinstall anything.
+- Write down the report number: your insurer and bank may ask for it.
+- The police are Lithuanian: file the report in Lithuanian if you can.

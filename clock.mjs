@@ -29,7 +29,7 @@ export function due(clock, times) {
   if (!Number.isFinite(start)) return {state:'waiting'}
   let end = deadline(start,clock.offset)
   if (clock.id === 'dora-initial' && clock.earlier_of && Number.isFinite(times.classification)) {
-    const second = deadline(times.classification,{hours:4})
+    const second = deadline(times.classification,clock.earlier_of.offset)
     end = times.classification > end ? second : Math.min(end, second)
   }
   return {state:'running',end}

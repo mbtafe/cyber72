@@ -22,15 +22,15 @@ test('expiry',()=>{
 import {applicable,due} from './clock.mjs'
 import tree from './content/legal/decision-tree.json' with {type:'json'}
 test('decision and chained calendar deadline',()=>{
-  assert.equal(applicable(tree,{log:'no'}).length,0)
-  assert.equal(applicable(tree,{log:'yes'}).length,2)
-  const follow=tree.clocks[1]
+  const answers={entity:'yes',significant:'yes',financial:'no'}
+  assert.deepEqual(applicable(tree,answers).map(c=>c.id),['nis2-early-warning','nis2-notification','nis2-final'])
+  const follow=tree.clocks.find(c=>c.id==='nis2-final')
   assert.deepEqual(due(follow,{awareness:0}),{state:'waiting'})
-  assert.equal(due(follow,{review:Date.parse('2027-01-31T12:00')}).end,Date.parse('2027-02-28T23:59:59.999'))
+  assert.equal(due(follow,{'nis2-early-warning':Date.parse('2027-01-31T12:00')}).end,Date.parse('2027-02-28T23:59:59.999'))
 })
 test('unfixed and classification deadlines',()=>{
   assert.equal(due({offset:null,no_fixed_term:true},{}).state,'now')
-  const c={id:'dora-initial',anchor:'awareness',offset:{hours:24},earlier_of:true}
+  const c={id:'dora-initial',anchor:'awareness',offset:{hours:24},earlier_of:{offset:{hours:4}}}
   const h=3600000
   for(const [classification,end] of [[undefined,24],[3,7],[23,24],[24,24],[25,29]])
     assert.equal(due(c,{awareness:0,classification:classification*h}).end,end*h)

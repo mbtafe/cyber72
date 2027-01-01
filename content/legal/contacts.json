@@ -1,0 +1,428 @@
+{
+  "last_reviewed": "2027-01-01",
+  "contacts": [
+    {
+      "id": "emergency",
+      "category": "police",
+      "name_lt": "Skubi pagalba",
+      "name_en": "Emergency",
+      "when_lt": "Gresia pavojus žmonėms arba nusikaltimas vyksta dabar.",
+      "when_en": "People are in danger or a crime is happening now.",
+      "phones": [
+        {
+          "number": "112",
+          "tel": "112",
+          "label_lt": "Bendrasis pagalbos numeris",
+          "label_en": "Emergency number",
+          "hours_lt": "Visą parą",
+          "hours_en": "24/7",
+          "source_url": "https://112.lt/"
+        }
+      ],
+      "emails": [],
+      "links": []
+    },
+    {
+      "id": "nksc",
+      "category": "cyber",
+      "name_lt": "NKSC – Nacionalinis kibernetinio saugumo centras (CERT-LT)",
+      "name_en": "NKSC – National Cyber Security Centre (CERT-LT)",
+      "when_lt": "Bet kuri įmonė, patyrusi kibernetinį incidentą. Registruotiems kibernetinio saugumo subjektams pranešti privaloma.",
+      "when_en": "Any company hit by a cyber incident. Mandatory for registered cybersecurity entities.",
+      "phones": [
+        {
+          "number": "1843",
+          "tel": "1843",
+          "label_lt": "Pranešti apie incidentą (skambinant Lietuvoje)",
+          "label_en": "Report an incident (calls from within Lithuania)",
+          "hours_lt": null,
+          "hours_en": null,
+          "source_url": "https://www.nksc.lt/kontaktai.html"
+        },
+        {
+          "number": "+370 706 84116",
+          "tel": "+37070684116",
+          "label_lt": "Administracija",
+          "label_en": "Administration",
+          "hours_lt": null,
+          "hours_en": null,
+          "source_url": "https://www.nksc.lt/kontaktai.html"
+        }
+      ],
+      "emails": [
+        {
+          "address": "cert@nksc.lt",
+          "label_lt": "Pranešti apie incidentą",
+          "label_en": "Report an incident",
+          "source_url": "https://www.nksc.lt/kontaktai.html"
+        },
+        {
+          "address": "info@nksc.lt",
+          "label_lt": "Bendrieji klausimai",
+          "label_en": "General enquiries",
+          "source_url": "https://www.nksc.lt/kontaktai.html"
+        },
+        {
+          "address": "registras@nksc.lt",
+          "label_lt": "Ar esame registre?",
+          "label_en": "Are we on the register?",
+          "source_url": "https://www.nksc.lt/kontaktai.html"
+        }
+      ],
+      "links": [
+        {
+          "url": "https://www.nksc.lt/pranesti-incidenta.html",
+          "label_lt": "Forma gyventojams ir verslui (ne registruotiems subjektams)",
+          "label_en": "Form for individuals and businesses (not registered entities)"
+        },
+        {
+          "url": "https://incidentai.nksc.lt/",
+          "label_lt": "Nacionalinė incidentų valdymo sistema (registruotiems subjektams)",
+          "label_en": "National incident management system (registered entities)",
+          "unverified": true,
+          "unverified_reason": "Nuoroda yra oficialiame nksc.lt puslapyje, bet serveris nutraukė mūsų ryšį (2027-01-01). Link published on nksc.lt, but the server reset our connection."
+        },
+        {
+          "url": "https://www.nksc.lt/pranesti.html",
+          "label_lt": "Visi pranešimo būdai",
+          "label_en": "All ways to report"
+        }
+      ]
+    },
+    {
+      "id": "vdai",
+      "category": "data",
+      "name_lt": "VDAI – Valstybinė duomenų apsaugos inspekcija",
+      "name_en": "VDAI – State Data Protection Inspectorate",
+      "when_lt": "Paveikti asmens duomenys.",
+      "when_en": "Personal data is affected.",
+      "phones": [
+        {
+          "number": "+370 5 212 7532",
+          "tel": "+37052127532",
+          "label_lt": "Konsultacijos",
+          "label_en": "Advice line",
+          "hours_lt": "I–III 9–11 ir 13–15 val.",
+          "hours_en": "Mon–Wed 9–11 and 13–15",
+          "source_url": "https://vdai.lrv.lt/lt/struktura-ir-kontaktai/kontaktai-1/"
+        },
+        {
+          "number": "+370 5 279 1445",
+          "tel": "+37052791445",
+          "label_lt": "Raštinė",
+          "label_en": "Office",
+          "hours_lt": null,
+          "hours_en": null,
+          "source_url": "https://vdai.lrv.lt/lt/struktura-ir-kontaktai/kontaktai-1/"
+        },
+        {
+          "number": "+370 5 271 2804",
+          "tel": "+37052712804",
+          "label_lt": "Raštinė",
+          "label_en": "Office",
+          "hours_lt": null,
+          "hours_en": null,
+          "source_url": "https://vdai.lrv.lt/lt/struktura-ir-kontaktai/kontaktai-1/"
+        }
+      ],
+      "emails": [
+        {
+          "address": "ada@ada.lt",
+          "label_lt": "Pasirašytiems dokumentams",
+          "label_en": "For signed documents",
+          "source_url": "https://vdai.lrv.lt/lt/struktura-ir-kontaktai/kontaktai-1/"
+        }
+      ],
+      "links": [
+        {
+          "url": "https://vdai.lrv.lt/lt/adsp-ir-dap/pranesimas-apie-asmens-duomenu-saugumo-pazeidima/",
+          "label_lt": "Kaip pranešti ir rekomenduojama forma",
+          "label_en": "How to notify, and the recommended form"
+        },
+        {
+          "url": "https://www.epaslaugos.lt/portal/service/101223/2020",
+          "label_lt": "El. forma (reikia prisijungti)",
+          "label_en": "Online form (login needed)"
+        }
+      ]
+    },
+    {
+      "id": "police",
+      "category": "police",
+      "name_lt": "Lietuvos policija",
+      "name_en": "Lithuanian Police",
+      "when_lt": "Įsilaužimas, vagystė, išpirkos reikalavimas, sukčiavimas.",
+      "when_en": "Break-in, theft, ransom demand, fraud.",
+      "phones": [
+        {
+          "number": "+370 700 60 000",
+          "tel": "+37070060000",
+          "label_lt": "Informacija",
+          "label_en": "Information line",
+          "hours_lt": null,
+          "hours_en": null,
+          "source_url": "https://policija.lrv.lt/lt/struktura-ir-kontaktai/pd-kontaktai/asmenu-aptarnavimas-lietuvos-policijoje/"
+        },
+        {
+          "number": "+370 5 271 6444",
+          "tel": "+37052716444",
+          "label_lt": "Skambinant iš užsienio",
+          "label_en": "From abroad",
+          "hours_lt": null,
+          "hours_en": null,
+          "source_url": "https://policija.lrv.lt/lt/struktura-ir-kontaktai/pd-kontaktai/asmenu-aptarnavimas-lietuvos-policijoje/"
+        }
+      ],
+      "emails": [
+        {
+          "address": "info@policija.lt",
+          "label_lt": "Pranešimas, pasirašytas kvalifikuotu el. parašu",
+          "label_en": "Report signed with a qualified e-signature",
+          "source_url": "https://policija.lrv.lt/lt/dazniausiai-uzduodami-klausimai-1/prasymai-ir-pranesimai-policijai/"
+        }
+      ],
+      "links": [
+        {
+          "url": "https://www.epolicija.lt/",
+          "label_lt": "Pranešti internetu (geriausia prisijungus)",
+          "label_en": "Report online (best when logged in)"
+        },
+        {
+          "url": "https://policija.lrv.lt/lt/dazniausiai-uzduodami-klausimai-1/prasymai-ir-pranesimai-policijai/",
+          "label_lt": "Kaip pranešti apie nusikalstamą veiką",
+          "label_en": "How to report a crime"
+        }
+      ]
+    },
+    {
+      "id": "lb",
+      "category": "finance",
+      "name_lt": "Lietuvos bankas",
+      "name_en": "Bank of Lithuania",
+      "when_lt": "Esate finansų įstaiga, kuriai taikoma DORA.",
+      "when_en": "You are a financial entity under DORA.",
+      "phones": [
+        {
+          "number": "+370 800 50 500",
+          "tel": "+37080050500",
+          "label_lt": "Nemokama informacijos linija",
+          "label_en": "Free information line",
+          "hours_lt": null,
+          "hours_en": null,
+          "source_url": "https://www.lb.lt/lt/kontaktai"
+        },
+        {
+          "number": "+370 5 251 2763",
+          "tel": "+37052512763",
+          "label_lt": "Skambinant iš užsienio",
+          "label_en": "From abroad",
+          "hours_lt": null,
+          "hours_en": null,
+          "source_url": "https://www.lb.lt/lt/kontaktai"
+        }
+      ],
+      "emails": [
+        {
+          "address": "info@lb.lt",
+          "label_lt": "Bendrasis",
+          "label_en": "General",
+          "source_url": "https://www.lb.lt/lt/kontaktai"
+        }
+      ],
+      "links": [
+        {
+          "url": "https://www.lb.lt/lt/regata",
+          "label_lt": "REGATA – incidentų ataskaitų teikimas",
+          "label_en": "REGATA – submitting incident reports"
+        },
+        {
+          "url": "https://www.lb.lt/lt/skaitmenines-veiklos-atsparumo-finansu-sektoriuje-reglamentas-dora",
+          "label_lt": "DORA informacija ir techninės taisyklės",
+          "label_en": "DORA information and technical rules"
+        },
+        {
+          "url": "https://www.lb.lt/lt/pakliuvau-sukciams-ka-daryti",
+          "label_lt": "Ką daryti pakliuvus sukčiams",
+          "label_en": "What to do if you were scammed"
+        }
+      ]
+    },
+    {
+      "id": "bank-swedbank",
+      "category": "bank",
+      "name_lt": "Swedbank (verslo klientams)",
+      "name_en": "Swedbank (business customers)",
+      "when_lt": "Įtartinas mokėjimas ar prarasta prisijungimo priemonė.",
+      "when_en": "Suspicious payment or lost login device.",
+      "phones": [
+        {
+          "number": "+370 5 268 4422",
+          "tel": "+37052684422",
+          "label_lt": "Verslo klientams",
+          "label_en": "Business customers",
+          "hours_lt": "Skubiais atvejais visą parą",
+          "hours_en": "Emergencies 24/7",
+          "source_url": "https://www.swedbank.lt/business/home/contacts?language=LIT"
+        }
+      ],
+      "emails": [],
+      "links": [
+        {
+          "url": "https://www.swedbank.lt/business/home/contacts?language=LIT",
+          "label_lt": "Kontaktai",
+          "label_en": "Contacts"
+        }
+      ]
+    },
+    {
+      "id": "bank-seb",
+      "category": "bank",
+      "name_lt": "SEB",
+      "name_en": "SEB",
+      "when_lt": "Sukčiavimas, kortelės ar interneto banko blokavimas.",
+      "when_en": "Fraud, blocking a card or internet bank.",
+      "phones": [
+        {
+          "number": "+370 5 268 2800",
+          "tel": "+37052682800",
+          "label_lt": "Sukčiavimas ir blokavimas",
+          "label_en": "Fraud and blocking",
+          "hours_lt": "Visą parą",
+          "hours_en": "24/7",
+          "source_url": "https://www.seb.lt/en/contacts"
+        }
+      ],
+      "emails": [],
+      "links": [
+        {
+          "url": "https://www.seb.lt/en/contacts",
+          "label_lt": "Kontaktai",
+          "label_en": "Contacts"
+        }
+      ]
+    },
+    {
+      "id": "bank-luminor",
+      "category": "bank",
+      "name_lt": "Luminor",
+      "name_en": "Luminor",
+      "when_lt": "Pamesta kortelė ar sukčiavimas.",
+      "when_en": "Lost card or fraud.",
+      "phones": [
+        {
+          "number": "+370 5 239 3444",
+          "tel": "+37052393444",
+          "label_lt": "Sukčiavimas ir blokavimas",
+          "label_en": "Fraud and blocking",
+          "hours_lt": "Visą parą",
+          "hours_en": "24/7",
+          "source_url": "https://www.luminor.lt/lt/kontaktai"
+        }
+      ],
+      "emails": [],
+      "links": [
+        {
+          "url": "https://www.luminor.lt/lt/kontaktai",
+          "label_lt": "Kontaktai",
+          "label_en": "Contacts"
+        }
+      ]
+    },
+    {
+      "id": "bank-other",
+      "category": "bank",
+      "name_lt": "Kitas bankas ar mokėjimų įstaiga",
+      "name_en": "Another bank or payment provider",
+      "when_lt": "Numerį imkite iš banko programėlės, kortelės ar oficialios svetainės. Neskambinkite numeriu iš gautos žinutės.",
+      "when_en": "Take the number from the bank’s app, your card or its official website. Do not call a number from a message you received.",
+      "phones": [],
+      "emails": [],
+      "links": []
+    },
+    {
+      "id": "litnet-cert",
+      "category": "cyber",
+      "name_lt": "LITNET CERT",
+      "name_en": "LITNET CERT",
+      "when_lt": "Tik mokslo ir studijų įstaigoms, prijungtoms prie LITNET tinklo.",
+      "when_en": "Only for education and research institutions on the LITNET network.",
+      "phones": [
+        {
+          "number": "+370 37 300645",
+          "tel": "+37037300645",
+          "label_lt": "Telefonas",
+          "label_en": "Phone",
+          "hours_lt": null,
+          "hours_en": null,
+          "source_url": "https://cert.litnet.lt/kontaktai/"
+        }
+      ],
+      "emails": [
+        {
+          "address": "cert@litnet.lt",
+          "label_lt": "Įvykus incidentui",
+          "label_en": "Report an incident",
+          "source_url": "https://cert.litnet.lt/kontaktai/"
+        }
+      ],
+      "links": [
+        {
+          "url": "https://cert.litnet.lt/kontaktai/",
+          "label_lt": "Kontaktai",
+          "label_en": "Contacts"
+        }
+      ]
+    },
+    {
+      "id": "rrt",
+      "category": "sector",
+      "name_lt": "RRT – Ryšių reguliavimo tarnyba",
+      "name_en": "RRT – Communications Regulatory Authority",
+      "when_lt": "Esate patikimumo užtikrinimo paslaugų teikėjas.",
+      "when_en": "You are a trust service provider.",
+      "phones": [
+        {
+          "number": "+370 800 20030",
+          "tel": "+37080020030",
+          "label_lt": "Telefonas",
+          "label_en": "Phone",
+          "hours_lt": null,
+          "hours_en": null,
+          "source_url": "https://rrt.lt/"
+        }
+      ],
+      "emails": [
+        {
+          "address": "rrt@rrt.lt",
+          "label_lt": "Bendrasis",
+          "label_en": "General",
+          "source_url": "https://rrt.lt/"
+        }
+      ],
+      "links": [
+        {
+          "url": "https://rrt.lt/",
+          "label_lt": "RRT",
+          "label_en": "RRT"
+        }
+      ]
+    },
+    {
+      "id": "enisa-srp",
+      "category": "sector",
+      "name_lt": "ENISA bendra pranešimų platforma (CRA)",
+      "name_en": "ENISA Single Reporting Platform (CRA)",
+      "when_lt": "Gaminate programinę ar skaitmeninę įrangą ir paveiktas jūsų gaminys.",
+      "when_en": "You make software or digital devices and your product is affected.",
+      "phones": [],
+      "emails": [],
+      "links": [
+        {
+          "url": "https://www.enisa.europa.eu/topics/product-security/single-reporting-platform-srp",
+          "label_lt": "Platformos informacija ir prisijungimas",
+          "label_en": "Platform information and login"
+        }
+      ]
+    }
+  ]
+}
