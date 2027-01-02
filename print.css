@@ -137,6 +137,9 @@ dialog {
 .guides a {
   margin-right: 12px;
 }
+.quick .report::after {
+  content: " (" attr(href) ")";
+}
 .step {
   margin-top: 10px;
   break-inside: auto;
