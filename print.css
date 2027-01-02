@@ -120,7 +120,6 @@ body.home {
 .visual,
 .wave,
 .start,
-.first,
 .pager,
 .always,
 .all,
@@ -133,7 +132,7 @@ dialog {
 #home h1 em {
   font-style: normal;
 }
-.phones a,
+.quick a,
 .templates a,
 .guides a {
   margin-right: 12px;

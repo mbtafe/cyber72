@@ -26,6 +26,7 @@ function plainLog(text){
   })
 }
 const tree = JSON.parse(load('content/legal/decision-tree.json'))
+const {contacts} = JSON.parse(load('content/legal/contacts.json'))
 const pages = ['runbooks/playbook','legal/legal-overview','templates/incident-log','runbooks/responders','runbooks/prepare','legal/contacts']
 for(const dir of ['legal','templates','runbooks']){
   for(const file of readdirSync('content/'+dir).filter(f=>f.endsWith('.lt.md'))){
@@ -106,7 +107,7 @@ for(const lang of ['lt','en']){
       const directory = `<div class="all"><h2>${t('Visa medžiaga','Everything else')}</h2><ul>${[1,2,3,4,5].map(j=>`<li><a href="${url(j)}">${j===5?phoneIcon:docIcon}<span>${labels[j]}</span></a></li>`).join('')}</ul><div class="screen">${printButton}</div></div>`
       emit(url(i),top+`
 <body class="home">
-${home({lang,body,render,page,title:id=>titles[ids.indexOf(id)],call:language,directory})}
+${home({lang,body,render,page,title:id=>titles[ids.indexOf(id)],call:language,directory,contacts})}
 ${foot}`)
       return
     }

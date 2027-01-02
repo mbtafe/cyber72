@@ -100,10 +100,10 @@ function resume() {
 
 document.addEventListener('click',event=>{
   const link = event.target.closest('a[href^="#"]')
-  const own = link && link.closest('.dots,.pager,.first,.start')
+  const own = link && link.closest('.dots,.pager,.start')
   const step = event.target.closest('.step'), fresh = !started
   if (step) remember(step.id)
-  if (event.target.closest('.step,.dots,.first,.start')) begin()
+  if (event.target.closest('.step,.dots,.start')) begin()
   if (!own || event.metaKey || event.ctrlKey || event.shiftKey) return
   event.preventDefault()
   go(link.matches('.start') ? (fresh ? steps[0].id : resume()) : link.getAttribute('href').slice(1))
@@ -138,7 +138,7 @@ const seen = new IntersectionObserver(entries=>{
   for (const entry of entries) entry.target.classList.toggle('seen',entry.isIntersecting)
 },{threshold:.15})
 steps.forEach(step=>seen.observe(step))
-seen.observe($('.hero'))
+seen.observe($('#home'))
 
 // The other language opens at the same step.
 const language = $('.language'), base = language.getAttribute('href')

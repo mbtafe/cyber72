@@ -1,6 +1,6 @@
 // Build-time markup of the home page: one start screen, then the nine playbook steps.
 import {steps} from './steps.mjs'
-import {art, ring, wave} from './art.mjs'
+import {art, backdrop, wave} from './art.mjs'
 
 const arrow = '<span aria-hidden="true">→</span>'
 
@@ -23,7 +23,7 @@ function parse(body) {
   })}
 }
 
-export function home({lang, body, render, page, title, call, directory}) {
+export function home({lang, body, render, page, title, call, directory, contacts}) {
   const t = (lt,en)=>lang==='lt'?lt:en
   const {intro, phases} = parse(body)
   const [how,...notes] = intro.trim().split(/\n\n/)
@@ -76,20 +76,27 @@ ${step.report ? `<p class="must"><a href="${calculator}">${t('Ar man privaloma p
 
   const dots = steps.map((step,i)=>`<li class="d${step.day}"><a href="#${step.id}"><b>${i+1}</b><span>${step.day?t(step.day+' d.','D'+step.day):t('Vėliau','Later')}</span><small>${step.hours}</small><span class="sr"> ${step[lang][0]}</span></a></li>`).join('')
   const readout = (id,label,value)=>`<p><span>${label}</span><b id="${id}">${value}</b></p>`
-  const first = [[steps[0],t('Užrašykite','Record')],[steps[1],t('Atjunkite','Disconnect')],[steps[3],t('Praneškite','Report')]]
-    .map(([step,word],i)=>`<li><a href="#${step.id}"><b>${i+1}</b>${word}</a></li>`).join('')
-  const h1 = t('Pastebėjote <em>ataką?</em> Užrašykite, ką matote.','Spotted an <em>attack?</em> Record what you see.')
+  const h1 = t('Žingsniai patyrus <em>kibernetinę ataką</em>','Steps to take after a <em>cyberattack</em>')
+  const [nksc, vdai] = ['nksc','vdai'].map(id=>contacts.find(c=>c.id===id))
+  const hotline = nksc.phones.find(p=>p.number==='1843')
+  // Only addresses already listed in contacts.json may appear on the start screen.
+  const report = (contact,url)=>{
+    if (!contact.links.some(l=>l.url===url)) throw Error('Not in contacts.json: '+url)
+    return `<a class="report" href="${url}" aria-label="${contact.id.toUpperCase()}: ${t('kaip pranešti','how to report')}">${t('Kaip pranešti','How to report')} ${arrow}</a>`
+  }
+  const quick = `<section class="quick" aria-labelledby="quick-title"><h2 id="quick-title">${t('Greitos nuorodos','Quick links')}</h2><ul>
+<li><h3>NKSC</h3><a class="dial" href="tel:${hotline.tel}">${hotline.number}</a>${t('','<p>Calls from Lithuania</p>')}${report(nksc,'https://www.nksc.lt/pranesti.html')}</li>
+<li><h3>VDAI</h3><p>${t('Jei paveikti asmens duomenys','If personal data is affected')}</p>${report(vdai,'https://vdai.lrv.lt/lt/adsp-ir-dap/pranesimas-apie-asmens-duomenu-saugumo-pazeidima/')}</li>
+</ul></section>`
 
   return `<div id="home">
 <header><a class="logo" href="${page('playbook')}">Cyber<b>72</b></a><div class="tools screen"><a href="${page('incident-log')}">${t('Šablonai','Templates')}</a>${call}</div></header>
+${backdrop()}
 <div class="hero">
-<div class="visual">${ring()}</div>
-<div class="pitch">
 <h1>${h1}</h1>
 <a class="start" href="#${steps[0].id}"><span class="label">${t('Pradėti','Start')}</span>${arrow}</a>
-<ol class="first" aria-label="${t('Pirmi veiksmai','First actions')}">${first}</ol>
-<p class="phones"><a href="tel:1843">NKSC (LT) <b>1843</b></a><a href="tel:112">${t('Skubi pagalba','Emergency')} <b>112</b></a></p>
-</div></div>${wave()}
+${quick}
+</div>${wave()}
 </div>
 <main id="guide">
 <div id="rail" class="screen">

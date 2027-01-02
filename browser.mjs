@@ -17,6 +17,13 @@ async function guide(origin, width) {
   const current = n=>page.waitForFunction(n=>document.querySelector('.dots [aria-current=step] b')?.textContent===String(n),n)
   await page.goto(origin)
 
+  // The start screen: one sentence, Start, two quick links and no 112.
+  assert.equal(await page.locator('#home h1').innerText(),'Žingsniai patyrus kibernetinę ataką')
+  assert.deepEqual(await page.locator('.quick a').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),
+    ['tel:1843','https://www.nksc.lt/pranesti.html','https://vdai.lrv.lt/lt/adsp-ir-dap/pranesimas-apie-asmens-duomenu-saugumo-pazeidima/'])
+  assert.equal(await page.locator('a[href="tel:112"]').count(),0)
+  assert(await page.evaluate(()=>document.getAnimations().length>0))
+
   // No date entry, and neither loading nor scrolling starts the timer.
   assert.equal(await page.locator('input:not([type=checkbox])').count(),0)
   await page.mouse.wheel(0,2000)
@@ -175,7 +182,7 @@ async function guide(origin, width) {
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'overflow at '+size)
   }
   await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}))
-  for (const selector of ['.start','.phones a[href="tel:112"]'])
+  for (const selector of ['.start','.quick a[href="tel:1843"]'])
     assert(await page.locator(selector).evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight),selector+' below the fold')
   assert.deepEqual(outside,[])
   assert.deepEqual(errors,[])
