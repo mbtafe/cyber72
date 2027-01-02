@@ -45,6 +45,7 @@ export function home({lang, body, render, page, title, call, directory}) {
     }
     const first = steps.findIndex(s=>s.phase===step.phase)===i
     const rest = phases[step.phase-1].rest
+    const aim = first && rest ? `<p class="aim">${rest[0].toUpperCase()+rest.slice(1)}</p>` : ''
     const templates = step.templates.map(id=>`<li><a href="${page(id)}">${title(id)}</a></li>`).join('')
     const guides = step.guides.map(id=>`<li><a href="${page(id)}">${title(id)}</a></li>`).join('')
     // A step without templates shows its runbooks on the step itself.
@@ -60,12 +61,12 @@ export function home({lang, body, render, page, title, call, directory}) {
 <p class="meta"><span class="chip">${dayName(step.day)}</span>${step.hours?`<span class="time">${hours(step.hours)}</span>`:''}<span class="count">${i+1} / ${steps.length}</span></p>
 <h2 id="h-${step.id}" tabindex="-1">${name}</h2>
 <p class="lead">${line}</p>
-${first && rest ? `<p class="aim">${rest[0].toUpperCase()+rest.slice(1)}</p>` : ''}
+${step.aimUnderMore?'':aim}
 ${i===0 ? `<a class="urgent" href="${page('contacts')}">${t('Dingo pinigai? Skambinkite bankui dabar.','Money missing? Call your bank now.')} ${arrow}</a>` : ''}
 ${cards}
 ${step.report ? `<p class="must"><a href="${calculator}">${t('Ar man privaloma pranešti?','Do I have to report?')} ${arrow}</a></p>${caveat}` : ''}
 <details class="more"><summary>${t('Plačiau','More')}<span class="done" data-total="${items.length}">0/${items.length}</span></summary>
-<div class="checks">${i===0?render(how):''}${render(markdown)}${templates?`<ul class="guides">${guides}</ul>`:''}</div></details>
+<div class="checks">${step.aimUnderMore?aim:''}${i===0?render(how):''}${render(markdown)}${templates?`<ul class="guides">${guides}</ul>`:''}</div></details>
 <div class="pager screen"><a class="prev" href="${prev}"><span aria-hidden="true">←</span> ${t('Atgal','Previous')}</a><a class="next-step" href="${last?'#home':'#'+steps[i+1].id}">${last?t('Pradžia','Home'):t('Toliau','Next')} ${arrow}</a></div>
 <p class="always screen"><a href="${page('incident-log')}">${t('Šablonai','Templates')}</a><a href="${page('contacts')}">${t('Kontaktai','Contacts')}</a><a href="${page('responders')}">${t('Instrukcijos','Runbooks')}</a></p>
 </div></div></section>`

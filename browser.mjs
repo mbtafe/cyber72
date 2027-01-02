@@ -47,6 +47,52 @@ async function guide(origin, width) {
   await page.waitForFunction(()=>scrollY===0)
   assert.equal(Number(await started()),first)
 
+  // Resume opens the step the person was on, not one passed on the way back to Start.
+  const saved = ()=>page.evaluate(()=>sessionStorage.getItem('cyber72:step'))
+  const savedIs = id=>page.waitForFunction(id=>sessionStorage.getItem('cyber72:step')===id,id)
+  const resumesAt = async id=>{
+    assert.equal(await saved(),id)
+    await page.locator('.start').click()
+    await focused(id)
+  }
+  const toTop = async()=>{
+    for (let i=0; i<200 && await page.evaluate(()=>scrollY>0); i++) {
+      await page.mouse.wheel(0,-300)
+      await page.waitForTimeout(50)
+    }
+    await page.waitForFunction(()=>scrollY===0)
+    await page.waitForTimeout(1200)
+  }
+  await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}))
+  await page.locator('.dots a[href="#phase-1"]').click()
+  await focused('phase-1')
+  // Scrolling alone counts once it stops.
+  await page.evaluate(()=>document.querySelector('#phase-3').scrollIntoView({behavior:'instant'}))
+  await savedIs('phase-3')
+  await toTop()
+  await resumesAt('phase-3')
+  await page.keyboard.press('Home')
+  await page.waitForFunction(()=>scrollY===0)
+  await page.waitForTimeout(1200)
+  await resumesAt('phase-3')
+  // Template, then the logo, straight from a tap on Next (no pause to settle).
+  await page.locator('#phase-3 .next-step').click()
+  await focused('phase-4')
+  await page.locator('#phase-4 .prev').click()
+  await focused('phase-3')
+  await page.locator('#phase-3 .templates a').first().click()
+  await page.waitForURL(/nksc-early-warning/)
+  await page.locator('.logo').click()
+  await page.waitForFunction(()=>document.querySelector('.start .label')?.textContent==='Tęsti' && scrollY===0)
+  await page.waitForTimeout(1200)
+  await resumesAt('phase-3')
+  await page.locator('#phase-3 .templates a').first().click()
+  await page.waitForURL(/nksc-early-warning/)
+  await page.goBack()
+  await page.waitForTimeout(1200)
+  assert.equal(await saved(),'phase-3')
+  await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}))
+
   // Reload keeps the start; the other language opens at the same step.
   await page.reload()
   assert.equal(await page.locator('.start .label').innerText(),'Tęsti')
@@ -86,7 +132,16 @@ async function guide(origin, width) {
   await page.getByRole('button',{name:'Reset timer'}).click()
   await page.waitForFunction(()=>scrollY===0)
   assert.equal(await started(),null)
+  assert.equal(await page.evaluate(()=>sessionStorage.getItem('cyber72:step')),null)
   assert(await page.locator('#playbook-01').isChecked())
+  await page.evaluate(()=>document.querySelector('#phase-3').scrollIntoView({behavior:'instant'}))
+  await page.waitForFunction(()=>sessionStorage.getItem('cyber72:step')==='phase-3')
+  await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}))
+  await page.getByRole('link',{name:'Start'}).click()
+  await focused('phase-1')
+  await page.locator('#reset').click()
+  await page.getByRole('button',{name:'Reset timer'}).click()
+  await page.waitForFunction(()=>scrollY===0)
 
   // Printing shows all forty checks, with or without "More" open.
   await page.emulateMedia({media:'print'})

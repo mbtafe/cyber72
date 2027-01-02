@@ -49,20 +49,29 @@ function begin() {
 const measure = ()=>root.style.setProperty('--rail',(getComputedStyle(rail).position==='sticky' ? rail.offsetHeight : 0)+'px')
 new ResizeObserver(measure).observe(rail)
 
+// On short screens the rail scrolls away, so never measure from above the window.
+const edge = ()=>Math.max(0,rail.getBoundingClientRect().bottom) + innerHeight*.35
 function mark() {
-  // On short screens the rail scrolls away, so never measure from above the window.
-  const edge = Math.max(0,rail.getBoundingClientRect().bottom) + innerHeight*.35
+  const line = edge()
   let index = 0
-  steps.forEach((step,i)=>{ if (step.getBoundingClientRect().top<edge) index=i })
+  steps.forEach((step,i)=>{ if (step.getBoundingClientRect().top<line) index=i })
   if (index===current) return
   current = index
   dots.forEach((dot,i)=>i===index ? dot.setAttribute('aria-current','step') : dot.removeAttribute('aria-current'))
   const list = $('.dots ol'), item = dots[index].parentElement
   list.scrollTo({left:item.offsetLeft-(list.clientWidth-item.offsetWidth)/2, behavior:calm.matches?'auto':'smooth'})
-  if (steps[0].getBoundingClientRect().top<edge) try { sessionStorage.setItem(STEP,steps[index].id) } catch {}
 }
-let queued = false
+const remember = id=>{ try { sessionStorage.setItem(STEP,id) } catch {} }
+// Scrolling saves only the step where the reader stops inside the guide, never those passed on the way.
+function settled() {
+  mark()
+  const guide = $('#guide').getBoundingClientRect()
+  if (guide.top<=1 && guide.bottom>edge()) remember(steps[current].id)
+}
+let queued = false, settle
 addEventListener('scroll',()=>{
+  clearTimeout(settle)
+  settle = setTimeout(settled,1000)
   if (queued) return
   queued = true
   requestAnimationFrame(()=>{ queued=false; mark() })
@@ -76,6 +85,7 @@ function go(id) {
     scrollTo({top:0, behavior:calm.matches?'auto':'smooth'})
     $('.start').focus({preventScroll:true})
   } else {
+    remember(id)
     target.scrollIntoView()
     target.querySelector('h2').focus({preventScroll:true})
   }
@@ -89,10 +99,12 @@ function resume() {
 document.addEventListener('click',event=>{
   const link = event.target.closest('a[href^="#"]')
   const own = link && link.closest('.dots,.pager,.first,.start')
+  const step = event.target.closest('.step'), fresh = !started
+  if (step) remember(step.id)
   if (event.target.closest('.step,.dots,.first,.start')) begin()
   if (!own || event.metaKey || event.ctrlKey || event.shiftKey) return
   event.preventDefault()
-  go(link.matches('.start') ? resume() : link.getAttribute('href').slice(1))
+  go(link.matches('.start') ? (fresh ? steps[0].id : resume()) : link.getAttribute('href').slice(1))
 })
 
 const dialog = $('#confirm')
@@ -114,7 +126,10 @@ function progress() {
     dots[i].classList.toggle('complete',done===boxes.length)
   })
 }
-document.addEventListener('change',event=>{ if (event.target.closest('.step')) { begin(); progress() } })
+document.addEventListener('change',event=>{
+  const step = event.target.closest('.step')
+  if (step) { remember(step.id); begin(); progress() }
+})
 
 // Illustrations play when their step comes into view.
 const seen = new IntersectionObserver(entries=>{
