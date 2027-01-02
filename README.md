@@ -6,6 +6,15 @@ Only dist is published. Offline updates activate after closing all site tabs and
 Fonts in `fonts/` are Atkinson Hyperlegible Next (SIL Open Font License, `fonts/OFL.txt`), taken from
 the npm package `@fontsource-variable/atkinson-hyperlegible-next` 6.0.1 and served from this site.
 
+## Home page
+
+The home page is a start screen and nine steps built from `content/runbooks/playbook.*.md`.
+Step titles, templates and check ranges are in `steps.mjs`; markup in `home.mjs`; artwork in `art.mjs`.
+The build fails if a playbook check is not shown in a step. The timer stores only its start
+time in `localStorage`; the full deadline helper is on the Legal page.
+Step order and deadline wording were reviewed in MBT-453: get a new review before changing them.
+`node browser.mjs` needs Google Chrome.
+
 Select GitHub Actions as the Pages source. Main publishes after checks pass.
 
 ## Later domain switch

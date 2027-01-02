@@ -45,3 +45,23 @@ test('published warnings and incident log fields survive generation',()=>{
     for(const field of ['root_cause_detail','data_categories','data_subject_count']) assert(log.includes('{{'+field+'}}'))
   }
 })
+test('the guide keeps every playbook check, anchor and template',()=>{
+  const templates=readdirSync('content/templates').filter(f=>f.endsWith('.lt.md')).map(f=>f.split('.')[0])
+  assert.equal(templates.length,13)
+  for(const [suffix,lang] of [['','lt'],['.en','en']]){
+    const html=read('dist/index'+suffix+'.html')
+    const steps=html.split('<section class="step').slice(1)
+    assert.equal(steps.length,9)
+    for(const n of [1,2,3,4,5]) assert(html.includes('id="phase-'+n+'"'))
+    const expected=Array.from(read('content/runbooks/playbook.'+lang+'.md').matchAll(/\{#([\w-]+)\}/g),m=>m[1])
+    assert.deepEqual(Array.from(html.matchAll(/type="checkbox" id="([^"]+)"/g),m=>m[1]),expected)
+    for(const id of templates){
+      const page=id==='incident-log'?'templates':id
+      assert(steps.some(step=>step.includes('href="'+page+suffix+'.html"')),id)
+    }
+    // Reporting templates must not first appear after their time limit (MBT-453).
+    const offered=(id,step)=>steps[step].includes('href="'+id+suffix+'.html"')
+    assert(offered('nksc-early-warning',2) && offered('nksc-early-warning',3))
+    for(const id of ['nksc-notification','vdai-breach','customer-partner-notice','data-subject-notice']) assert(offered(id,3),id)
+  }
+})
