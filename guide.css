@@ -150,46 +150,95 @@ body.home { background: var(--paper); }
   #home .quick h2 { margin-bottom: 6px; }
 }
 
-/* Step menu at the side: a slim rail of numbers on a phone, with names on a wide screen. */
-#guide { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); max-width: none; padding: 0; background: var(--paper); border-radius: 0; }
+/* Step menu: a frosted rail of numbers; the current step is a circle in a bulge of the rail's edge. */
+#guide { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); max-width: none; padding: 0; background: var(--paper); border-radius: 0; }
 #guide > * { max-width: none; min-width: 0; }
-.steps { border-left: 1px solid var(--line); }
-#rail { position: sticky; top: 0; z-index: 5; align-self: start; height: 100vh; height: 100dvh; }
-.dots { height: 100%; }
-.dots ol { position: relative; height: 100%; margin: 0; padding: 6px 4px; overflow-y: auto; list-style: none; scrollbar-width: none; }
-.dots li { position: relative; margin: 0; }
-.dots .d1 { --day: #6d3fd1; }
-.dots .d2 { --day: #0a7c66; }
-.dots .d3 { --day: #9c5b00; }
-.dots .d0 { --day: #625d70; }
-@media (prefers-color-scheme: dark) {
-  .dots .d1 { --day: #b79bff; }
-  .dots .d2 { --day: #5fd6b4; }
-  .dots .d3 { --day: #ffbd5c; }
-  .dots .d0 { --day: #b9b4c4; }
+#rail {
+  /* Plain px: guide.mjs reads these to draw the edge. */
+  --in: 3px; --w: 35px; --r: 16px; --cx: 33px; --knob: 38px; --gap: 3.5px; --ease: 16px;
+  position: sticky; top: 0; z-index: 5; align-self: start; height: 100vh; height: 100dvh; overflow: hidden;
+  background:
+    radial-gradient(circle 48px at 0 66%, rgb(224 106 216 / .95) 55%, transparent),
+    radial-gradient(140% 30% at 100% 30%, rgb(224 106 216 / .6), transparent),
+    radial-gradient(160% 28% at 0 4%, rgb(118 92 255 / .55), transparent),
+    linear-gradient(#c7b2f2, #b9a2ea);
 }
-.dots .day { margin: 0 0 2px; color: var(--day); font-size: .7rem; font-weight: 800; line-height: 1.6; text-align: center; white-space: nowrap; }
-.dots li + li .day { margin-top: 6px; padding-top: 4px; border-top: 1px solid var(--line); }
+.frost {
+  position: absolute; inset: 0; background: rgb(255 255 255 / .68);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  clip-path: inset(var(--in) calc(100% - var(--in) - var(--w)) var(--in) var(--in) round var(--r));
+}
+.knob {
+  position: absolute; top: 0; left: calc(var(--cx) - var(--knob) / 2); display: grid; place-content: center;
+  width: var(--knob); height: var(--knob); margin-top: calc(var(--knob) / -2);
+  border: 2px solid transparent; border-radius: 50%; background: #fff; color: var(--night);
+  box-shadow: 0 4px 14px rgb(34 20 51 / .28); font-size: 1.1rem; font-weight: 800; font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.knob:empty { display: none; }
+.knob.complete { background: var(--lime); }
+#rail.slide .frost { transition: clip-path .45s cubic-bezier(.4, 0, .2, 1); }
+#rail.slide .knob { transition: transform .45s cubic-bezier(.4, 0, .2, 1); }
+#rail:has(a[aria-current]:focus-visible) .knob { outline: 3px solid var(--action); outline-offset: 2px; }
+.dots { position: relative; height: 100%; }
+.dots ol { position: relative; display: flex; flex-direction: column; justify-content: safe center; height: calc(100% - 2 * var(--in)); margin: var(--in) 0; padding: 10px 0; overflow: hidden auto; list-style: none; scrollbar-width: none; }
+.dots li { flex: none; margin: 0; }
+.dots .day { width: var(--w); margin: 0 0 0 var(--in); color: var(--ink); font-size: .68rem; font-weight: 800; line-height: 18px; text-align: center; white-space: nowrap; }
+.dots li + li .day { margin-top: 2px; border-top: 1px solid var(--edge); }
 .dots .day .long { display: none; }
-.dots a { display: flex; align-items: center; justify-content: center; min-height: 44px; border: 1.5px solid transparent; border-radius: 12px; color: var(--ink); text-decoration: none; }
-.dots b { display: grid; flex: none; place-content: center; width: 30px; height: 30px; border: 1.5px solid var(--day); border-radius: 50%; background: var(--paper); color: var(--day); font-size: .85rem; font-variant-numeric: tabular-nums; }
-.dots a.complete b { background: var(--day); color: var(--paper); }
-.dots a:hover { border-color: var(--line); }
-.dots a[aria-current] { border-color: var(--day); background: var(--mist); }
-.dots a[aria-current] b { border-color: var(--ink); background: var(--ink); color: var(--paper); }
-.dots a:focus-visible { outline-offset: -3px; }
+.dots a { position: relative; display: flex; align-items: center; height: clamp(44px, calc((100vh - 110px) / 9), 64px); height: clamp(44px, calc((100dvh - 110px) / 9), 64px); padding-left: calc(var(--in) + var(--w) / 2 - 15px); color: var(--ink); text-decoration: none; }
+.dots b { display: grid; flex: none; place-content: center; width: 30px; height: 30px; border-radius: 50%; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.dots a:hover b { background: rgb(255 255 255 / .75); }
+.dots a.complete b { background: var(--plum); color: var(--lime); }
+/* The circle carries the current number; this one stays for screen readers. */
+.dots a[aria-current] b { opacity: 0; }
+.dots a:focus-visible { outline: none; }
+.dots a:focus-visible b { outline: 3px solid var(--action); outline-offset: 1px; }
 .dots .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (prefers-color-scheme: dark) {
+  #rail {
+    background:
+      radial-gradient(circle 48px at 0 66%, rgb(224 106 216 / .55) 55%, transparent),
+      radial-gradient(140% 30% at 100% 30%, rgb(224 106 216 / .3), transparent),
+      radial-gradient(160% 28% at 0 4%, rgb(118 92 255 / .45), transparent),
+      linear-gradient(#0f0a1b, #160f26);
+  }
+  .frost { background: rgb(255 255 255 / .16); }
+  .dots a:hover b { background: rgb(255 255 255 / .18); }
+}
 @media (min-width: 900px) {
   #guide { grid-template-columns: 18rem minmax(0, 1fr); }
-  .dots ol { padding: 16px 14px; }
-  .dots .day { margin-left: 6px; font-size: .8rem; text-align: left; }
-  .dots li + li .day { margin-top: 8px; padding-top: 6px; }
+  #rail {
+    --in: 10px; --w: 60px; --r: 24px; --cx: 70px; --knob: 58px; --gap: 6px; --ease: 24px;
+    background:
+      radial-gradient(circle 128px at 0 62%, rgb(224 106 216 / .9) 50%, transparent),
+      radial-gradient(circle 150px at 84px 30%, rgb(224 106 216 / .6), transparent),
+      radial-gradient(circle 170px at 20px 2%, rgb(118 92 255 / .6), transparent),
+      linear-gradient(#cbb8f4, #bfa9ec);
+  }
+  .knob { font-size: 1.4rem; }
+  .dots .day { font-size: .72rem; }
   .dots .day .long { display: inline; }
   .dots .day .short { display: none; }
-  .dots a { justify-content: flex-start; gap: 12px; margin-bottom: 2px; padding: 4px 8px; }
-  .dots .label { position: static; width: auto; height: auto; overflow: visible; clip-path: none; display: flex; flex-direction: column; font-size: .88rem; line-height: 1.25; }
-  .dots small { color: var(--muted); font-size: .74rem; font-variant-numeric: tabular-nums; }
-  .dots a[aria-current] .label { font-weight: 800; }
+  .dots a { width: calc(var(--in) + var(--w)); height: clamp(50px, calc((100vh - 130px) / 9), 72px); height: clamp(50px, calc((100dvh - 130px) / 9), 72px); }
+  /* The current name stays beside the bulge; the others appear on hover and focus. */
+  .dots .label { top: 50%; left: 114px; translate: 0 -50%; display: flex; flex-direction: column; width: 166px; height: auto; padding: 6px 8px; overflow: visible; clip-path: none; border-radius: 12px; font-size: .88rem; line-height: 1.25; opacity: 0; pointer-events: none; }
+  .dots small { font-size: .74rem; font-variant-numeric: tabular-nums; }
+  .dots a:is(:hover, :focus-visible):not([aria-current]) { z-index: 1; }
+  .dots a:is(:hover, :focus-visible):not([aria-current]) .label { background: var(--paper); box-shadow: 0 4px 16px var(--edge); opacity: 1; pointer-events: auto; }
+  .dots a[aria-current] .label { font-weight: 800; opacity: 1; pointer-events: auto; }
+}
+@media (min-width: 900px) and (prefers-color-scheme: dark) {
+  #rail {
+    background:
+      radial-gradient(circle 128px at 0 62%, rgb(224 106 216 / .5) 50%, transparent),
+      radial-gradient(circle 150px at 84px 30%, rgb(224 106 216 / .28), transparent),
+      radial-gradient(circle 170px at 20px 2%, rgb(118 92 255 / .45), transparent),
+      linear-gradient(#0f0a1b, #160f26);
+  }
+}
+@media (min-width: 900px) and (max-height: 700px) {
+  #rail { --knob: 48px; --cx: 68px; --ease: 20px; }
 }
 /* Steps */
 .order { padding: 14px 20px 0; background: #f2ecff; font-size: .85rem; text-align: center; color: var(--muted); }
@@ -295,7 +344,7 @@ body.home { background: var(--paper); }
 .guides { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
 .guides li { margin: 0; }
 .guides a { display: flex; align-items: center; min-height: 44px; padding: 4px 12px; border: 1.5px solid var(--line); border-radius: 10px; font-size: .9rem; font-weight: 700; line-height: 1.25; text-decoration: none; }
-.pager { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 10px; margin-top: 16px; }
+.pager { display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, 1.5fr); gap: 10px; margin-top: 16px; }
 .pager a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; padding: 0 8px; border: 2px solid var(--art-ink); border-radius: 999px; color: var(--ink); font-weight: 800; text-decoration: none; }
 .pager .next-step { background: var(--art-ink); color: var(--bg); }
 .always { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 22px; margin: 8px 0 0; }

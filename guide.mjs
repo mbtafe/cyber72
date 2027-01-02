@@ -27,6 +27,32 @@ function begin() {
   paint()
 }
 
+// The current step is a circle in a bulge of the rail's right edge.
+const rail = $('#rail'), frost = $('.frost'), knob = $('.knob')
+function place(slide) {
+  if (current<0) return
+  const box = rail.getBoundingClientRect(), number = dots[current].querySelector('b').getBoundingClientRect()
+  if (!box.height) return
+  const css = getComputedStyle(rail), px = name=>parseFloat(css.getPropertyValue(name))
+  const left = px('--in'), right = left+px('--w'), radius = px('--r'), half = px('--knob')/2
+  const apex = px('--cx')+half+px('--gap'), span = half+px('--ease')
+  const top = left, bottom = box.height-left
+  const y = Math.min(bottom,Math.max(top,number.top+number.height/2-box.top))
+  const from = Math.max(top,y-span), to = Math.min(bottom,y+span)
+  // The corners give way when the bulge reaches an end of the rail.
+  const upper = Math.min(radius,from-top), lower = Math.min(radius,bottom-to)
+  rail.classList.toggle('slide',slide)
+  frost.style.clipPath = `path("M${left+radius} ${top}H${right-upper}Q${right} ${top} ${right} ${top+upper}V${from}`+
+    `C${right} ${from+(y-from)*.55} ${apex} ${y-(y-from)*.5} ${apex} ${y}C${apex} ${y+(to-y)*.5} ${right} ${to-(to-y)*.55} ${right} ${to}`+
+    `V${bottom-lower}Q${right} ${bottom} ${right-lower} ${bottom}H${left+radius}Q${left} ${bottom} ${left} ${bottom-radius}`+
+    `V${top+radius}Q${left} ${top} ${left+radius} ${top}Z")`
+  knob.style.transform = `translateY(${y}px)`
+  knob.textContent = current+1
+  knob.classList.toggle('complete',dots[current].classList.contains('complete'))
+}
+new ResizeObserver(()=>place(false)).observe(rail)
+$('.dots ol').addEventListener('scroll',()=>place(false),{passive:true})
+
 // The line a step has to reach to count as the current one.
 const edge = ()=>innerHeight*.35
 function mark() {
@@ -34,10 +60,12 @@ function mark() {
   let index = 0
   steps.forEach((step,i)=>{ if (step.getBoundingClientRect().top<line) index=i })
   if (index===current) return
+  const slide = current>=0
   current = index
   dots.forEach((dot,i)=>i===index ? dot.setAttribute('aria-current','step') : dot.removeAttribute('aria-current'))
   const list = $('.dots ol'), item = dots[index].parentElement
   // Only a short screen scrolls the menu; the page itself is never moved from here.
+  place(slide)
   list.scrollTo({top:item.offsetTop-(list.clientHeight-item.offsetHeight)/2, behavior:calm.matches?'auto':'smooth'})
 }
 let settle
@@ -94,6 +122,7 @@ function progress() {
     step.querySelector('.done').textContent = done+'/'+boxes.length
     dots[i].classList.toggle('complete',done===boxes.length)
   })
+  place(false)
 }
 document.addEventListener('change',event=>{
   const step = event.target.closest('.step')

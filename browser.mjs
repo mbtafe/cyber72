@@ -82,12 +82,37 @@ async function guide(origin, width) {
   await still()
   assert(Math.abs(await page.locator('#phase-1').evaluate(el=>el.getBoundingClientRect().top))<2)
   assert(await menu())
+  // The current step is a circle on its own number, wholly beside the content.
+  const bulge = ()=>page.waitForFunction(()=>{
+    const knob = document.querySelector('.knob'), circle = knob.getBoundingClientRect()
+    const number = document.querySelector('.dots [aria-current=step] b'), box = number.getBoundingClientRect()
+    return knob.textContent===number.textContent && Math.abs(circle.top+circle.height/2-box.top-box.height/2)<1 &&
+      circle.right<=document.querySelector('.steps').getBoundingClientRect().left &&
+      document.querySelector('.frost').style.clipPath.startsWith('path(')
+  })
+  const slide = ()=>page.locator('.knob').evaluate(el=>getComputedStyle(el).transitionDuration)
+  await bulge()
+  // Every number keeps its name; wide screens show the current one, others on hover and focus.
+  assert.equal(await page.locator('.dots').getByRole('link',{name:/^\d .*\S{4}/}).count(),9)
+  if (width>=900) {
+    const names = ()=>page.locator('.dots .label').evaluateAll(list=>list.map((el,i)=>getComputedStyle(el).opacity==='1'?i+1:0).filter(Boolean))
+    assert.deepEqual(await names(),[1])
+    await page.locator('.dots a[href="#phase-3"]').hover()
+    assert.deepEqual(await names(),[1,4])
+    await page.mouse.move(width-1,1)
+    await page.locator('.dots a[href="#phase-4"]').focus()
+    await page.keyboard.press('Tab')
+    assert.deepEqual(await names(),[1,6])
+    await page.evaluate(()=>document.activeElement.blur())
+  }
   const first = Number(await started())
   assert(Math.abs(Date.now()-first)<10000)
 
   await page.locator('#phase-1 .next-step').click()
   await focused('step-2')
   await current(2)
+  await bulge()
+  assert.equal(await slide(),'0.45s')
   await page.locator('#step-2 .prev').click()
   await focused('phase-1')
   await page.locator('#phase-1 .prev').click()
@@ -97,6 +122,7 @@ async function guide(origin, width) {
   await current(9)
   await still()
   assert(await menu())
+  await bulge()
   await page.locator('#phase-5 .next-step').click()
   await page.waitForFunction(()=>scrollY===0)
   assert.equal(Number(await started()),first)
@@ -190,6 +216,11 @@ async function guide(origin, width) {
   await page.locator('#playbook-01').check()
   assert(await started())
   assert.match(await page.locator('#phase-1 .done').innerText(),/^1\/5$/)
+  // A finished step turns the circle lime.
+  await current(1)
+  assert(!await page.locator('.knob.complete').count())
+  for (const check of await page.locator('#phase-1 [type=checkbox]').all()) await check.check()
+  await page.locator('.knob.complete').waitFor()
   await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}))
 
   // Printing shows all forty checks, with or without "More" open.
@@ -233,6 +264,14 @@ async function guide(origin, width) {
   await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}))
   for (const selector of ['.start','.quick a[href="tel:1843"]','.bank summary'])
     assert(await page.locator(selector).evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight),selector+' below the fold')
+  // A short phone scrolls the menu, and the circle follows without animating.
+  await page.setViewportSize({width:667,height:375})
+  await page.locator('.dots a[href="#phase-5"]').click()
+  await focused('phase-5')
+  await current(9)
+  await bulge()
+  assert.equal(await slide(),'0s')
+  assert.equal(await page.evaluate(()=>document.getAnimations().length),0)
   assert.deepEqual(outside,[])
   assert.deepEqual(errors,[])
   await ctx.close()
