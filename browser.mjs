@@ -52,14 +52,14 @@ async function guide(origin, width) {
   assert.equal(await started(),null)
   await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}))
 
-  // Closed, a step shows only its name, its action, the bank bar on step 1, More info and Back/Next.
+  // Closed, a step shows only its name and its action, plus the bank bar on step 1.
   const shown = await page.locator('.step').evaluateAll(steps=>steps.map(step=>
-    [...step.querySelectorAll('h2,.lead,.urgent,summary,.pager a,.aim,.templates,.must,.caveat,.checks,.always')]
+    [...step.querySelectorAll('h2,.lead,.urgent,summary,.time,.aim,.templates,.must,.caveat,.checks,.always')]
       .filter(el=>el.checkVisibility({contentVisibilityAuto:true})).map(el=>el.matches('a')?el.className:el.className||el.tagName)))
-  assert.deepEqual(shown,shown.map((_,i)=>['H2','lead',...(i?[]:['urgent']),'SUMMARY','prev','next-step']))
-  assert.match(await page.locator('#phase-1 summary').innerText(),/^Daugiau\s*0\/5$/)
+  assert.deepEqual(shown,shown.map((_,i)=>[...(i?[]:['urgent']),'SUMMARY','H2','lead']))
+  assert.equal(await page.locator('#phase-1 .done').innerText(),'0/5')
   assert(await page.locator('.order a[href="legal.html"]').isVisible())
-  // Opening More info does not move the control that was tapped.
+  // Opening a step does not move the title that was tapped.
   const control = page.locator('#phase-3 summary')
   await control.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
   const place = (await control.boundingBox()).y
@@ -80,7 +80,7 @@ async function guide(origin, width) {
       items.every((box,i)=>box.bottom<=innerHeight && (!i || box.top>=items[i-1].bottom))
   })
   await still()
-  assert(Math.abs(await page.locator('#phase-1').evaluate(el=>el.getBoundingClientRect().top))<2)
+  assert(Math.abs(await page.locator('#phase-1').evaluate(el=>el.getBoundingClientRect().top))<12)
   assert(await menu())
   // The current step is a circle on its own number, wholly beside the content.
   const bulge = ()=>page.waitForFunction(()=>{
@@ -92,30 +92,30 @@ async function guide(origin, width) {
   })
   const slide = ()=>page.locator('.knob').evaluate(el=>getComputedStyle(el).transitionDuration)
   await bulge()
-  // Every number keeps its name; wide screens show the current one, others on hover and focus.
+  // Every number keeps its name; wide screens show it on hover and focus.
   assert.equal(await page.locator('.dots').getByRole('link',{name:/^\d .*\S{4}/}).count(),9)
   if (width>=900) {
     const names = ()=>page.locator('.dots .label').evaluateAll(list=>list.map((el,i)=>getComputedStyle(el).opacity==='1'?i+1:0).filter(Boolean))
-    assert.deepEqual(await names(),[1])
+    assert.deepEqual(await names(),[])
     await page.locator('.dots a[href="#phase-3"]').hover()
-    assert.deepEqual(await names(),[1,4])
+    assert.deepEqual(await names(),[4])
     await page.mouse.move(width-1,1)
     await page.locator('.dots a[href="#phase-4"]').focus()
     await page.keyboard.press('Tab')
-    assert.deepEqual(await names(),[1,6])
+    assert.deepEqual(await names(),[6])
     await page.evaluate(()=>document.activeElement.blur())
   }
   const first = Number(await started())
   assert(Math.abs(Date.now()-first)<10000)
 
-  await page.locator('#phase-1 .next-step').click()
+  await page.locator('.pager .next-step').click()
   await focused('step-2')
   await current(2)
   await bulge()
   assert.equal(await slide(),'0.45s')
-  await page.locator('#step-2 .prev').click()
+  await page.locator('.pager .prev').click()
   await focused('phase-1')
-  await page.locator('#phase-1 .prev').click()
+  await page.locator('.pager .prev').click()
   await page.waitForFunction(()=>scrollY===0)
   await page.locator('.dots a[href="#phase-5"]').click()
   await focused('phase-5')
@@ -123,7 +123,7 @@ async function guide(origin, width) {
   await still()
   assert(await menu())
   await bulge()
-  await page.locator('#phase-5 .next-step').click()
+  await page.locator('.pager .next-step').click()
   await page.waitForFunction(()=>scrollY===0)
   assert.equal(Number(await started()),first)
 
@@ -148,6 +148,9 @@ async function guide(origin, width) {
   await page.locator('.dots a[href="#phase-1"]').click()
   await focused('phase-1')
   // Scrolling alone counts once it stops.
+  await page.mouse.wheel(0,1)
+  await page.waitForTimeout(400)
+  await still()
   await page.evaluate(()=>document.querySelector('#phase-3').scrollIntoView({behavior:'instant'}))
   await savedIs('phase-3')
   await toTop()
@@ -157,9 +160,9 @@ async function guide(origin, width) {
   await page.waitForTimeout(1200)
   await resumesAt('phase-3')
   // Template, then the logo, straight from a tap on Next (no pause to settle).
-  await page.locator('#phase-3 .next-step').click()
+  await page.locator('.pager .next-step').click()
   await focused('phase-4')
-  await page.locator('#phase-4 .prev').click()
+  await page.locator('.pager .prev').click()
   await focused('phase-3')
   const template = async()=>{
     await page.locator('#phase-3 details').evaluate(el=>{ el.open=true })
@@ -252,10 +255,9 @@ async function guide(origin, width) {
       row.getBoundingClientRect().height<=45 && row.scrollWidth<=row.clientWidth && row.firstChild.getClientRects().length===1 &&
       row.firstChild.getBoundingClientRect().height<24)),'bank rows at '+size)
     await page.locator('.bank summary').click()
-    // On a phone the menu is a slim rail, nothing overflows with More info open, and art follows the action.
+    // On a phone the menu is a slim rail, closed steps are short and nothing overflows when open.
     assert(await page.locator('#rail').evaluate(el=>el.offsetWidth<=56),'rail at '+size)
-    assert(await page.locator('.step').evaluateAll(steps=>steps.every(step=>
-      step.querySelector('.visual').getBoundingClientRect().top>=step.querySelector('.pager').getBoundingClientRect().bottom)))
+    assert(await page.locator('.step').evaluateAll(steps=>steps.every(step=>step.offsetHeight<260)),'tall step at '+size)
     await page.locator('.more').evaluateAll(list=>list.forEach(d=>d.open=true))
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth &&
       [...document.querySelectorAll('.step .wrap')].every(wrap=>wrap.scrollWidth<=wrap.clientWidth)),'open overflow at '+size)

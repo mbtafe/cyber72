@@ -1,6 +1,6 @@
 // Build-time markup of the home page: one start screen, then the nine playbook steps.
 import {steps} from './steps.mjs'
-import {art, backdrop, wave} from './art.mjs'
+import {backdrop, wave} from './art.mjs'
 
 const arrow = '<span aria-hidden="true">→</span>'
 
@@ -51,32 +51,24 @@ export function home({lang, body, render, page, title, call, directory, contacts
     const cards = templates
       ? `<ul class="templates" aria-label="${t('Šablonai šiam žingsniui','Templates for this step')}">${templates}</ul>`
       : `<ul class="templates runbook" aria-label="${t('Instrukcijos šiam žingsniui','Runbooks for this step')}">${guides}</ul>`
-    const prev = i ? '#'+steps[i-1].id : '#home'
-    const last = i===steps.length-1
-    return `<section class="step s${i+1}" id="${step.id}" aria-labelledby="h-${step.id}">
+    return `<section class="step" id="${step.id}" aria-labelledby="h-${step.id}">
 <div class="wrap">
-<div class="visual">${art(step.art)}</div>
-<div class="content">
-<p class="meta"><span class="time">${step.hours?hours(step.hours):t('Vėliau','Later')}</span><span class="count">${i+1} / ${steps.length}</span></p>
-<h2 id="h-${step.id}" tabindex="-1">${name}</h2>
-<p class="lead">${line}</p>
 ${i===0 ? `<a class="urgent" href="${page('contacts')}">${t('Dingo pinigai? Skambinkite bankui dabar.','Money missing? Call your bank now.')} ${arrow}</a>` : ''}
-<details class="more"><summary>${t('Daugiau','More info')}<span class="done" data-total="${items.length}">0/${items.length}</span></summary>
-<div class="inside">${aim}
+<details class="more"><summary><b class="num" aria-hidden="true">${i+1}</b><h2 id="h-${step.id}" tabindex="-1">${name}</h2><span class="lead">${line}</span><span class="done" data-total="${items.length}">0/${items.length}</span></summary>
+<div class="inside"><p class="time">${step.hours?hours(step.hours):t('Vėliau','Later')}</p>${aim}
 ${cards}
 ${step.report ? `<p class="must"><a href="${calculator}">${t('Ar man privaloma pranešti?','Do I have to report?')} ${arrow}</a></p>${caveat}` : ''}
 <div class="checks">${i===0?render(how):''}${render(markdown)}${templates?`<ul class="guides">${guides}</ul>`:''}</div>
 <p class="always screen"><a href="${page('incident-log')}">${t('Šablonai','Templates')}</a><a href="${page('contacts')}">${t('Kontaktai','Contacts')}</a><a href="${page('responders')}">${t('Instrukcijos','Runbooks')}</a></p>
 </div></details>
-<div class="pager screen"><a class="prev" href="${prev}"><span aria-hidden="true">←</span> ${t('Atgal','Previous')}</a><a class="next-step" href="${last?'#home':'#'+steps[i+1].id}">${last?t('Pradžia','Home'):t('Toliau','Next')} ${arrow}</a></div>
-</div></div></section>`
+</div></section>`
   }).join('\n')
   const total = phases.reduce((sum,p)=>sum+p.items.length,0)
   if (shown.size !== total) throw Error('Steps show '+shown.size+' of '+total+' playbook checks')
 
   // The side menu: numbers only; wide screens add the current name beside them.
   const menu = steps.map((step,i)=>{
-    return `<li><a href="#${step.id}"><b>${i+1}</b><span class="label"><span class="sr"> </span>${step.hours?`<small>${hours(step.hours)}</small> `:''}<span>${step[lang][0]}</span></span></a></li>`
+    return `<li><a href="#${step.id}"><b>${i+1}</b><span class="label"><span class="sr"> </span><span>${step[lang][0]}</span></span></a></li>`
   }).join('')
   const h1 = t('Žingsniai patyrus <em>kibernetinę ataką</em>','Steps to take after a <em>cyberattack</em>')
   const [nksc, vdai] = ['nksc','vdai'].map(id=>contacts.find(c=>c.id===id))
@@ -116,9 +108,10 @@ ${quick}
 <nav class="dots" aria-label="${t('Žingsniai','Steps')}"><ol>${menu}</ol></nav>
 </div>
 <div class="steps">
-<div class="order">${notes.map(render).join('')}</div>
 ${sections}
+<div class="order">${notes.map(render).join('')}</div>
 </div>
+<nav class="pager screen" aria-label="${t('Ankstesnis ir kitas žingsnis','Previous and next step')}"><a class="prev" href="#home" aria-label="${t('Atgal','Previous')}"><span aria-hidden="true">←</span></a><span class="at" aria-live="polite">1 / ${steps.length}</span><a class="next-step" href="#${steps[1].id}" aria-label="${t('Toliau','Next')}"><span aria-hidden="true">→</span></a></nav>
 </main>
 ${directory}`
 }
