@@ -28,7 +28,6 @@ export function home({lang, body, render, page, title, call, directory, contacts
   const {intro, phases} = parse(body)
   const [how,...notes] = intro.trim().split(/\n\n/)
   const shown = new Set()
-  const dayName = day => day ? t(day+' diena','Day '+day) : t('Vėliau','Later')
   const hours = h => h ? h+' '+t('val.','h') : ''
   const calculator = page('legal-overview')
   const caveat = `<p class="caveat">${t('Orientyras, ne teisinis terminas. Kai kurie pranešimai privalomi per 4 ar 24 val.','A guide, not your legal deadline. Some reports are due within 4 or 24 hours.')} <a href="${calculator}">${t('Terminų skaičiuoklė','Deadline helper')}</a></p>`
@@ -58,7 +57,7 @@ export function home({lang, body, render, page, title, call, directory, contacts
 <div class="wrap">
 <div class="visual">${art(step.art)}</div>
 <div class="content">
-<p class="meta"><span class="chip">${dayName(step.day)}</span>${step.hours?`<span class="time">${hours(step.hours)}</span>`:''}<span class="count">${i+1} / ${steps.length}</span></p>
+<p class="meta"><span class="time">${step.hours?hours(step.hours):t('Vėliau','Later')}</span><span class="count">${i+1} / ${steps.length}</span></p>
 <h2 id="h-${step.id}" tabindex="-1">${name}</h2>
 <p class="lead">${line}</p>
 ${i===0 ? `<a class="urgent" href="${page('contacts')}">${t('Dingo pinigai? Skambinkite bankui dabar.','Money missing? Call your bank now.')} ${arrow}</a>` : ''}
@@ -75,11 +74,9 @@ ${step.report ? `<p class="must"><a href="${calculator}">${t('Ar man privaloma p
   const total = phases.reduce((sum,p)=>sum+p.items.length,0)
   if (shown.size !== total) throw Error('Steps show '+shown.size+' of '+total+' playbook checks')
 
-  // The side menu: a day heading opens each group; a phone shows only the numbers under it.
+  // The side menu: numbers only; wide screens add the current name beside them.
   const menu = steps.map((step,i)=>{
-    const short = step.day ? t(step.day+' d.','D'+step.day) : t('Vėliau','Later')
-    const head = i && steps[i-1].day===step.day ? '' : `<p class="day" aria-hidden="true"><span class="long">${dayName(step.day)}</span><span class="short">${short}</span></p>`
-    return `<li class="d${step.day}">${head}<a href="#${step.id}"><b>${i+1}</b><span class="label"><span class="sr"> ${dayName(step.day)}. </span>${step.hours?`<small>${hours(step.hours)}</small> `:''}<span>${step[lang][0]}</span></span></a></li>`
+    return `<li><a href="#${step.id}"><b>${i+1}</b><span class="label"><span class="sr"> </span>${step.hours?`<small>${hours(step.hours)}</small> `:''}<span>${step[lang][0]}</span></span></a></li>`
   }).join('')
   const h1 = t('Žingsniai patyrus <em>kibernetinę ataką</em>','Steps to take after a <em>cyberattack</em>')
   const [nksc, vdai] = ['nksc','vdai'].map(id=>contacts.find(c=>c.id===id))
@@ -115,6 +112,7 @@ ${quick}
 </div>
 <main id="guide">
 <div id="rail" class="screen">
+<div class="shade" aria-hidden="true"><div class="frost"></div></div><div class="knob" aria-hidden="true"></div>
 <nav class="dots" aria-label="${t('Žingsniai','Steps')}"><ol>${menu}</ol></nav>
 </div>
 <div class="steps">
