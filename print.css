@@ -125,8 +125,7 @@ body.home {
 .all,
 .more summary,
 .done,
-#rail,
-dialog {
+#rail {
   display: none;
 }
 #home h1 em {
@@ -152,6 +151,7 @@ dialog {
 .meta span {
   margin-right: 10px;
 }
+details.bank::details-content,
 details.more::details-content {
   content-visibility: visible;
   display: block;

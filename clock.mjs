@@ -17,8 +17,6 @@ export function remaining(end, now = Date.now()) {
   const seconds = Math.ceil((end-now)/1000)
   return seconds <= 0 ? null : clockFace(seconds)
 }
-export const elapsed = (start, now = Date.now()) => clockFace(Math.max(0, Math.floor((now-start)/1000)))
-
 export function applicable(tree, answers) {
   return tree.clocks.filter(c => Object.entries(c.applies_if)
     .every(([key, values])=>values.includes(answers[key])))

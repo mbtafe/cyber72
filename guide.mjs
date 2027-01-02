@@ -1,5 +1,4 @@
-// Home page only: incident timer, step bar, previous/next and reset.
-import {deadline,elapsed,remaining} from './clock.mjs'
+// Home page only: saved start time, step bar and previous/next.
 const $ = s=>document.querySelector(s)
 const all = s=>[...document.querySelectorAll(s)]
 const t = (lt,en)=>document.documentElement.lang==='lt'?lt:en
@@ -10,7 +9,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)')
 root.classList.add('js')
 
 let started = 0, current = -1, tabOnly = false
-const unsaved = ()=>{ tabOnly=true; $('#tab-only').hidden=false }
+const unsaved = ()=>{ tabOnly=true }
 function load() {
   // Once saving has failed, the time in memory is the only copy.
   if (tabOnly) return
@@ -19,25 +18,8 @@ function load() {
     started = value>0 && value<=Date.now()+60000 ? value : 0
   } catch { unsaved() }
 }
-function paint() {
-  const now = Date.now()
-  const left = hours => remaining(started ? deadline(started,{hours}) : now+hours*3600000, now)
-  $('#elapsed').textContent = elapsed(started || now, now)
-  let over = 0
-  for (const hours of [24,72]) {
-    const value = left(hours)
-    $('#left'+hours).textContent = value ?? '00:00:00'
-    $('#left'+hours).parentElement.classList.toggle('over',value===null)
-    if (value===null) over = hours
-  }
-  const passed = $('#passed')
-  passed.hidden = !over
-  const message = over ? t(`Praėjo ${over} val. Dar nepranešėte? Patikrinkite terminus dabar.`,`${over} h passed. Not reported yet? Check your deadlines now.`) : ''
-  if (passed.firstChild.textContent!==message) passed.firstChild.textContent = message
-  root.classList.toggle('running',Boolean(started))
-  $('#reset').hidden = !started
-  $('.start .label').textContent = started ? t('Tęsti','Resume') : t('Pradėti','Start')
-}
+// The saved start time is never shown; it only turns Start into Resume.
+const paint = ()=>{ $('.start .label').textContent = started ? t('Tęsti','Resume') : t('Pradėti','Start') }
 function begin() {
   if (started) return
   started = Date.now()
@@ -109,17 +91,6 @@ document.addEventListener('click',event=>{
   go(link.matches('.start') ? (fresh ? steps[0].id : resume()) : link.getAttribute('href').slice(1))
 })
 
-const dialog = $('#confirm')
-$('#reset').onclick = ()=>{ dialog.returnValue=''; dialog.showModal() }
-for (const button of dialog.querySelectorAll('button')) button.onclick = ()=>dialog.close(button.value)
-dialog.onclose = ()=>{
-  if (dialog.returnValue!=='yes') return
-  started = 0
-  try { localStorage.removeItem(KEY); sessionStorage.removeItem(STEP) } catch { unsaved() }
-  paint()
-  go('home')
-}
-
 function progress() {
   steps.forEach((step,i)=>{
     const boxes = [...step.querySelectorAll('[type=checkbox]')]
@@ -146,14 +117,12 @@ language.addEventListener('click',()=>{ language.href = base+location.hash })
 
 // Paper gets every check, open or not.
 let closed = []
-addEventListener('beforeprint',()=>{ closed = all('details.more:not([open])'); closed.forEach(d=>d.open=true) })
+addEventListener('beforeprint',()=>{ closed = all('details.more:not([open]),details.bank:not([open])'); closed.forEach(d=>d.open=true) })
 addEventListener('afterprint',()=>{ closed.forEach(d=>d.open=false) })
 
 addEventListener('storage',event=>{ if (event.key===KEY || event.key===null) { load(); paint() } })
 addEventListener('pageshow',()=>{ load(); paint(); progress() })
-document.addEventListener('visibilitychange',paint)
 load()
 paint()
 progress()
 mark()
-setInterval(paint,1000)

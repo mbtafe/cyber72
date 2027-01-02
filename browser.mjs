@@ -17,14 +17,29 @@ async function guide(origin, width) {
   const current = n=>page.waitForFunction(n=>document.querySelector('.dots [aria-current=step] b')?.textContent===String(n),n)
   await page.goto(origin)
 
-  // The start screen: one sentence, Start, two quick links and no 112.
+  // The start screen: one sentence, Start, three quick links and no 112.
   assert.equal(await page.locator('#home h1').innerText(),'Žingsniai patyrus kibernetinę ataką')
-  assert.deepEqual(await page.locator('.quick a').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),
+  assert.deepEqual(await page.locator('.quick > ul a').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),
     ['tel:1843','https://www.nksc.lt/pranesti.html','https://vdai.lrv.lt/lt/adsp-ir-dap/pranesimas-apie-asmens-duomenu-saugumo-pazeidima/'])
   assert.equal(await page.locator('a[href="tel:112"]').count(),0)
   assert(await page.evaluate(()=>document.getAnimations().length>0))
 
-  // No date entry, and neither loading nor scrolling starts the timer.
+  // The bank list opens in place, without moving what was tapped or saving a start time.
+  const summary = page.locator('.bank summary')
+  assert(await page.locator('.bank li a').first().isHidden())
+  const before = (await summary.boundingBox()).y
+  await summary.press('Enter')
+  assert.equal((await summary.boundingBox()).y,before)
+  assert.deepEqual(await page.locator('.bank a').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),
+    ['tel:+37052684422','tel:+37052682800','tel:+37052393444','tel:+37052219091','contacts.html'])
+  assert(await page.getByText('Neskambinkite numeriu iš gautos žinutės.').isVisible())
+  assert.equal(await started(),null)
+  await summary.press('Enter')
+
+  // No timer, countdown or reset control anywhere on the page.
+  assert.equal(await page.locator('[role=timer], #elapsed, #left24, #left72, #passed, #reset, dialog').count(),0)
+
+  // No date entry, and neither loading nor scrolling saves a start time.
   assert.equal(await page.locator('input:not([type=checkbox])').count(),0)
   await page.mouse.wheel(0,2000)
   await page.waitForFunction(()=>scrollY>500)
@@ -36,10 +51,6 @@ async function guide(origin, width) {
   await current(1)
   const first = Number(await started())
   assert(Math.abs(Date.now()-first)<10000)
-  await page.waitForFunction(()=>document.querySelector('#elapsed').textContent>'00:00:00')
-  assert.match(await page.locator('#left24').innerText(),/^23:59:\d\d$/)
-  assert.match(await page.locator('#left72').innerText(),/^71:59:\d\d$/)
-  assert(await page.getByText('Laikas skaičiuojamas nuo laikmačio paleidimo.').isVisible())
 
   await page.locator('#phase-1 .next-step').click()
   await focused('step-2')
@@ -126,78 +137,69 @@ async function guide(origin, width) {
   assert.equal(await page.locator('.start .label').innerText(),'Resume')
   assert.equal(Number(await started()),first)
 
-  // Passed limits say so and point to the deadline helper.
-  for (const [hours,limit] of [[25,24],[73,72]]) {
-    await page.evaluate(value=>localStorage.setItem('cyber72:started',value),Date.now()-hours*HOUR)
-    await page.reload()
-    await page.getByText(limit+' h passed. Not reported yet? Check your deadlines now.').waitFor()
-    assert.equal(await page.locator('#passed a').getAttribute('href'),'legal.en.html')
-    assert.equal(await page.locator('#left24').innerText(),'00:00:00')
-  }
-  for (const value of ['junk',String(Date.now()+HOUR)]) {
+  // A start time saved days ago still only means Resume; a broken or future one means Start.
+  for (const [value,label] of [[Date.now()-100*HOUR,'Resume'],['junk','Start'],[String(Date.now()+HOUR),'Start']]) {
     await page.evaluate(value=>localStorage.setItem('cyber72:started',value),value)
     await page.reload()
-    assert.equal(await page.locator('.start .label').innerText(),'Start')
-    assert(await page.locator('#passed').isHidden())
+    assert.equal(await page.locator('.start .label').innerText(),label)
   }
+  assert.match(await page.locator('footer').innerText(),/Checks and the time you started the steps stay in this browser\./)
+  assert.deepEqual(await ctx.cookies(),[])
 
-  // Reset asks first, and clears only the timer.
-  await page.getByRole('link',{name:'Start'}).click()
+  // A change to a check saves the start time too.
+  await page.locator('.dots a[href="#phase-1"]').click()
   await focused('phase-1')
+  await page.evaluate(()=>localStorage.removeItem('cyber72:started'))
+  await page.reload()
+  assert.equal(await started(),null)
   await page.locator('#phase-1 summary').click()
   await page.locator('#playbook-01').check()
-  assert.match(await page.locator('#phase-1 .done').innerText(),/^1\/5$/)
-  await page.locator('#reset').click()
-  await page.getByRole('button',{name:'Cancel'}).click()
   assert(await started())
-  await page.locator('#reset').click()
-  await page.getByRole('button',{name:'Reset timer'}).click()
-  await page.waitForFunction(()=>scrollY===0)
-  assert.equal(await started(),null)
-  assert.equal(await page.evaluate(()=>sessionStorage.getItem('cyber72:step')),null)
-  assert(await page.locator('#playbook-01').isChecked())
-  await page.evaluate(()=>document.querySelector('#phase-3').scrollIntoView({behavior:'instant'}))
-  await page.waitForFunction(()=>sessionStorage.getItem('cyber72:step')==='phase-3')
+  assert.match(await page.locator('#phase-1 .done').innerText(),/^1\/5$/)
   await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}))
-  await page.getByRole('link',{name:'Start'}).click()
-  await focused('phase-1')
-  await page.locator('#reset').click()
-  await page.getByRole('button',{name:'Reset timer'}).click()
-  await page.waitForFunction(()=>scrollY===0)
 
   // Printing shows all forty checks, with or without "More" open.
   await page.emulateMedia({media:'print'})
   assert(await page.locator('#rail').isHidden())
   assert(await page.locator('.step input[type=checkbox]').evaluateAll(boxes=>
     boxes.length===40 && boxes.every(box=>box.checkVisibility({contentVisibilityAuto:true}) && box.getBoundingClientRect().height>0)))
+  // Paper gets the bank numbers as well.
+  await page.evaluate(()=>dispatchEvent(new Event('beforeprint')))
+  assert(await page.locator('.bank li a').first().isVisible())
+  await page.evaluate(()=>dispatchEvent(new Event('afterprint')))
   assert((await page.pdf({format:'A4'})).length>1000)
   await page.emulateMedia({media:'screen',reducedMotion:'reduce'})
   await page.reload()
-  await page.getByRole('link',{name:'Start'}).click()
+  await page.getByRole('link',{name:'Resume'}).click()
   await focused('phase-1')
   assert.equal(await page.evaluate(()=>document.getAnimations().length),0)
 
   for (const size of [320,375]) {
     await page.setViewportSize({width:size,height:568})
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'overflow at '+size)
+    // Open, each bank stays on one line with its number inside the card.
+    await page.locator('.bank summary').click()
+    assert(await page.locator('.bank li a').evaluateAll(rows=>rows.every(row=>
+      row.getBoundingClientRect().height<=45 && row.scrollWidth<=row.clientWidth && row.firstChild.getClientRects().length===1 &&
+      row.firstChild.getBoundingClientRect().height<24)),'bank rows at '+size)
+    await page.locator('.bank summary').click()
   }
   await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}))
-  for (const selector of ['.start','.quick a[href="tel:1843"]'])
+  for (const selector of ['.start','.quick a[href="tel:1843"]','.bank summary'])
     assert(await page.locator(selector).evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight),selector+' below the fold')
   assert.deepEqual(outside,[])
   assert.deepEqual(errors,[])
   await ctx.close()
 
-  // Without storage the timer still runs, and says it is for this tab only.
+  // Without storage, Resume still works until the page is closed.
   const closed = await browser.newContext({serviceWorkers:'block'})
   await closed.addInitScript(()=>{ Storage.prototype.setItem = ()=>{ throw Error('blocked') } })
   const tab = await closed.newPage()
   await tab.goto(origin)
   await tab.getByRole('link',{name:'Pradėti'}).click()
-  await tab.getByText('Tik šiame lange.').waitFor()
-  await tab.waitForFunction(()=>document.querySelector('#elapsed').textContent>'00:00:00')
+  await tab.waitForFunction(()=>document.querySelector('.start .label').textContent==='Tęsti')
   await tab.evaluate(()=>dispatchEvent(new PageTransitionEvent('pageshow')))
-  assert.notEqual(await tab.locator('#elapsed').innerText(),'00:00:00')
+  assert.equal(await tab.locator('.start .label').textContent(),'Tęsti')
   await closed.close()
 }
 try {
@@ -227,6 +229,8 @@ try {
     await box.check()
     await ctx.setOffline(true)
     await page.reload()
+    await page.locator('.bank summary').click()
+    assert(await page.locator('.bank li a').first().isVisible())
     await more()
     await box.waitFor()
     assert(await box.isChecked())
