@@ -51,10 +51,10 @@ export function home({lang, body, render, page, title, call, directory, contacts
     const cards = templates
       ? `<ul class="templates" aria-label="${t('Šablonai šiam žingsniui','Templates for this step')}">${templates}</ul>`
       : `<ul class="templates runbook" aria-label="${t('Instrukcijos šiam žingsniui','Runbooks for this step')}">${guides}</ul>`
-    return `<section class="step" id="${step.id}" aria-labelledby="h-${step.id}">
+    return `<section class="step s${i+1}" id="${step.id}" aria-labelledby="h-${step.id}">
 <div class="wrap">
 ${i===0 ? `<a class="urgent" href="${page('contacts')}">${t('Dingo pinigai? Skambinkite bankui dabar.','Money missing? Call your bank now.')} ${arrow}</a>` : ''}
-<details class="more"><summary><b class="num" aria-hidden="true">${i+1}</b><h2 id="h-${step.id}" tabindex="-1">${name}</h2><span class="lead">${line}</span><span class="done" data-total="${items.length}">0/${items.length}</span></summary>
+<details class="more"><summary><h2 id="h-${step.id}" tabindex="-1">${name}</h2><span class="lead">${line}</span><span class="done" data-total="${items.length}">0/${items.length}</span></summary>
 <div class="inside"><p class="time">${step.hours?hours(step.hours):t('Vėliau','Later')}</p>${aim}
 ${cards}
 ${step.report ? `<p class="must"><a href="${calculator}">${t('Ar man privaloma pranešti?','Do I have to report?')} ${arrow}</a></p>${caveat}` : ''}

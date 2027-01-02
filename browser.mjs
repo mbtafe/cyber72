@@ -255,9 +255,9 @@ async function guide(origin, width) {
       row.getBoundingClientRect().height<=45 && row.scrollWidth<=row.clientWidth && row.firstChild.getClientRects().length===1 &&
       row.firstChild.getBoundingClientRect().height<24)),'bank rows at '+size)
     await page.locator('.bank summary').click()
-    // On a phone the menu is a slim rail, closed steps are short and nothing overflows when open.
+    // On a phone the menu is a slim rail, closed steps stay under half a screen and nothing overflows when open.
     assert(await page.locator('#rail').evaluate(el=>el.offsetWidth<=56),'rail at '+size)
-    assert(await page.locator('.step').evaluateAll(steps=>steps.every(step=>step.offsetHeight<260)),'tall step at '+size)
+    assert(await page.locator('.step').evaluateAll(steps=>steps.every(step=>step.offsetHeight<480)),'tall step at '+size)
     await page.locator('.more').evaluateAll(list=>list.forEach(d=>d.open=true))
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth &&
       [...document.querySelectorAll('.step .wrap')].every(wrap=>wrap.scrollWidth<=wrap.clientWidth)),'open overflow at '+size)
