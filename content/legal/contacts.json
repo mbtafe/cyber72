@@ -329,6 +329,33 @@
       ]
     },
     {
+      "id": "bank-citadele",
+      "category": "bank",
+      "name_lt": "Citadele",
+      "name_en": "Citadele",
+      "when_lt": "Sukčiavimas, kortelės ar interneto banko blokavimas.",
+      "when_en": "Fraud, blocking a card or internet bank.",
+      "phones": [
+        {
+          "number": "+370 5 221 9091",
+          "tel": "+37052219091",
+          "label_lt": "Sukčiavimas ir blokavimas",
+          "label_en": "Fraud and blocking",
+          "hours_lt": "Blokavimas visą parą",
+          "hours_en": "Blocking 24/7",
+          "source_url": "https://www.citadele.lt/lt/contacts"
+        }
+      ],
+      "emails": [],
+      "links": [
+        {
+          "url": "https://www.citadele.lt/lt/contacts",
+          "label_lt": "Kontaktai",
+          "label_en": "Contacts"
+        }
+      ]
+    },
+    {
       "id": "bank-other",
       "category": "bank",
       "name_lt": "Kitas bankas ar mokėjimų įstaiga",

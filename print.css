@@ -120,23 +120,24 @@ body.home {
 .visual,
 .wave,
 .start,
-.first,
 .pager,
 .always,
 .all,
 .more summary,
 .done,
-#rail,
-dialog {
+#rail {
   display: none;
 }
 #home h1 em {
   font-style: normal;
 }
-.phones a,
+.quick a,
 .templates a,
 .guides a {
   margin-right: 12px;
+}
+.quick .report::after {
+  content: " (" attr(href) ")";
 }
 .step {
   margin-top: 10px;
@@ -150,6 +151,7 @@ dialog {
 .meta span {
   margin-right: 10px;
 }
+details.bank::details-content,
 details.more::details-content {
   content-visibility: visible;
   display: block;

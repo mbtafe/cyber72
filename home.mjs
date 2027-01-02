@@ -1,6 +1,6 @@
 // Build-time markup of the home page: one start screen, then the nine playbook steps.
 import {steps} from './steps.mjs'
-import {art, ring, wave} from './art.mjs'
+import {art, backdrop, wave} from './art.mjs'
 
 const arrow = '<span aria-hidden="true">→</span>'
 
@@ -23,7 +23,7 @@ function parse(body) {
   })}
 }
 
-export function home({lang, body, render, page, title, call, directory}) {
+export function home({lang, body, render, page, title, call, directory, contacts}) {
   const t = (lt,en)=>lang==='lt'?lt:en
   const {intro, phases} = parse(body)
   const [how,...notes] = intro.trim().split(/\n\n/)
@@ -75,32 +75,44 @@ ${step.report ? `<p class="must"><a href="${calculator}">${t('Ar man privaloma p
   if (shown.size !== total) throw Error('Steps show '+shown.size+' of '+total+' playbook checks')
 
   const dots = steps.map((step,i)=>`<li class="d${step.day}"><a href="#${step.id}"><b>${i+1}</b><span>${step.day?t(step.day+' d.','D'+step.day):t('Vėliau','Later')}</span><small>${step.hours}</small><span class="sr"> ${step[lang][0]}</span></a></li>`).join('')
-  const readout = (id,label,value)=>`<p><span>${label}</span><b id="${id}">${value}</b></p>`
-  const first = [[steps[0],t('Užrašykite','Record')],[steps[1],t('Atjunkite','Disconnect')],[steps[3],t('Praneškite','Report')]]
-    .map(([step,word],i)=>`<li><a href="#${step.id}"><b>${i+1}</b>${word}</a></li>`).join('')
-  const h1 = t('Pastebėjote <em>ataką?</em> Užrašykite, ką matote.','Spotted an <em>attack?</em> Record what you see.')
+  const h1 = t('Žingsniai patyrus <em>kibernetinę ataką</em>','Steps to take after a <em>cyberattack</em>')
+  const [nksc, vdai] = ['nksc','vdai'].map(id=>contacts.find(c=>c.id===id))
+  const hotline = nksc.phones.find(p=>p.number==='1843')
+  // Only addresses already listed in contacts.json may appear on the start screen.
+  const report = (contact,url)=>{
+    if (!contact.links.some(l=>l.url===url)) throw Error('Not in contacts.json: '+url)
+    return `<a class="report" href="${url}" aria-label="${contact.id.toUpperCase()}: ${t('kaip pranešti','how to report')}">${t('Kaip pranešti','How to report')} ${arrow}</a>`
+  }
+  // Fraud lines a company calls first. The heading promises 24/7, so every number must say so.
+  const rows = [['bank-swedbank',t('Swedbank verslui','Swedbank business')],['bank-seb','SEB'],['bank-luminor','Luminor'],['bank-citadele','Citadele']]
+    .map(([id,name])=>{
+      const phone = contacts.find(c=>c.id===id).phones[0]
+      if (!/visą parą/i.test(phone.hours_lt)) throw Error('Not a 24/7 line: '+id)
+      return `<li><a href="tel:${phone.tel}"><span>${name}</span><b>${phone.number}</b></a></li>`
+    }).join('')
+  const other = contacts.find(c=>c.id==='bank-other')
+  const bank = `<details class="bank"><summary><b>${t('Bankas','Bank')}</b><span>${t('Sukčiavimas ir blokavimas · 24/7','Fraud and blocking · 24/7')}</span></summary>
+<ul>${rows}</ul><p><b>${t('Kitas bankas?','Another bank?')}</b> ${t(other.when_lt,other.when_en)}</p><a class="all-contacts" href="${page('contacts')}">${t('Visi kontaktai','All contacts')} ${arrow}</a></details>`
+  const quick = `<section class="quick" aria-labelledby="quick-title"><h2 id="quick-title">${t('Greitos nuorodos','Quick links')}</h2><ul>
+<li><h3>NKSC</h3><a class="dial" href="tel:${hotline.tel}">${hotline.number}</a>${t('','<p>Calls from Lithuania</p>')}${report(nksc,'https://www.nksc.lt/pranesti.html')}</li>
+<li><h3>VDAI</h3><p>${t('Jei paveikti asmens duomenys','If personal data is affected')}</p>${report(vdai,'https://vdai.lrv.lt/lt/adsp-ir-dap/pranesimas-apie-asmens-duomenu-saugumo-pazeidima/')}</li>
+</ul>${bank}</section>`
 
   return `<div id="home">
 <header><a class="logo" href="${page('playbook')}">Cyber<b>72</b></a><div class="tools screen"><a href="${page('incident-log')}">${t('Šablonai','Templates')}</a>${call}</div></header>
+${backdrop()}
 <div class="hero">
-<div class="visual">${ring()}</div>
-<div class="pitch">
 <h1>${h1}</h1>
 <a class="start" href="#${steps[0].id}"><span class="label">${t('Pradėti','Start')}</span>${arrow}</a>
-<ol class="first" aria-label="${t('Pirmi veiksmai','First actions')}">${first}</ol>
-<p class="phones"><a href="tel:1843">NKSC (LT) <b>1843</b></a><a href="tel:112">${t('Skubi pagalba','Emergency')} <b>112</b></a></p>
-</div></div>${wave()}
+${quick}
+</div>${wave()}
 </div>
 <main id="guide">
 <div id="rail" class="screen">
-<div class="clocks">${readout('elapsed',t('Praėjo','Elapsed'),'00:00:00')}${readout('left24',t('Liko iš 24 val.','Left of 24 h'),'24:00:00')}${readout('left72',t('Liko iš 72 val.','Left of 72 h'),'72:00:00')}<button id="reset" hidden>${t('Iš naujo','Reset')}</button></div>
-<p id="passed" role="status" hidden><a href="${calculator}"></a></p>
-<p class="note">${t('Laikas skaičiuojamas nuo laikmačio paleidimo. Jei pastebėjote anksčiau, terminai baigsis anksčiau.','The timer counts from the moment you start it. If you noticed earlier, your deadlines end earlier.')} <a href="${calculator}">${t('Terminų skaičiuoklė','Deadline helper')}</a> <span id="tab-only" hidden>${t('Tik šiame lange.','This tab only.')}</span></p>
 <nav class="dots" aria-label="${t('Žingsniai','Steps')}"><ol>${dots}</ol></nav>
 </div>
 <div class="order">${notes.map(render).join('')}</div>
 ${sections}
 </main>
-<dialog id="confirm" aria-labelledby="confirm-title"><h2 id="confirm-title">${t('Iš naujo nustatyti laikmatį?','Reset the timer?')}</h2><p>${t('Pažymėti veiksmai liks.','Your ticked actions stay.')}</p><div><button value="no" autofocus>${t('Atšaukti','Cancel')}</button><button value="yes">${t('Nustatyti iš naujo','Reset timer')}</button></div></dialog>
 ${directory}`
 }

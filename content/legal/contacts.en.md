@@ -11,6 +11,7 @@ sources:
   - https://rrt.lt/
   - https://vdai.lrv.lt/lt/adsp-ir-dap/pranesimas-apie-asmens-duomenu-saugumo-pazeidima/
   - https://vdai.lrv.lt/lt/struktura-ir-kontaktai/kontaktai-1/
+  - https://www.citadele.lt/lt/contacts
   - https://www.enisa.europa.eu/topics/product-security/single-reporting-platform-srp
   - https://www.epaslaugos.lt/portal/service/101223/2020
   - https://www.epolicija.lt/
@@ -107,6 +108,13 @@ Lost card or fraud.
 - Fraud and blocking: [+370 5 239 3444](tel:+37052393444) (24/7) – [source](https://www.luminor.lt/lt/kontaktai)
 - [Contacts](https://www.luminor.lt/lt/kontaktai)
 
+### Citadele
+
+Fraud, blocking a card or internet bank.
+
+- Fraud and blocking: [+370 5 221 9091](tel:+37052219091) (Blocking 24/7) – [source](https://www.citadele.lt/lt/contacts)
+- [Contacts](https://www.citadele.lt/lt/contacts)
+
 ### Another bank or payment provider
 
 Take the number from the bank’s app, your card or its official website. Do not call a number from a message you received.
@@ -141,4 +149,4 @@ You make software or digital devices and your product is affected.
 - [Platform information and login](https://www.enisa.europa.eu/topics/product-security/single-reporting-platform-srp)
 
 ---
-Numbers and e-mail addresses were checked against official pages on 1 January 2027. We could not check numbers for other banks (for example Artea and Revolut) automatically, so we do not list them.
+Numbers and e-mail addresses were checked against official pages on 1 January 2027 (Citadele on 2 January 2027). We could not check numbers for other banks (for example Artea and Revolut) automatically, so we do not list them.

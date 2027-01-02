@@ -26,6 +26,7 @@ function plainLog(text){
   })
 }
 const tree = JSON.parse(load('content/legal/decision-tree.json'))
+const {contacts} = JSON.parse(load('content/legal/contacts.json'))
 const pages = ['runbooks/playbook','legal/legal-overview','templates/incident-log','runbooks/responders','runbooks/prepare','legal/contacts']
 for(const dir of ['legal','templates','runbooks']){
   for(const file of readdirSync('content/'+dir).filter(f=>f.endsWith('.lt.md'))){
@@ -99,14 +100,14 @@ for(const lang of ['lt','en']){
     const language = `<a class="language" href="${url(i,t('en','lt'))}">${t('EN','LT')}</a>`
     const foot = `<footer><p>${t('Tai nėra teisinė konsultacija. Peržiūrėta','Not legal advice. Last reviewed')} ${date}</p><p>${t('Šaltiniai','Sources')}</p><ul>${links}</ul>
 <p>MB „Tafe“, ${t('kodas','code')} 308026391, Laisvės al. 85E-5, Kaunas, LT-44297, hello@tafe.lt</p>
-<p>${t('Žymos ir laikmačio pradžios laikas saugomi šioje naršyklėje. Įvesti laikai ir atsakymai lieka šiame skirtuke. Įvesti duomenys nesiunčiami. Svetainę talpina „GitHub Pages“: saugumo tikslais ji registruoja ir saugo lankytojų IP adresus','Checks and the timer start time stay in this browser. Times and answers you enter stay in this tab. Inputs are never sent. The site is hosted on GitHub Pages, which logs and stores visitors’ IP addresses for security')} (<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub</a>).</p></footer></html>`
+<p>${t('Žymos ir laikas, kada pradėjote žingsnius, saugomi šioje naršyklėje. Įvesti laikai ir atsakymai lieka šiame skirtuke. Įvesti duomenys nesiunčiami. Svetainę talpina „GitHub Pages“: saugumo tikslais ji registruoja ir saugo lankytojų IP adresus','Checks and the time you started the steps stay in this browser. Times and answers you enter stay in this tab. Inputs are never sent. The site is hosted on GitHub Pages, which logs and stores visitors’ IP addresses for security')} (<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub</a>).</p></footer></html>`
     const nav = `<nav class="site">${labels.map((label,j)=>`<a class="${j===5?'section contacts':'section'}" href="${url(j)}"${tab===j?' aria-current="'+(i===j?'page':'true')+'"':''}>${label}</a>`+(tab===j && list?'<div class="sub">'+list+'</div>':'')).join('')}</nav>`
     if(i===0){
       const page = id=>{ if(!ids.includes(id)) throw Error(id); return url(ids.indexOf(id)) }
       const directory = `<div class="all"><h2>${t('Visa medžiaga','Everything else')}</h2><ul>${[1,2,3,4,5].map(j=>`<li><a href="${url(j)}">${j===5?phoneIcon:docIcon}<span>${labels[j]}</span></a></li>`).join('')}</ul><div class="screen">${printButton}</div></div>`
       emit(url(i),top+`
 <body class="home">
-${home({lang,body,render,page,title:id=>titles[ids.indexOf(id)],call:language,directory})}
+${home({lang,body,render,page,title:id=>titles[ids.indexOf(id)],call:language,directory,contacts})}
 ${foot}`)
       return
     }

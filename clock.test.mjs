@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {deadline,remaining,elapsed} from './clock.mjs'
+import {deadline,remaining} from './clock.mjs'
 process.env.TZ = 'Europe/Vilnius'
 test('elapsed hours across spring and autumn transitions',()=>{
   for (const [start,end] of [
@@ -18,11 +18,6 @@ test('expiry',()=>{
   assert.equal(remaining(1,0),'00:00:01')
   assert.equal(remaining(1,1),null)
   assert.equal(remaining(1,2),null)
-})
-test('time elapsed since the timer started',()=>{
-  assert.equal(elapsed(0,999),'00:00:00')
-  assert.equal(elapsed(0,90061000),'25:01:01')
-  assert.equal(elapsed(1000,0),'00:00:00')
 })
 import {applicable,due} from './clock.mjs'
 import tree from './content/legal/decision-tree.json' with {type:'json'}

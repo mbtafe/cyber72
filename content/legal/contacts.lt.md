@@ -11,6 +11,7 @@ sources:
   - https://rrt.lt/
   - https://vdai.lrv.lt/lt/adsp-ir-dap/pranesimas-apie-asmens-duomenu-saugumo-pazeidima/
   - https://vdai.lrv.lt/lt/struktura-ir-kontaktai/kontaktai-1/
+  - https://www.citadele.lt/lt/contacts
   - https://www.enisa.europa.eu/topics/product-security/single-reporting-platform-srp
   - https://www.epaslaugos.lt/portal/service/101223/2020
   - https://www.epolicija.lt/
@@ -107,6 +108,13 @@ Pamesta kortelė ar sukčiavimas.
 - Sukčiavimas ir blokavimas: [+370 5 239 3444](tel:+37052393444) (Visą parą) – [šaltinis](https://www.luminor.lt/lt/kontaktai)
 - [Kontaktai](https://www.luminor.lt/lt/kontaktai)
 
+### Citadele
+
+Sukčiavimas, kortelės ar interneto banko blokavimas.
+
+- Sukčiavimas ir blokavimas: [+370 5 221 9091](tel:+37052219091) (Blokavimas visą parą) – [šaltinis](https://www.citadele.lt/lt/contacts)
+- [Kontaktai](https://www.citadele.lt/lt/contacts)
+
 ### Kitas bankas ar mokėjimų įstaiga
 
 Numerį imkite iš banko programėlės, kortelės ar oficialios svetainės. Neskambinkite numeriu iš gautos žinutės.
@@ -141,4 +149,4 @@ Gaminate programinę ar skaitmeninę įrangą ir paveiktas jūsų gaminys.
 - [Platformos informacija ir prisijungimas](https://www.enisa.europa.eu/topics/product-security/single-reporting-platform-srp)
 
 ---
-Numeriai ir el. paštai sutikrinti su oficialiais puslapiais 2027-01-01. Kitų bankų (pvz., „Artea“, „Revolut“) numerių automatiškai patikrinti nepavyko, todėl jų nerašome.
+Numeriai ir el. paštai sutikrinti su oficialiais puslapiais 2027-01-01 („Citadele“ – 2027-01-02). Kitų bankų (pvz., „Artea“, „Revolut“) numerių automatiškai patikrinti nepavyko, todėl jų nerašome.
