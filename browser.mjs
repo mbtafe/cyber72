@@ -76,7 +76,7 @@ async function guide(origin, width) {
   const menu = ()=>page.evaluate(()=>{
     const rail = document.querySelector('#rail').getBoundingClientRect()
     const items = [...document.querySelectorAll('.dots a')].map(a=>a.getBoundingClientRect())
-    return rail.left===0 && rail.top===0 && rail.right<=document.querySelector('.steps').getBoundingClientRect().left &&
+    return rail.left===0 && rail.top===0 && rail.right<=document.querySelector('.step .wrap').getBoundingClientRect().left &&
       items.every((box,i)=>box.bottom<=innerHeight && (!i || box.top>=items[i-1].bottom))
   })
   await still()
@@ -87,7 +87,7 @@ async function guide(origin, width) {
     const knob = document.querySelector('.knob'), circle = knob.getBoundingClientRect()
     const number = document.querySelector('.dots [aria-current=step] b'), box = number.getBoundingClientRect()
     return knob.textContent===number.textContent && Math.abs(circle.top+circle.height/2-box.top-box.height/2)<1 &&
-      circle.right<=document.querySelector('.steps').getBoundingClientRect().left &&
+      circle.right<=document.querySelector('.step .wrap').getBoundingClientRect().left &&
       document.querySelector('.frost').style.clipPath.startsWith('path(')
   })
   const slide = ()=>page.locator('.knob').evaluate(el=>getComputedStyle(el).transitionDuration)
