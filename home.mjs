@@ -79,7 +79,7 @@ ${step.report ? `<p class="must"><a href="${calculator}">${t('Ar man privaloma p
   const menu = steps.map((step,i)=>{
     const short = step.day ? t(step.day+' d.','D'+step.day) : t('Vėliau','Later')
     const head = i && steps[i-1].day===step.day ? '' : `<p class="day" aria-hidden="true"><span class="long">${dayName(step.day)}</span><span class="short">${short}</span></p>`
-    return `<li class="d${step.day}">${head}<a href="#${step.id}"><b>${i+1}</b><span class="label"><span class="sr"> ${dayName(step.day)}. </span>${step.hours?`<small>${hours(step.hours)}</small> `:''}<span>${step[lang][0]}</span></span></a></li>`
+    return `<li>${head}<a href="#${step.id}"><b>${i+1}</b><span class="label"><span class="sr"> ${dayName(step.day)}. </span>${step.hours?`<small>${hours(step.hours)}</small> `:''}<span>${step[lang][0]}</span></span></a></li>`
   }).join('')
   const h1 = t('Žingsniai patyrus <em>kibernetinę ataką</em>','Steps to take after a <em>cyberattack</em>')
   const [nksc, vdai] = ['nksc','vdai'].map(id=>contacts.find(c=>c.id===id))
@@ -115,6 +115,7 @@ ${quick}
 </div>
 <main id="guide">
 <div id="rail" class="screen">
+<div class="frost" aria-hidden="true"></div><div class="knob" aria-hidden="true"></div>
 <nav class="dots" aria-label="${t('Žingsniai','Steps')}"><ol>${menu}</ol></nav>
 </div>
 <div class="steps">
