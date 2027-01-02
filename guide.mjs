@@ -1,10 +1,10 @@
-// Home page only: saved start time, step bar and previous/next.
+// Home page only: saved start time, step menu and previous/next.
 const $ = s=>document.querySelector(s)
 const all = s=>[...document.querySelectorAll(s)]
 const t = (lt,en)=>document.documentElement.lang==='lt'?lt:en
 const KEY = 'cyber72:started', STEP = 'cyber72:step'
 const root = document.documentElement
-const steps = all('.step'), dots = all('.dots a'), rail = $('#rail')
+const steps = all('.step'), dots = all('.dots a')
 const calm = matchMedia('(prefers-reduced-motion: reduce)')
 root.classList.add('js')
 
@@ -27,12 +27,8 @@ function begin() {
   paint()
 }
 
-// Keep the CSS offset for anchors equal to the real height of the sticky rail.
-const measure = ()=>root.style.setProperty('--rail',(getComputedStyle(rail).position==='sticky' ? rail.offsetHeight : 0)+'px')
-new ResizeObserver(measure).observe(rail)
-
-// On short screens the rail scrolls away, so never measure from above the window.
-const edge = ()=>Math.max(0,rail.getBoundingClientRect().bottom) + innerHeight*.35
+// The line a step has to reach to count as the current one.
+const edge = ()=>innerHeight*.35
 function mark() {
   const line = edge()
   let index = 0
@@ -41,7 +37,8 @@ function mark() {
   current = index
   dots.forEach((dot,i)=>i===index ? dot.setAttribute('aria-current','step') : dot.removeAttribute('aria-current'))
   const list = $('.dots ol'), item = dots[index].parentElement
-  list.scrollTo({left:item.offsetLeft-(list.clientWidth-item.offsetWidth)/2, behavior:calm.matches?'auto':'smooth'})
+  // Only a short screen scrolls the menu; the page itself is never moved from here.
+  list.scrollTo({top:item.offsetTop-(list.clientHeight-item.offsetHeight)/2, behavior:calm.matches?'auto':'smooth'})
 }
 let settle
 // A tap outranks a save still pending from earlier scrolling.
@@ -63,7 +60,6 @@ addEventListener('scroll',()=>{
 
 function go(id) {
   const target = document.getElementById(id)
-  measure()
   history.replaceState(null,'',id==='home' ? location.pathname : '#'+id)
   if (id==='home') {
     scrollTo({top:0, behavior:calm.matches?'auto':'smooth'})
@@ -115,7 +111,7 @@ seen.observe($('#home'))
 const language = $('.language'), base = language.getAttribute('href')
 language.addEventListener('click',()=>{ language.href = base+location.hash })
 
-// Paper gets every check, open or not.
+// Paper gets everything under More info, open or not.
 let closed = []
 addEventListener('beforeprint',()=>{ closed = all('details.more:not([open]),details.bank:not([open])'); closed.forEach(d=>d.open=true) })
 addEventListener('afterprint',()=>{ closed.forEach(d=>d.open=false) })
