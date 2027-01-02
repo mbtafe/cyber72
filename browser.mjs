@@ -17,6 +17,12 @@ async function guide(origin, width) {
   const current = n=>page.waitForFunction(n=>document.querySelector('.dots [aria-current=step] b')?.textContent===String(n),n)
   await page.goto(origin)
 
+  // Like a person, wait for the smooth scroll to end before the next tap.
+  const still = async()=>{
+    const y = ()=>page.evaluate(()=>scrollY)
+    let before
+    do { before = await y(); await page.waitForTimeout(300) } while (before !== await y())
+  }
   // The start screen: one sentence, Start, three quick links and no 112.
   assert.equal(await page.locator('#home h1').innerText(),'Žingsniai patyrus kibernetinę ataką')
   assert.deepEqual(await page.locator('.quick > ul a').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),
@@ -46,9 +52,36 @@ async function guide(origin, width) {
   assert.equal(await started(),null)
   await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}))
 
+  // Closed, a step shows only its name, its action, the bank bar on step 1, More info and Back/Next.
+  const shown = await page.locator('.step').evaluateAll(steps=>steps.map(step=>
+    [...step.querySelectorAll('h2,.lead,.urgent,summary,.pager a,.aim,.templates,.must,.caveat,.checks,.always')]
+      .filter(el=>el.checkVisibility({contentVisibilityAuto:true})).map(el=>el.matches('a')?el.className:el.className||el.tagName)))
+  assert.deepEqual(shown,shown.map((_,i)=>['H2','lead',...(i?[]:['urgent']),'SUMMARY','prev','next-step']))
+  assert.match(await page.locator('#phase-1 summary').innerText(),/^Daugiau\s*0\/5$/)
+  assert(await page.locator('.order a[href="legal.html"]').isVisible())
+  // Opening More info does not move the control that was tapped.
+  const control = page.locator('#phase-3 summary')
+  await control.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
+  const place = (await control.boundingBox()).y
+  await control.press('Enter')
+  assert(Math.abs((await control.boundingBox()).y-place)<1)
+  await control.press('Enter')
+  await page.evaluate(()=>{ localStorage.clear(); sessionStorage.clear() })
+  await page.reload()
+
   await page.getByRole('link',{name:'Pradėti'}).click()
   await focused('phase-1')
   await current(1)
+  // The step menu is a column at the left that stays on screen.
+  const menu = ()=>page.evaluate(()=>{
+    const rail = document.querySelector('#rail').getBoundingClientRect()
+    const items = [...document.querySelectorAll('.dots a')].map(a=>a.getBoundingClientRect())
+    return rail.left===0 && rail.top===0 && rail.right<=document.querySelector('.steps').getBoundingClientRect().left &&
+      items.every((box,i)=>box.bottom<=innerHeight && (!i || box.top>=items[i-1].bottom))
+  })
+  await still()
+  assert(Math.abs(await page.locator('#phase-1').evaluate(el=>el.getBoundingClientRect().top))<2)
+  assert(await menu())
   const first = Number(await started())
   assert(Math.abs(Date.now()-first)<10000)
 
@@ -61,6 +94,9 @@ async function guide(origin, width) {
   await page.waitForFunction(()=>scrollY===0)
   await page.locator('.dots a[href="#phase-5"]').click()
   await focused('phase-5')
+  await current(9)
+  await still()
+  assert(await menu())
   await page.locator('#phase-5 .next-step').click()
   await page.waitForFunction(()=>scrollY===0)
   assert.equal(Number(await started()),first)
@@ -68,12 +104,6 @@ async function guide(origin, width) {
   // Resume opens the step the person was on, not one passed on the way back to Start.
   const saved = ()=>page.evaluate(()=>sessionStorage.getItem('cyber72:step'))
   const savedIs = id=>page.waitForFunction(id=>sessionStorage.getItem('cyber72:step')===id,id)
-  // Like a person, wait for the smooth scroll to end before the next tap.
-  const still = async()=>{
-    const y = ()=>page.evaluate(()=>scrollY)
-    let before
-    do { before = await y(); await page.waitForTimeout(300) } while (before !== await y())
-  }
   const resumesAt = async id=>{
     assert.equal(await saved(),id)
     await page.locator('.start').click()
@@ -105,13 +135,17 @@ async function guide(origin, width) {
   await focused('phase-4')
   await page.locator('#phase-4 .prev').click()
   await focused('phase-3')
-  await page.locator('#phase-3 .templates a').first().click()
+  const template = async()=>{
+    await page.locator('#phase-3 details').evaluate(el=>{ el.open=true })
+    await page.locator('#phase-3 .templates a').first().click()
+  }
+  await template()
   await page.waitForURL(/nksc-early-warning/)
   await page.locator('.logo').click()
   await page.waitForFunction(()=>document.querySelector('.start .label')?.textContent==='Tęsti' && scrollY===0)
   await page.waitForTimeout(1200)
   await resumesAt('phase-3')
-  await page.locator('#phase-3 .templates a').first().click()
+  await template()
   await page.waitForURL(/nksc-early-warning/)
   await page.goBack()
   await page.waitForTimeout(1200)
@@ -161,6 +195,10 @@ async function guide(origin, width) {
   // Printing shows all forty checks, with or without "More" open.
   await page.emulateMedia({media:'print'})
   assert(await page.locator('#rail').isHidden())
+  await page.evaluate(()=>dispatchEvent(new Event('beforeprint')))
+  assert(await page.locator('.step :is(.templates,.guides) a').evaluateAll(links=>
+    links.length>0 && links.every(a=>a.getBoundingClientRect().height>0)))
+  await page.evaluate(()=>dispatchEvent(new Event('afterprint')))
   assert(await page.locator('.step input[type=checkbox]').evaluateAll(boxes=>
     boxes.length===40 && boxes.every(box=>box.checkVisibility({contentVisibilityAuto:true}) && box.getBoundingClientRect().height>0)))
   // Paper gets the bank numbers as well.
@@ -183,6 +221,14 @@ async function guide(origin, width) {
       row.getBoundingClientRect().height<=45 && row.scrollWidth<=row.clientWidth && row.firstChild.getClientRects().length===1 &&
       row.firstChild.getBoundingClientRect().height<24)),'bank rows at '+size)
     await page.locator('.bank summary').click()
+    // On a phone the menu is a slim rail, nothing overflows with More info open, and art follows the action.
+    assert(await page.locator('#rail').evaluate(el=>el.offsetWidth<=56),'rail at '+size)
+    assert(await page.locator('.step').evaluateAll(steps=>steps.every(step=>
+      step.querySelector('.visual').getBoundingClientRect().top>=step.querySelector('.pager').getBoundingClientRect().bottom)))
+    await page.locator('.more').evaluateAll(list=>list.forEach(d=>d.open=true))
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth &&
+      [...document.querySelectorAll('.step .wrap')].every(wrap=>wrap.scrollWidth<=wrap.clientWidth)),'open overflow at '+size)
+    await page.locator('.more').evaluateAll(list=>list.forEach(d=>d.open=false))
   }
   await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}))
   for (const selector of ['.start','.quick a[href="tel:1843"]','.bank summary'])

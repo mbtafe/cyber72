@@ -1,6 +1,6 @@
-// The nine guide steps. `checks` is the range of playbook-NN ids shown under "More".
+// The nine guide steps. `checks` is the range of playbook-NN ids shown under "More info".
 // `id` keeps the old phase-1…5 anchors; `phase` is the playbook heading the checks come from.
-// `report` adds the "Do I have to report?" link beside the notification templates.
+// `report` adds the "Do I have to report?" link under "More info".
 export const steps = [
   {id:'phase-1', day:1, hours:'0–1', phase:1, checks:[1,5], art:'record',
     lt:['Užfiksuokite incidentą','Užrašykite laiką ir ką pastebėjote.'],
@@ -14,7 +14,7 @@ export const steps = [
     lt:['Išsaugokite įrodymus ir patikrinkite terminus','Išsaugokite žurnalų kopijas. Patikrinkite, kam ir iki kada pranešti.'],
     en:['Save evidence and check deadlines','Save copies of the logs. Check who to notify and by when.'],
     templates:['nksc-early-warning','evidence-log','insurer-notice','police-complaint'], guides:['legal-overview','preserve-logs-memory','responders']},
-  {id:'phase-3', day:1, hours:'4–24', phase:3, checks:[17,26], art:'notify', report:true, aimUnderMore:true,
+  {id:'phase-3', day:1, hours:'4–24', phase:3, checks:[17,26], art:'notify', report:true,
     lt:['Užblokuokite prieigą ir praneškite','Patikrinkite, ar paveikti asmens duomenys. Išsiųskite privalomus pranešimus.'],
     en:['Block access and report','Check whether personal data is affected. Send the required notices.'],
     templates:['nksc-early-warning','nksc-notification','vdai-breach','customer-partner-notice','data-subject-notice','staff-notice','police-complaint'],

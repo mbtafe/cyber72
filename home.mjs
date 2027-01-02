@@ -61,20 +61,26 @@ export function home({lang, body, render, page, title, call, directory, contacts
 <p class="meta"><span class="chip">${dayName(step.day)}</span>${step.hours?`<span class="time">${hours(step.hours)}</span>`:''}<span class="count">${i+1} / ${steps.length}</span></p>
 <h2 id="h-${step.id}" tabindex="-1">${name}</h2>
 <p class="lead">${line}</p>
-${step.aimUnderMore?'':aim}
 ${i===0 ? `<a class="urgent" href="${page('contacts')}">${t('Dingo pinigai? Skambinkite bankui dabar.','Money missing? Call your bank now.')} ${arrow}</a>` : ''}
+<details class="more"><summary>${t('Daugiau','More info')}<span class="done" data-total="${items.length}">0/${items.length}</span></summary>
+<div class="inside">${aim}
 ${cards}
 ${step.report ? `<p class="must"><a href="${calculator}">${t('Ar man privaloma pranešti?','Do I have to report?')} ${arrow}</a></p>${caveat}` : ''}
-<details class="more"><summary>${t('Plačiau','More')}<span class="done" data-total="${items.length}">0/${items.length}</span></summary>
-<div class="checks">${step.aimUnderMore?aim:''}${i===0?render(how):''}${render(markdown)}${templates?`<ul class="guides">${guides}</ul>`:''}</div></details>
-<div class="pager screen"><a class="prev" href="${prev}"><span aria-hidden="true">←</span> ${t('Atgal','Previous')}</a><a class="next-step" href="${last?'#home':'#'+steps[i+1].id}">${last?t('Pradžia','Home'):t('Toliau','Next')} ${arrow}</a></div>
+<div class="checks">${i===0?render(how):''}${render(markdown)}${templates?`<ul class="guides">${guides}</ul>`:''}</div>
 <p class="always screen"><a href="${page('incident-log')}">${t('Šablonai','Templates')}</a><a href="${page('contacts')}">${t('Kontaktai','Contacts')}</a><a href="${page('responders')}">${t('Instrukcijos','Runbooks')}</a></p>
+</div></details>
+<div class="pager screen"><a class="prev" href="${prev}"><span aria-hidden="true">←</span> ${t('Atgal','Previous')}</a><a class="next-step" href="${last?'#home':'#'+steps[i+1].id}">${last?t('Pradžia','Home'):t('Toliau','Next')} ${arrow}</a></div>
 </div></div></section>`
   }).join('\n')
   const total = phases.reduce((sum,p)=>sum+p.items.length,0)
   if (shown.size !== total) throw Error('Steps show '+shown.size+' of '+total+' playbook checks')
 
-  const dots = steps.map((step,i)=>`<li class="d${step.day}"><a href="#${step.id}"><b>${i+1}</b><span>${step.day?t(step.day+' d.','D'+step.day):t('Vėliau','Later')}</span><small>${step.hours}</small><span class="sr"> ${step[lang][0]}</span></a></li>`).join('')
+  // The side menu: a day heading opens each group; a phone shows only the numbers under it.
+  const menu = steps.map((step,i)=>{
+    const short = step.day ? t(step.day+' d.','D'+step.day) : t('Vėliau','Later')
+    const head = i && steps[i-1].day===step.day ? '' : `<p class="day" aria-hidden="true"><span class="long">${dayName(step.day)}</span><span class="short">${short}</span></p>`
+    return `<li class="d${step.day}">${head}<a href="#${step.id}"><b>${i+1}</b><span class="label"><span class="sr"> ${dayName(step.day)}. </span>${step.hours?`<small>${hours(step.hours)}</small> `:''}<span>${step[lang][0]}</span></span></a></li>`
+  }).join('')
   const h1 = t('Žingsniai patyrus <em>kibernetinę ataką</em>','Steps to take after a <em>cyberattack</em>')
   const [nksc, vdai] = ['nksc','vdai'].map(id=>contacts.find(c=>c.id===id))
   const hotline = nksc.phones.find(p=>p.number==='1843')
@@ -109,10 +115,12 @@ ${quick}
 </div>
 <main id="guide">
 <div id="rail" class="screen">
-<nav class="dots" aria-label="${t('Žingsniai','Steps')}"><ol>${dots}</ol></nav>
+<nav class="dots" aria-label="${t('Žingsniai','Steps')}"><ol>${menu}</ol></nav>
 </div>
+<div class="steps">
 <div class="order">${notes.map(render).join('')}</div>
 ${sections}
+</div>
 </main>
 ${directory}`
 }
