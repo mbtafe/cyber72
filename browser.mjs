@@ -50,10 +50,17 @@ async function guide(origin, width) {
   // Resume opens the step the person was on, not one passed on the way back to Start.
   const saved = ()=>page.evaluate(()=>sessionStorage.getItem('cyber72:step'))
   const savedIs = id=>page.waitForFunction(id=>sessionStorage.getItem('cyber72:step')===id,id)
+  // Like a person, wait for the smooth scroll to end before the next tap.
+  const still = async()=>{
+    const y = ()=>page.evaluate(()=>scrollY)
+    let before
+    do { before = await y(); await page.waitForTimeout(300) } while (before !== await y())
+  }
   const resumesAt = async id=>{
     assert.equal(await saved(),id)
     await page.locator('.start').click()
     await focused(id)
+    await still()
   }
   const toTop = async()=>{
     for (let i=0; i<200 && await page.evaluate(()=>scrollY>0); i++) {
@@ -90,6 +97,14 @@ async function guide(origin, width) {
   await page.waitForURL(/nksc-early-warning/)
   await page.goBack()
   await page.waitForTimeout(1200)
+  assert.equal(await saved(),'phase-3')
+  // A tap outranks the save still pending from the scroll before it.
+  await page.evaluate(()=>new Promise(done=>{
+    addEventListener('scroll',done,{once:true})
+    scrollTo({top:document.querySelector('#phase-3').getBoundingClientRect().top+scrollY-innerHeight*.8,behavior:'instant'})
+  }))
+  await page.evaluate(()=>document.querySelector('#phase-3 h2').click())
+  await page.waitForTimeout(1300)
   assert.equal(await saved(),'phase-3')
   await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}))
 

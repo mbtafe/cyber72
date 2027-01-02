@@ -61,14 +61,16 @@ function mark() {
   const list = $('.dots ol'), item = dots[index].parentElement
   list.scrollTo({left:item.offsetLeft-(list.clientWidth-item.offsetWidth)/2, behavior:calm.matches?'auto':'smooth'})
 }
-const remember = id=>{ try { sessionStorage.setItem(STEP,id) } catch {} }
+let settle
+// A tap outranks a save still pending from earlier scrolling.
+const remember = id=>{ clearTimeout(settle); try { sessionStorage.setItem(STEP,id) } catch {} }
 // Scrolling saves only the step where the reader stops inside the guide, never those passed on the way.
 function settled() {
   mark()
   const guide = $('#guide').getBoundingClientRect()
   if (guide.top<=1 && guide.bottom>edge()) remember(steps[current].id)
 }
-let queued = false, settle
+let queued = false
 addEventListener('scroll',()=>{
   clearTimeout(settle)
   settle = setTimeout(settled,1000)
